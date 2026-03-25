@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Budgetplanerare</title>
+<title>Markus Budgetplanerare</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -947,16 +947,38 @@ html.dark-mode .section-card[data-section-key="subscriptions"] .item-pct.warn { 
     cursor: pointer;
 }
 
+/* ── NAV DROPDOWN ───────────────────────────────── */
+.nav-dropdown-wrapper { position: relative; display: inline-block; }
+.nav-dropdown-menu { display: none; position: absolute; top: 100%; right: 0; margin-top: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); min-width: 220px; z-index: 1000; overflow: hidden; animation: navDropIn 0.2s ease; }
+.nav-dropdown-menu.show { display: block; }
+@keyframes navDropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.nav-dropdown-menu a { display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; transition: background 0.15s; }
+.nav-dropdown-menu a:hover { background: rgba(59,109,224,0.08); }
+html.dark-mode .nav-dropdown-menu a:hover { background: rgba(96,165,250,0.1); }
+.nav-dropdown-menu a .nav-icon { font-size: 18px; width: 24px; text-align: center; }
+.nav-dropdown-menu a.active { background: rgba(59,109,224,0.08); color: var(--house); font-weight: 600; }
+html.dark-mode .nav-dropdown-menu a.active { background: rgba(96,165,250,0.1); }
+
 
 </style>
 </head>
 <body>
 
 <div class="header">
-    <h1>BUDGETPLANERARE</h1>
+    <h1>MARKUS BUDGETPLANERARE</h1>
     <p>Månatlig översikt &middot; Alla belopp i SEK</p>
     <button onclick="toggleDarkMode()" id="dark-mode-btn" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 20px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;">🌙</button>
     <a href="analytics.html" id="analytics-btn" style="position: absolute; top: 16px; right: 66px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 18px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; text-decoration: none;" title="Analys & Statistik">📈</a>
+    <div class="nav-dropdown-wrapper" style="position: absolute; top: 16px; right: 116px;">
+        <button onclick="toggleNavMenu()" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 18px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;" title="Navigation">☰</button>
+        <div class="nav-dropdown-menu" id="nav-menu">
+            <a href="budget.html" class="active"><span class="nav-icon">💰</span> Markus Budget</a>
+            <a href="analytics.html"><span class="nav-icon">📈</span> Markus Analys</a>
+            <a href="budget_maja.html"><span class="nav-icon">💰</span> Majas Budget</a>
+            <a href="analytics_maja.html"><span class="nav-icon">📈</span> Majas Analys</a>
+            <a href="familjebudget.html"><span class="nav-icon">🏠</span> Familjebudget</a>
+        </div>
+    </div>
     <div id="month-nav" style="margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 12px;">
         <div class="custom-dropdown-wrapper">
             <button id="month-dropdown" type="button" style="cursor: pointer; background: transparent; border: none;">Välj månad</button>
@@ -2415,6 +2437,15 @@ function handleJSONImport(event) {
     // Reset input so same file can be imported again
     event.target.value = '';
 }
+
+// ── NAV MENU ─────────────────────────────────────
+function toggleNavMenu() {
+    document.getElementById('nav-menu').classList.toggle('show');
+}
+document.addEventListener('click', function(e) {
+    const w = document.querySelector('.nav-dropdown-wrapper');
+    if (w && !w.contains(e.target)) document.getElementById('nav-menu').classList.remove('show');
+});
 
 // ── DARK MODE TOGGLE ─────────────────────────────
 function toggleDarkMode() {
