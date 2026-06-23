@@ -96,6 +96,9 @@
     .m-save{background:var(--accent);color:#0F1621;}
     .m-save:hover{background:#F9A948;}
     .m-note{font-size:11px;color:var(--text-dim);margin-bottom:8px;}
+    .archive-row{display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);border-radius:7px;font-size:12px;color:var(--text-sec);margin-bottom:4px;}
+    .archive-row span:first-child{flex:1;}
+    .archive-row .list-del{opacity:.5;}
     /* responsive */
     @media(max-width:860px){.main{grid-template-columns:1fr;}.items-grid{grid-template-columns:1fr;}}
     @media(max-width:520px){.main{padding:14px 10px 50px;}.panel{padding:12px;}.h-title{font-size:15px;}}
@@ -118,6 +121,14 @@
   <aside class="sidebar">
     <div class="sb-head">Listor <button class="sb-btn" onclick="openModal('list-modal')">+ Ny</button></div>
     <div class="list-stack" id="list-stack"><div class="list-empty">Inga listor</div></div>
+    <div class="sb-head" style="margin-top:14px;">
+      Arkiv
+    </div>
+    <div class="list-stack" id="archive-stack"></div>
+    <div class="sb-head" style="margin-top:14px;border-top:1px solid var(--border);padding-top:10px;">
+      Arkiv
+    </div>
+    <div id="archive-stack"></div>
   </aside>
 
   <!-- Content -->
@@ -136,7 +147,7 @@
     <div class="panel">
       <div class="panel-head">
         <span class="panel-title">🧺 Artiklar</span>
-        <button class="panel-btn" onclick="openModal('item-modal')">+ Ny artikel</button>
+        <button class="panel-btn" onclick="openItemModal()">+ Ny artikel</button>
       </div>
       <div class="items-toolbar">
         <button class="t-btn primary" onclick="autoSort()">🔄 Sortera butiksmässigt</button>
@@ -181,7 +192,8 @@
 <div class="modal" id="item-modal">
   <div class="mbox">
     <div class="m-title">Ny artikel</div>
-    <input class="m-inp" id="item-text-inp" type="text" placeholder="Artikelnamn">
+    <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">Tryck Enter för att snabbt lägga till fler artiklar.</div>
+    <input class="m-inp" id="item-text-inp" type="text" placeholder="Artikelnamn" autocomplete="off">
     <div class="m-note">Kopplat recept (valfritt):</div>
     <select class="m-sel" id="item-recipe-sel"><option value="">— Inget recept —</option></select>
     <div class="m-note">Butik/avdelning:</div>
@@ -244,14 +256,27 @@ document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e =
 
 /* ── lists ── */
 function renderLists() {
-  const lists = S.get('lists');
+  const lists = S.get('lists').filter(l => !l.archived);
+  const archived = S.get('lists').filter(l => l.archived);
   const el = document.getElementById('list-stack');
-  if (!lists.length) { el.innerHTML = '<div class="list-empty">Inga listor</div>'; return; }
-  el.innerHTML = lists.map(l => `
-    <div class="list-row${l.id===activeList?' active':''}" onclick="selectList(${l.id})">
-      <span>${l.name}</span>
+  const archEl = document.getElementById('archive-stack');
+  if (!lists.length) { el.innerHTML = '<div class="list-empty">Inga listor</div>'; }
+  else el.innerHTML = lists.map(l => {
+    const done = l.items?.length && l.items.every(i => i.checked);
+    return `<div class="list-row${l.id === activeList ? ' active' : ''}" onclick="selectList(${l.id})">
+      <span class="lr-name">${l.name}${done ? ' ✓' : ''}</span>
+      <span style="font-size:10px;color:var(--text-dim);">${l.createdAt || ''}</span>
       <span class="list-del" onclick="delList(event,${l.id})">✕</span>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+  if (archEl) {
+    archEl.innerHTML = archived.length
+      ? archived.map(l => `<div class="archive-row" title="${l.completedAt || ''}">
+          <span>✅ ${l.name}</span><span style="font-size:10px;color:var(--text-dim);">${l.completedAt || ''}</span>
+          <span class="list-del" onclick="delArchivedList(event,${l.id})">✕</span>
+        </div>`).join('')
+      : '<div class="list-empty">Inga arkiverade listor</div>';
+  }
 }
 
 function selectList(id) { activeList = id; renderLists(); renderItems(); }
@@ -261,7 +286,8 @@ function saveList() {
   if (!name) return;
   const lists = S.get('lists');
   const id = Date.now();
-  lists.push({ id, name, items: [] });
+  const today = new Date().toLocaleDateString('sv-SE');
+  lists.push({ id, name, items: [], createdAt: today });
   S.set('lists', lists);
   activeList = id;
   renderLists(); renderItems();
@@ -387,20 +413,26 @@ function openItemModal() {
   ss.innerHTML = '<option value="">— Välj befintlig —</option>';
   stores.forEach(s => { ss.innerHTML += `<option value="${s.name}">${s.name}</option>`; });
   openModal('item-modal');
+  setTimeout(() => {
+    const inp = document.getElementById('item-text-inp');
+    inp.focus();
+    inp.onkeydown = e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const text = inp.value.trim();
+        if (!text) return;
+        const store = document.getElementById('item-store-sel').value ||
+                      document.getElementById('item-store-new').value.trim();
+        addItemToList(text, store);
+        inp.value = '';
+        inp.focus();
+      }
+    };
+  }, 60);
 }
 
-// override the inline onclick
-document.querySelector('[onclick="openModal(\'item-modal\')"]')?.removeAttribute('onclick');
-document.addEventListener('DOMContentLoaded', () => {
-  const btn = document.querySelector('.panel-btn[onclick*="item-modal"]');
-  if (btn) btn.setAttribute('onclick', 'openItemModal()');
-});
-
-function saveItem() {
-  const text = document.getElementById('item-text-inp').value.trim();
-  if (!text) return;
-  let store = document.getElementById('item-store-sel').value || document.getElementById('item-store-new').value.trim();
-  // add new store to store list if needed
+function addItemToList(text, store) {
+  if (!activeList) return;
   if (store && !S.get('stores').find(s => s.name === store)) {
     const stores = S.get('stores');
     const maxOrder = Math.max(...stores.map(s => s.order), 0);
@@ -408,12 +440,18 @@ function saveItem() {
     S.set('stores', stores);
   }
   const lists = S.get('lists');
-  const list = lists.find(l => l.id === activeList);
+  const list  = lists.find(l => l.id === activeList);
   if (!list) return;
-  if (!list.items) list.items = [];
-  list.items.push({ id: Date.now(), text, store, checked: false });
+  list.items.push({ id: Date.now() + Math.random(), text, store, checked: false });
   S.set('lists', lists);
   renderItems();
+  checkAutoArchive();
+}
+function saveItem() {
+  const text = document.getElementById('item-text-inp').value.trim();
+  const store = document.getElementById('item-store-sel').value ||
+                document.getElementById('item-store-new').value.trim();
+  if (text) addItemToList(text, store);
   closeModal('item-modal');
   document.getElementById('item-text-inp').value = '';
   document.getElementById('item-store-new').value = '';
@@ -425,8 +463,7 @@ function toggleItem(listId, itemId, checked) {
   const item = list?.items.find(i => String(i.id) === String(itemId));
   if (item) item.checked = checked;
   S.set('lists', lists);
-  renderItems();
-}
+  renderItems();  checkAutoArchive();}
 
 function delItem(listId, itemId) {
   const lists = S.get('lists');
@@ -434,6 +471,42 @@ function delItem(listId, itemId) {
   if (list) list.items = list.items.filter(i => String(i.id) !== String(itemId));
   S.set('lists', lists);
   renderItems();
+}
+
+function checkAutoArchive() {
+  if (!activeList) return;
+  const lists = S.get('lists');
+  const list = lists.find(l => l.id === activeList);
+  if (!list || !list.items?.length) return;
+  if (list.items.every(i => i.checked)) {
+    const el = document.getElementById('items-grid');
+    if (el && !document.getElementById('archive-prompt')) {
+      const banner = document.createElement('div');
+      banner.id = 'archive-prompt';
+      banner.style.cssText = 'grid-column:1/-1;background:rgba(251,191,36,.12);border:1px solid var(--accent);border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-top:8px;';
+      banner.innerHTML = `<span>🎉 Alla artiklar klara!</span><button onclick="archiveList()" style="background:var(--accent);color:#0F1621;border:none;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;">Arkivera listan</button>`;
+      el.appendChild(banner);
+    }
+  }
+}
+
+function archiveList() {
+  const lists = S.get('lists');
+  const list = lists.find(l => l.id === activeList);
+  if (!list) return;
+  list.archived = true;
+  list.completedAt = new Date().toISOString().slice(0,10);
+  S.set('lists', lists);
+  activeList = lists.find(l => !l.archived)?.id || null;
+  renderLists();
+  renderItems();
+}
+
+function delArchivedList(e, id) {
+  e.stopPropagation();
+  if (!confirm('Ta bort arkiverad lista?')) return;
+  S.set('lists', S.get('lists').filter(l => l.id !== id));
+  renderLists();
 }
 
 function clearChecked() {
