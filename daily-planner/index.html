@@ -5,14 +5,14 @@
 <meta name="theme-color" content="#0b0e14"><meta name="description" content="Dayline – dagsplanering med Firebase-synk.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Dayline · Daily planner</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=47">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css?v=48">
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-database-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-messaging-compat.js"></script>
 <script defer src="../budget/firebase-sync.js?v=dayline-3"></script>
 <script defer src="../budget/pulse-bottom-nav-v1.js?v=dayline-3"></script>
 <script defer src="../budget/app-refresh.js?v=20261119-1"></script>
-<script type="module" src="app.mjs?v=37"></script>
+<script type="module" src="app.mjs?v=38"></script>
 </head>
 <body>
 <a class="skip" href="#schedule">Till schemat</a>
@@ -49,13 +49,13 @@
 <div id="typePicker" class="ed-types" role="group" aria-label="Typ av aktivitet"></div>
 <div class="ed-chips">
 <label class="ed-chip ed-date"><span data-icon="calendar"></span><span id="dateText"></span><input id="taskDate" name="date" type="date" required aria-label="Datum"></label>
-<button type="button" class="ed-chip" data-ed="time" aria-expanded="false"><span data-icon="clock"></span><span id="timeText"></span></button>
+<div class="ed-chip ed-time"><button type="button" class="ed-time-mode" data-ed="time" aria-expanded="false" aria-label="Tidsval"><span data-icon="clock"></span><span id="timeNone">Ingen tid</span></button><label class="ed-time-part" id="startField"><span id="startText"></span><input id="taskStart" name="start" type="time" aria-label="Starttid"></label><span class="ed-dash" id="timeDash">–</span><label class="ed-time-part" id="endField"><span id="endText"></span><input id="taskEnd" name="end" type="time" aria-label="Sluttid"></label></div>
 <button type="button" class="ed-chip" data-ed="remind" id="remindField" aria-expanded="false"><span data-icon="bell"></span><span id="remindText"></span></button>
 <button type="button" class="ed-chip" data-action="toggle-priority" id="priorityChip" aria-pressed="false" aria-label="Viktig"><span data-icon="flag"></span><span class="ed-chip-txt">Viktig</span></button>
 <button type="button" class="ed-chip" data-ed="repeat" id="repeatField" aria-expanded="false" aria-label="Upprepa"><span data-icon="repeat"></span><span id="repeatText"></span></button>
 <button type="button" class="ed-chip" data-ed="note" id="noteChip" aria-expanded="false" aria-label="Anteckning"><span data-icon="edit"></span></button>
 </div>
-<div class="ed-more" data-panel="time" hidden><div class="ed-words" role="group" aria-label="Tid"><button type="button" data-mode="none">Ingen</button><button type="button" data-mode="start">Start</button><button type="button" data-mode="end">Slut</button><button type="button" data-mode="range">Start + slut</button></div><div class="ed-times"><label id="startField">Start<input id="taskStart" name="start" type="time"></label><span class="ed-dash" id="timeDash">–</span><label id="endField">Slut<input id="taskEnd" name="end" type="time"></label></div><div class="ed-words" id="durationPresets"><span class="ed-muted">Längd</span><button type="button" data-duration="15">15 min</button><button type="button" data-duration="30">30 min</button><button type="button" data-duration="60">1 h</button><button type="button" data-duration="120">2 h</button></div><button type="button" class="text-btn ed-default" data-action="set-time-default" id="timeDefaultButton">Sätt som standard</button></div>
+<div class="ed-more" data-panel="time" hidden><div class="ed-words" role="group" aria-label="Tid"><button type="button" data-mode="none">Ingen</button><button type="button" data-mode="start">Start</button><button type="button" data-mode="end">Slut</button><button type="button" data-mode="range">Start + slut</button></div><div class="ed-words" id="durationPresets"><span class="ed-muted">Längd</span><button type="button" data-duration="15">15 min</button><button type="button" data-duration="30">30 min</button><button type="button" data-duration="60">1 h</button><button type="button" data-duration="120">2 h</button></div><button type="button" class="text-btn ed-default" data-action="set-time-default" id="timeDefaultButton">Sätt som standard</button></div>
 <div class="ed-more" data-panel="remind" hidden><div class="ed-words" id="remindChoices" role="group" aria-label="Påminnelse"></div></div>
 <div class="ed-more" data-panel="repeat" hidden><div class="ed-words" role="group" aria-label="Upprepa"><button type="button" data-repeat="none">Inte</button><button type="button" data-repeat="daily">Dagligen</button><button type="button" data-repeat="weekdays">Vardagar</button><button type="button" data-repeat="weekly">Varje vecka</button></div></div>
 <div class="ed-more" data-panel="note" hidden><textarea id="taskNote" name="note" placeholder="Lägg till en anteckning…" rows="2" maxlength="3000" aria-label="Anteckning"></textarea></div>

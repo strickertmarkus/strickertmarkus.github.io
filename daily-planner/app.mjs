@@ -198,8 +198,8 @@ function openMore(name){$$('#editor .ed-more').forEach(el=>{el.hidden=el.dataset
 function syncEditor(){
   const d=$('#taskDate').value,start=$('#taskStart').value,end=$('#taskEnd').value,hasStart=['start','range'].includes(timeMode),hasEnd=['end','range'].includes(timeMode);
   $('#dateText').textContent=!d?'Datum':d===localDate()?'Idag':d===shiftDate(localDate(),1)?'I morgon':parseDate(d).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
-  $('#startField').hidden=!hasStart;$('#endField').hidden=!hasEnd;$('#timeDash').hidden=!(hasStart&&hasEnd);$('#editor .ed-times').hidden=timeMode==='none';
-  $('#timeText').textContent=timeMode==='none'?'Ingen tid':timeMode==='start'?start:timeMode==='end'?`senast ${end}`:`${start}–${end}`;
+  $('#startField').hidden=!hasStart;$('#endField').hidden=!hasEnd;$('#timeDash').hidden=!(hasStart&&hasEnd);$('#timeNone').hidden=timeMode!=='none';
+  $('#startText').textContent=start||'Start';$('#endText').textContent=timeMode==='end'?`senast ${end||'--:--'}`:end||'Slut';
   $$('#editor [data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===timeMode)));
   $('#durationPresets').hidden=timeMode!=='range';
   const remind=Number($('#taskRemind').value);$('#remindField').hidden=timeMode==='none';$('#remindText').textContent=remind<0?'Ingen':remind===0?'Vid tiden':remind===1440?'1 dag':duration(remind);
@@ -242,6 +242,8 @@ function taskFromForm(){return {id:editing?.id||uid(),title:$('#taskTitle').valu
 function updateOverlap(){if(!$('#taskStart').value)return;const candidate=taskFromForm();const overlaps=dayTasks(currentState(),candidate.date).filter(t=>t.key!==editing?.key&&!t.done&&t.start&&t.end&&candidate.start&&candidate.end&&minutes(t.start)<minutes(candidate.end)&&minutes(candidate.start)<minutes(t.end));$('#overlapHint').hidden=!overlaps.length;$('#overlapHint').textContent=overlaps.length?`Överlappar: ${overlaps.map(t=>t.title).join(', ')}.`:'';}
 $('#taskStart').addEventListener('input',updateOverlap);$('#taskEnd').addEventListener('input',updateOverlap);$('#taskDate').addEventListener('input',()=>{updateOverlap();syncEditor();});
 for(const id of ['#taskStart','#taskEnd'])$(id).addEventListener('input',syncEditor);
+// The times in the chip are the inputs themselves: a tap opens the wheel on a phone; with a mouse, open the picker.
+for(const id of ['#taskStart','#taskEnd'])$(id).addEventListener('click',e=>{if(matchMedia('(pointer: fine)').matches)try{e.target.showPicker();}catch{}});
 $('#taskNote').addEventListener('input',syncEditor);$('#editScope').addEventListener('change',syncEditScope);
 function patchOccurrence(s,t,patch){if(t.repeat==='none'){const base=s.tasks.find(x=>x.id===t.id);Object.assign(base,patch);}else s.exceptions[t.key]={...s.exceptions[t.key],...patch};}
 $('#taskForm').addEventListener('submit',event=>{
