@@ -203,17 +203,18 @@ body.is-time .page-heading,body.is-time .week-strip,body.is-time .content-grid{d
 #priorityChip[aria-pressed=true] .ed-chip-txt{display:inline}
 #repeatText:empty{display:none}
 .ed-date input{position:absolute;inset:0;width:100%;height:100%;opacity:.011;border:0;padding:0;font-size:16px;cursor:pointer}
+/* Time chip: the clock opens the mode panel, each time is an invisible input over its text so a tap opens the wheel directly. */
+.ed-time{gap:4px}.ed-time-mode{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.ed-time-mode[aria-expanded=true] svg{color:var(--amber)}.ed-time:has(.ed-time-mode[aria-expanded=true]){border-bottom-color:var(--amber)}
+.ed-time-part{position:relative;display:inline-flex;align-items:center;min-height:30px;color:var(--ink);cursor:pointer}.ed-time-part[hidden],#timeNone[hidden]{display:none}
+.ed-time-part input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:.011;border:0;padding:0;font-size:16px;cursor:pointer}
+.ed-time-part input::-webkit-calendar-picker-indicator{display:none}.ed-time-part:has(input:focus) span{color:var(--amber)}
 .ed-more{display:grid;gap:8px;padding:2px 0;animation:ttIn .18s var(--ease)}
-.ed-more[hidden],.ed-times[hidden]{display:none}
+.ed-more[hidden]{display:none}
 .ed-words{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
 .ed-words button{min-height:28px;padding:2px 0;font-size:13px;color:#aeb7c4;border-bottom:1.5px solid transparent}
 .ed-words button:hover{color:#ffd39f}
 .ed-words button[aria-pressed=true]{color:var(--amber);border-bottom-color:var(--amber)}
-.ed-times{display:flex;align-items:flex-end;gap:12px}
-.ed-times label{display:grid;gap:2px;font-size:11px;color:var(--muted)}
-.ed-times label[hidden]{display:none}
-.ed-times input{width:92px;min-height:0;padding:2px 0 4px;border:0;border-bottom:1px dashed #ffffff2e;border-radius:0;background:none;color:var(--amber);font-size:18px;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none}
-.ed-times input:focus{outline:none;border-bottom-color:var(--amber)}
 .ed-dash{color:var(--muted);padding-bottom:6px}
 .ed-muted{font-size:12px;color:var(--muted)}
 .ed-default{justify-self:start;padding:0;min-height:22px;font-size:11.5px}
@@ -231,7 +232,6 @@ body.is-time .page-heading,body.is-time .week-strip,body.is-time .content-grid{d
 .tt-scale.segmented button{flex:0 0 auto;min-height:34px;padding:4px 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;font-size:15px;color:var(--muted)}
 .tt-scale.segmented button:hover{color:#ffd39f}
 .tt-scale.segmented button[aria-pressed=true]{color:var(--amber);border-bottom-color:var(--amber);background:none}
-.ed-times input::-webkit-calendar-picker-indicator{display:none}
 
 /* Activities without cards (sketch C): each is a node on the timeline, centred on the line, that is also the tick;
    ring in the type colour (red when late, glowing amber while running), filled with a tick when done */
