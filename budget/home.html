@@ -1031,7 +1031,7 @@
 <link rel="stylesheet" href="ui-motion.css?v=20261020-surfaces-3">
 <script defer src="ui-motion.js?v=20261108-rest-1"></script>
 <link rel="stylesheet" href="pulse-motion.css?v=20261029-home-1">
-<link rel="stylesheet" href="home-listor-v1.css?v=20261129-weeknum-1">
+<link rel="stylesheet" href="home-listor-v1.css?v=20261130-weekline-1">
 <script defer src="pulse-motion.js?v=20261029-home-1" data-surfaces=".modal-overlay,#home-day-popover,#day-panel,.fp-floating-menu"></script>
   <script defer src="app-refresh.js?v=20261119-1"></script>
 </head>
@@ -1506,12 +1506,12 @@ function populateMonthGrid(grid, year, month, interactive) {
 
   grid.innerHTML = '';
 
-  // A small week number ("v.48") at the start of each row: in the Monday cell, or in the first empty cell of the first row.
+  // A small week number ("v.48") sits on each row's hairline where it starts: in the Monday cell, or in the first empty cell of the first row.
   function weekTag(iso) { return '<span class="cal-week-num" aria-hidden="true">v.' + getISOWeekNumber(iso) + '</span>'; }
   var firstISO = year + '-' + String(month+1).padStart(2,'0') + '-01';
   for (var e=0; e<firstDay; e++) {
-    var ec = document.createElement('div'); ec.className='cal-cell empty';
-    if (e === 0) ec.innerHTML = '<div class="cal-num-row"><span></span><span class="cal-num-right">' + weekTag(firstISO) + '</span></div>';
+    var ec = document.createElement('div'); ec.className='cal-cell empty' + (e === 0 ? ' has-week' : '');
+    if (e === 0) ec.innerHTML = weekTag(firstISO);
     grid.appendChild(ec);
   }
 
@@ -1546,8 +1546,9 @@ function populateMonthGrid(grid, year, month, interactive) {
       return { label:getHolidayPreviewLabel(h), title:h.name,
         color:h.type === 'official' ? '#F28B90' : '#2DD4BF', isHoliday:true };
     }));
-    var html = '<div class="cal-num-row"><div class="cal-num">'+d+'</div><span class="cal-num-right">' +
-      (new Date(year, month, d).getDay() === 1 ? weekTag(dateISO) : '') +
+    var isMonday = new Date(year, month, d).getDay() === 1;
+    if (isMonday) cell.className += ' has-week';
+    var html = (isMonday ? weekTag(dateISO) : '') + '<div class="cal-num-row"><div class="cal-num">'+d+'</div><span class="cal-num-right">' +
       (holidays.length ? '<span class="cal-holiday-mark" title="' + escHtml(holidays.map(function(h){return h.name;}).join(', ')) + '" aria-hidden="true"></span>' : '') +
       (items.length > 2 ? '<span class="cal-cell-extra" aria-hidden="true">+' + (items.length - 2) + '</span>' : '') + '</span></div>';
     if (items.length) {
