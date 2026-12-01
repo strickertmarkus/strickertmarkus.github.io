@@ -54,7 +54,7 @@
   function loadTransitionStability() {
     if (document.querySelector('script[data-exercise-session-transition-stability-v142]')) return;
     var script = document.createElement('script');
-    script.src = 'exercise-session-transition-stability-v142.js?v=20261127-rounds-1';
+    script.src = 'exercise-session-transition-stability-v142.js?v=20261201-rest-card-2';
     script.async = false;
     script.setAttribute('data-exercise-session-transition-stability-v142','true');
     document.head.appendChild(script);

@@ -154,6 +154,9 @@
         -webkit-backdrop-filter:blur(6px);
         cursor:pointer;
         -webkit-tap-highlight-color:transparent;
+        /* Scrolls when the sets and the overview are taller than the screen. */
+        overflow-y:auto;
+        overscroll-behavior:contain;
       }
       #session-between-overlay-v2.show { display:grid; }
       #session-between-overlay-v2 .bs-overlay-wrap { text-align:center; }
@@ -326,8 +329,9 @@
         '</div>' +
         '<div class="bs-skip">Tryck för att hoppa över</div>' +
       '</div>';
-    overlay.addEventListener('click', finishOverlay);
+    overlay.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('[data-rest-keep]'))) finishOverlay(); });
     overlay.addEventListener('keydown', function (e) {
+      if (e.target.closest && e.target.closest('[data-rest-keep]')) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finishOverlay(); }
     });
     document.body.appendChild(overlay);

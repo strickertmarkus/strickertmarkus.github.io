@@ -114,7 +114,9 @@
       'html body #session-modal.show .session-mode-title-v1 small b{color:rgb(var(--pf-rgb,52,211,153));font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:9.5px;margin-right:5px}',
       'html body #session-modal.show .session-mode-title-v1 small[hidden]{display:none}',
       'html body #session-modal.show.session-overview-mode .session-mode-title-v1{display:none}',
-      '#session-next-card-v1{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:min(380px,calc(100vw - 28px));',
+      // Room under the rest view so the card never covers the last overview rows.
+      '#session-between-overlay-v2 .bs-overlay-wrap{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}',
+      '#session-next-card-v1{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;width:min(380px,calc(100vw - 28px));',
       ' display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:20px;border:1px solid rgba(var(--pf-rgb,52,211,153),.28);',
       ' background:rgba(8,13,20,.94);box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 26px rgba(var(--pf-rgb,52,211,153),.10);',
       ' transform:translate(-50%,calc(100% + 40px));opacity:0;visibility:hidden;pointer-events:none;',
@@ -192,8 +194,8 @@
       '</span></div>' +
       '<div class="snp-copy"><div class="snp-kicker">Nästa</div><div class="snp-name"></div><div class="snp-sub"></div></div>';
     card.addEventListener('click', function () { if (manualUntil) closeManual(); });
-    var modal = document.getElementById('session-modal');
-    (modal || document.body).appendChild(card);
+    // In the body, so it also shows above the rest overlay (a body child laid over the session).
+    document.body.appendChild(card);
     return card;
   }
 
@@ -240,7 +242,7 @@
     if (up.kind === 'between') return 'Mellanövning · ' + up.seconds + ' s';
     if (up.kind === 'rest') return up.seconds + ' s vila, sedan ' + up.exercise;
     if (up.kind === 'set') return 'Set ' + up.setNo + ' av ' + up.sets;
-    return 'Efter detta set';
+    return up.afterRest ? 'Efter vilan' : 'Efter detta set';
   }
 
   /* What the card shows next: the upcoming between exercise / rest / exercise, or, while
@@ -263,11 +265,39 @@
   }
 
   /* Seconds the running set counts down from, or null when it counts up. */
-  function countdownSeconds(ex) {
+  function countdownSeconds(ex, state) {
     if (!ex) return null;
     if (ex.__betweenCustomV3) return Math.max(1, Number(ex.time) * 60);
     if (ex.kind === 'cardio' && ex.timerMode !== 'up' && Number(ex.time) > 0) return Number(ex.time) * 60;
+    // Automatic mode ends a strength set after its set time (exercise-auto-mode-v1.js), so it counts down too.
+    if (ex.kind !== 'cardio') {
+      try {
+        var cfg = window.ExAutoConfig ? window.ExAutoConfig.get(state.date || '') : null;
+        if (cfg && cfg.on && Number(cfg.seconds) > 0) return Number(cfg.seconds);
+      } catch (_) {}
+    }
     return null;
+  }
+
+  /* During a rest: the first set still to do from the current exercise on (the rest may run before
+     or after the session has moved to the next exercise). */
+  function nextAfterRest(state) {
+    var list = state.exercises || [];
+    for (var i = Math.max(0, Number(state.exerciseIndex) || 0); i < list.length; i++) {
+      var ex = list[i];
+      if (!ex || ex.__betweenCustomV3) continue;
+      var planned = ex.kind === 'cardio' ? 1 : Math.max(1, Number(ex.plannedSets) || 1);
+      var done = Array.isArray(state.logs && state.logs[i]) ? state.logs[i].length : 0;
+      if (done < planned) {
+        var name = String(ex.name || '').trim();
+        return done > 0 ? { kind: 'set', name: name, setNo: done + 1, sets: planned } : { kind: 'exercise', name: name, afterRest: true };
+      }
+    }
+    return null;
+  }
+  function restOverlay() {
+    var rest = document.getElementById('session-between-overlay-v2');
+    return rest && (rest.classList.contains('show') || rest.classList.contains('active')) ? rest : null;
   }
   function elapsedSeconds(state) {
     var end = state.__hypePaused && state.__hypePausedAt ? Number(state.__hypePausedAt) : Date.now();
@@ -334,8 +364,7 @@
     if (!modal || !modal.classList.contains('show') || modal.classList.contains('session-overview-mode')) return true;
     var pre = document.getElementById('session-pre-timer');
     if (pre && pre.classList.contains('show')) return true;
-    var rest = document.getElementById('session-between-overlay-v2');
-    if (rest && (rest.classList.contains('show') || rest.classList.contains('active'))) return true;
+    if (restOverlay()) return true;
     var done = document.getElementById('session-complete-box');
     return !!(done && done.classList.contains('show'));
   }
@@ -356,13 +385,20 @@
       closeManual();
     }
 
+    var rest = state && modal.classList.contains('show') && !modal.classList.contains('session-overview-mode') ? restOverlay() : null;
     var running = !!(open && state.setRunning && state.setStartedAt);
-    var up = running ? nextUp(state) : null;
+    var up = rest ? nextAfterRest(state) : running ? nextUp(state) : null;
     if (!up) { if (card) card.classList.remove('show'); return; }
 
     var ex = state.exercises[Math.max(0, Number(state.exerciseIndex) || 0)];
-    var limit = countdownSeconds(ex), elapsed = elapsedSeconds(state), preload, visible;
-    if (limit != null) {
+    var limit = countdownSeconds(ex, state), elapsed = running ? elapsedSeconds(state) : 0, preload, visible;
+    if (rest) {
+      // The whole rest shows what comes after it (from a moment in, until it ends).
+      var deadline = Number(rest.dataset.restDeadline) || 0, total = Number(rest.dataset.restTotalMs) || 0;
+      var restLeft = deadline ? (deadline - Date.now()) / 1000 : 0;
+      preload = true;
+      visible = restLeft > 0.6 && (!total || total / 1000 - restLeft >= 0.8);
+    } else if (limit != null) {
       var left = limit - elapsed;
       preload = left <= COUNTDOWN_PRELOAD_S;
       visible = left > 0 && left <= COUNTDOWN_SHOW_S;
