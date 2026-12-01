@@ -45,8 +45,8 @@
       // still queues mutations, which wakes every overlay observer again.
       var nextInert=new Set();
       if(top)Array.from(document.body.children).forEach(function(el){
-        // #cardio-focus is the session's own full-screen timer chrome ("Visa passet", the sets just done): it stays usable.
-        if(el===top||el.contains(top)||el.id==='toast'||el.id==='cardio-focus'||el.classList.contains('exercise-name-picker-v1')||/^(SCRIPT|STYLE|LINK)$/.test(el.tagName))return;
+        // #cardio-focus (the full-screen timer chrome) and [data-overlay-companion] parts (Auto's pass bar) stay usable over overlays.
+        if(el===top||el.contains(top)||el.id==='toast'||el.id==='cardio-focus'||el.hasAttribute('data-overlay-companion')||el.classList.contains('exercise-name-picker-v1')||/^(SCRIPT|STYLE|LINK)$/.test(el.tagName))return;
         nextInert.add(el);
       });
       inertNodes.forEach(function(value,el){if(!nextInert.has(el)){if(el.inert!==value)el.inert=value;inertNodes.delete(el);}});

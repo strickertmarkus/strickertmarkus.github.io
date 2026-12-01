@@ -86,7 +86,7 @@ window.FIREBASE_VAPID_KEY = "BDxkgYtOxV9Pwiz_IJk0wzLmZCXAd1Gkdo1yHdBwZZCJr-NdwkS
   }
 
   var pulseDefaultBoot = !embeddedFieldWorkspace;
-  var exerciseFastVersion = '20261201-rest-card-2';
+  var exerciseFastVersion = '20261201-auto-pause-1';
 
   /* Loader manifest v2. Network fetches may run concurrently, but auth-gate
      still executes these entries in this exact order. `group` documents the
@@ -97,7 +97,7 @@ window.FIREBASE_VAPID_KEY = "BDxkgYtOxV9Pwiz_IJk0wzLmZCXAd1Gkdo1yHdBwZZCJr-NdwkS
     {src:'exercise-session-enhancements.js',version:'20261111-countup-1',attr:'data-exercise-session-enhancements',group:'session-presentation'},
     {src:'exercise-session-runtime-core-v21.js',version:'20261111-countup-1',attr:'data-exercise-session-runtime-core-v21',group:'session-core'},
     {src:'exercise-session-theme-stability.js',attr:'data-exercise-session-theme-stability',group:'session-presentation'},
-    {src:'exercise-session-stable-details.js',version:'20261201-rest-card-2',attr:'data-exercise-session-stable-details',group:'session-presentation'},
+    {src:'exercise-session-stable-details.js',version:'20261201-auto-pause-1',attr:'data-exercise-session-stable-details',group:'session-presentation'},
     {src:'exercise-reload-recovery.js',attr:'data-exercise-reload-recovery',group:'boot-recovery'},
     {src:'exercise-points-3-6-7.js',attr:'data-exercise-points-3-6-7',group:'dashboard'},
     {src:'exercise-between-routing-v7.js',version:'20261127-rounds-1',attr:'data-exercise-between-routing-v7',group:'session-transition'},
@@ -118,10 +118,10 @@ window.FIREBASE_VAPID_KEY = "BDxkgYtOxV9Pwiz_IJk0wzLmZCXAd1Gkdo1yHdBwZZCJr-NdwkS
     {src:'exercise-session-stability-v55.js',attr:'data-exercise-session-stability-v55',group:'session-stability'},
     {src:'exercise-custom-transition-atomic-v56.js',version:'20261111-countup-1',attr:'data-exercise-custom-transition-atomic-v56',group:'session-transition'},
     {src:'exercise-pulse-flow-v58.js',version:'20261126-auto-rest-2',attr:'data-exercise-pulse-flow-v58',group:'pulse-presentation'},
-    {src:'exercise-pulse-flow-motion-v67.js',version:'20261126-smooth-1',attr:'data-exercise-pulse-flow-motion-v67',group:'motion'},
+    {src:'exercise-pulse-flow-motion-v67.js',version:'20261201-auto-pause-1',attr:'data-exercise-pulse-flow-motion-v67',group:'motion'},
     {src:'exercise-session-typography.js',attr:'data-exercise-session-typography',group:'pulse-presentation'},
     {src:'exercise-cardio-finish-v1.js',version:'20261127-rounds-1',attr:'data-exercise-cardio-finish-v1',group:'session-transition'},
-    {src:'exercise-auto-mode-v1.js',version:'20261127-rounds-1',attr:'data-exercise-auto-mode-v1',group:'session-transition'}
+    {src:'exercise-auto-mode-v1.js',version:'20261201-auto-pause-1',attr:'data-exercise-auto-mode-v1',group:'session-transition'}
   ];
   var exerciseAssetManifestV2 = embeddedFieldWorkspace
     ? allExerciseAssetManifestV2.filter(function (item) {
@@ -143,9 +143,9 @@ window.FIREBASE_VAPID_KEY = "BDxkgYtOxV9Pwiz_IJk0wzLmZCXAd1Gkdo1yHdBwZZCJr-NdwkS
         {src:'exercise-progress-consistency-v10.js',attr:'data-exercise-progress-consistency-v10'},
         {src:'exercise-pulse-flow-progress-marker-v92.js',attr:'data-exercise-pulse-flow-progress-marker-v92'},
         {src:'exercise-pulse-flow-completed-marker-v102.js',attr:'data-exercise-pulse-flow-completed-marker-v102'},
-        {src:'exercise-pulse-flow-ecg-glow-v104.js',version:'20261201-rest-card-2',attr:'data-exercise-pulse-flow-ecg-glow-v104'},
+        {src:'exercise-pulse-flow-ecg-glow-v104.js',version:'20261201-auto-pause-1',attr:'data-exercise-pulse-flow-ecg-glow-v104'},
         {src:'exercise-pulse-flow-canvas-glow-v130.js',attr:'data-exercise-pulse-flow-canvas-glow-v130'},
-        {src:'exercise-pulse-flow-canvas-glow-v131.js',version:'20261201-rest-card-2',attr:'data-exercise-pulse-flow-canvas-glow-v131'}
+        {src:'exercise-pulse-flow-canvas-glow-v131.js',version:'20261201-auto-pause-1',attr:'data-exercise-pulse-flow-canvas-glow-v131'}
       ])
     : [];
   window.__embeddedSessionAssetManifestV1 = embeddedSessionAssetManifestV1;
