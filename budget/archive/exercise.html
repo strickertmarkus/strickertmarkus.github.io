@@ -553,17 +553,17 @@ if(!window.__FIELD_EMBEDDED__){
 .archive-return{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:14px;z-index:200;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:9px 13px;border:1px solid #ff9a9170;border-radius:999px;background:#121821f2;color:#ffd2bd!important;font:600 12px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 16px #ff657a26}
 .archive-return:hover{background:#28202a}
 </style>
-<script defer src="training-overlay.js?v=20261201-rest-card-2"></script>
+<script defer src="training-overlay.js?v=20261201-auto-pause-1"></script>
 <link rel="stylesheet" href="training-pulse-embedded.css?v=20261107-t-1">
 <link rel="stylesheet" href="training-pulse-classic-builder-v1.css?v=20261103-log-day-1">
 <link rel="stylesheet" href="pulse-kit.css?v=20261027-kit-3">
-<link rel="stylesheet" href="pulse-builder-ui.css?v=20261127-new-top-1">
+<link rel="stylesheet" href="pulse-builder-ui.css?v=20261201-auto-pause-1">
 <link rel="stylesheet" href="pulse-tools-ui.css?v=20261029-plan-2">
 <link rel="stylesheet" href="pulse-log-ui.css?v=20261103-setlog-2">
 <link rel="stylesheet" href="pulse-motion.css?v=20261029-home-1">
 <script defer src="pulse-motion.js?v=20261103-history-back-3"></script>
 <script defer src="pulse-explore.js?v=20261111-countup-1"></script>
-<script defer src="pulse-builder-ui.js?v=20261127-rounds-1"></script>
+<script defer src="pulse-builder-ui.js?v=20261201-auto-pause-1"></script>
 <link rel="stylesheet" href="pulse-builder-rounds-v1.css?v=20261127-round-compact-1">
 <script defer src="pulse-builder-rounds-v1.js?v=20261127-round-compact-1"></script>
 <link rel="stylesheet" href="ui-motion.css?v=20261020-surfaces-3">
@@ -3037,7 +3037,9 @@ function stopSessionTimerLoop(){
 function updateSessionTimers(){
   if(!sessionState)return;
   var passSec=(Date.now()-sessionState.passStartedAt)/1000;
-  var setSec=sessionState.setRunning?(Date.now()-sessionState.setStartedAt)/1000:0;
+  // A paused set (the cardio ring, Auto's pause) stands still at the moment it was paused.
+  var setEnd=sessionState.__hypePaused&&sessionState.__hypePausedAt?sessionState.__hypePausedAt:Date.now();
+  var setSec=sessionState.setRunning?Math.max(0,(setEnd-sessionState.setStartedAt)/1000):0;
   var passEl=document.getElementById('session-pass-timer');
   var setEl=document.getElementById('session-set-timer');
   if(passEl)passEl.textContent=fmtSec(passSec);
@@ -3339,12 +3341,58 @@ function saveSessionWorkout(){
   var wks=getWorkouts();
   wks.push(wk);
   saveWorkouts(wks);
+  var templateName=updateTemplateFromSession(sessionState,exercises);
   if(vo2!==null)upsertVO2ForDate(sessionState.date,vo2);
   refreshTypeSuggestions();
   refreshAll();
   stopSessionMode(false);
-  showToast('Pass sparat från passläge.');
+  showToast(templateName?'Pass sparat. Mallpasset ”'+templateName+'” har fått passets vikter och reps.':'Pass sparat från passläge.');
   offerStretchAfter(wk);
+}
+
+/* A pass planned from a template (templateId on the planned pass) writes what was done back to
+   that template: per strength exercise (matched by name, in order) the set count, the top set's
+   weight and the most reps at it (bodyweight: most reps). Round exercises keep their sets (laps).
+   Later planned passes still holding the template's old exercises get the new ones too.
+   Returns the template's name when it changed. */
+function updateTemplateFromSession(state,done){
+  var byDate=getPlannedSessions(),primary=byDate[state.date]||{};
+  var planned=state.sourceExtraId?pulseExtraListV1(primary).find(function(e){return String(e.id)===String(state.sourceExtraId);}):primary;
+  var id=planned&&planned.templateId;
+  if(id==null||id==='')return '';
+  var templates=getTemplates(),at=templates.findIndex(function(t){return String(t.id)===String(id);});
+  if(at<0)return '';
+  var template=templates[at],before=JSON.stringify(template.exercises||[]);
+  var used={},changed=false;
+  var exercises=(template.exercises||[]).map(function(te){
+    if(!te||te.kind==='cardio')return te;
+    var k=exerciseNameKey(te.name);
+    var idx=done.findIndex(function(d,i){return !used[i]&&d.kind!=='cardio'&&exerciseNameKey(d.name)===k&&Array.isArray(d.logs)&&d.logs.length;});
+    if(idx<0)return te;
+    used[idx]=true;
+    var d=done[idx],bodyweight=te.weightMode==='bodyweight'||d.weightMode==='bodyweight',weight=0,reps=0;
+    d.logs.forEach(function(l){var lw=bodyweight?0:Number(l.actualWeight)||0,lr=Number(l.actualReps)||0;if(lw>weight||(lw===weight&&lr>reps)){weight=lw;reps=lr;}});
+    var next=Object.assign({},te);
+    if(!te.round)next.sets=d.logs.length;
+    if(reps)next.reps=reps;
+    if(!bodyweight&&weight)next.weight=weight;
+    if(next.sets!==te.sets||next.reps!==te.reps||next.weight!==te.weight){changed=true;return next;}
+    return te;
+  });
+  if(!changed)return '';
+  templates[at]=Object.assign({},template,{exercises:exercises});
+  saveTemplates(templates);
+  var copy=function(){return JSON.parse(JSON.stringify(exercises));},plansChanged=false;
+  Object.keys(byDate).forEach(function(date){
+    if(date<=state.date)return;
+    var day=byDate[date];if(!day)return;
+    [day].concat(pulseExtraListV1(day)).forEach(function(p){
+      if(p&&String(p.templateId)===String(id)&&JSON.stringify(p.exercises||[])===before){p.exercises=copy();plansChanged=true;}
+    });
+  });
+  if(plansChanged)savePlannedSessions(byDate);
+  try{refreshTemplateSelectors();}catch(_){}
+  return template.name||'';
 }
 
 /* After a saved pass: suggest the stretch routine that matches what was trained. Nothing starts by itself. */
@@ -4340,7 +4388,7 @@ window.addEventListener('firebase-sync',function(event){
 <script src="training-month-planner.js?v=20261106-plans-1"></script>
 <script src="training-pass-autofill.js?v=20261031-cardio-name-1"></script>
 <script src="exercise-auto-config-v1.js?v=20261120-auto-2"></script>
-<script src="training-exercise-history-fill-v1.js?v=20261119-liveedit-1"></script>
+<script src="training-exercise-history-fill-v1.js?v=20261201-auto-pause-1"></script>
 <script src="training-pulse-classic-templates-v1.js?v=20261107-t-1"></script>
 </body>
 </html>

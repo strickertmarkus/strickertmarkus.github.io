@@ -115,7 +115,25 @@
       '#session-auto-pop-v1 .am-chip{flex:1;appearance:none;cursor:pointer;padding:8px 0;border-radius:999px;font:600 12px/1 Inter,sans-serif;' +
         'border:1px solid rgba(255,255,255,.1);background:transparent;color:#c8d0da}' +
       '#session-auto-pop-v1 .am-chip[aria-pressed="true"]{border-color:rgba(var(--pf-rgb,251,146,60),.6);background:rgba(var(--pf-rgb,251,146,60),.12);color:var(--pf-soft,#FED7AA)}' +
-      '@media (prefers-reduced-motion:reduce){#session-auto-pop-v1{transition:none}}';
+      // Pass bar (Auto only): pause / play and the time left of the whole pass, in the title's place, above every overlay.
+      '#auto-pass-bar-v1{position:fixed;z-index:2147483620;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px 0 2px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;color:#eef2f6;opacity:0;pointer-events:none;transition:opacity .2s ease}' +
+      '#auto-pass-bar-v1.show{opacity:1;pointer-events:auto}' +
+      '#auto-pass-bar-v1 .apb-btn{appearance:none;flex:0 0 36px;width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;' +
+        'border:1px solid rgba(var(--apb-rgb,251,146,60),.38);background:rgba(var(--apb-rgb,251,146,60),.09);color:rgb(var(--apb-rgb,251,146,60));-webkit-tap-highlight-color:transparent}' +
+      '#auto-pass-bar-v1 .apb-btn:active{transform:scale(.95)}' +
+      '#auto-pass-bar-v1 .apb-btn svg{width:14px;height:14px;display:block}' +
+      '#auto-pass-bar-v1.is-paused .apb-btn{background:rgb(var(--apb-rgb,251,146,60));color:#0b0e13;box-shadow:0 0 16px rgba(var(--apb-rgb,251,146,60),.45)}' +
+      '#auto-pass-bar-v1 .apb-copy{display:grid;gap:4px;min-width:84px}' +
+      '#auto-pass-bar-v1 .apb-line{display:flex;align-items:baseline;gap:6px;white-space:nowrap}' +
+      '#auto-pass-bar-v1 .apb-time{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}' +
+      '#auto-pass-bar-v1 .apb-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b95a3}' +
+      '#auto-pass-bar-v1.is-paused .apb-label{color:rgb(var(--apb-rgb,251,146,60))}' +
+      '#auto-pass-bar-v1 .apb-track{position:relative;height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden}' +
+      '#auto-pass-bar-v1 .apb-fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--apb-p,0));border-radius:2px;background:rgb(var(--apb-rgb,251,146,60));box-shadow:0 0 8px rgba(var(--apb-rgb,251,146,60),.6);transition:transform .45s linear}' +
+      // Narrow phones: the time alone (the filled play button says it is paused).
+      '@media (max-width:360px){#auto-pass-bar-v1{gap:8px}#auto-pass-bar-v1 .apb-label{display:none}#auto-pass-bar-v1 .apb-copy{min-width:60px}}' +
+      'html.auto-pass-bar-on #session-modal .session-top .session-mode-title-v1{visibility:hidden}' +
+      '@media (prefers-reduced-motion:reduce){#session-auto-pop-v1,#auto-pass-bar-v1 .apb-fill{transition:none}}';
     document.head.appendChild(st);
   }
 
@@ -240,7 +258,7 @@
   /* Starts the next set once the session offers its start button (it can take a few frames). */
   function clickStartSoon(tries) {
     tries = tries || 0;
-    if (!settings.on) return;
+    if (!settings.on || paused) return;
     var b = controlButton(/^starta (set|nästa set|nästa övning)$/i);
     if (b) { b.click(); return; }
     if (tries < 40) setTimeout(function () { clickStartSoon(tries + 1); }, 50);
@@ -279,6 +297,182 @@
     }
   }
 
+  /* ── pause (Auto only): the set, the rest or the next start stand still until play ──
+     A running set pauses the session's own way (__hypePaused / __hypePausedAt, as the cardio ring
+     does), a rest through the rest owner (v142 pauseRest / resumeRest), and the engine starts
+     nothing while paused. Paused during the 5 s start timer: the set is paused the moment it starts. */
+  var paused = false, pausedSet = false, pendingPause = false, pauseAt = 0, pausedMs = 0;
+  function restOwner() { return window.__exerciseSessionTransitionStabilityV142 || null; }
+  function pauseSet(state) {
+    if (!state.setRunning || !state.setStartedAt || state.__hypePaused) return false;
+    state.__hypePaused = true; state.__hypePausedAt = Date.now();
+    return true;
+  }
+  function resumeSet(state) {
+    if (!state.__hypePaused) return;
+    if (state.__hypePausedAt && state.setStartedAt) state.setStartedAt += Math.max(0, Date.now() - state.__hypePausedAt);
+    state.__hypePaused = false; state.__hypePausedAt = null;
+  }
+  function setPaused(on) {
+    var state = getState();
+    if (!state || on === paused) return;
+    var owner = restOwner();
+    paused = on;
+    if (on) {
+      pauseAt = Date.now();
+      pausedSet = pauseSet(state);
+      if (owner && owner.pauseRest) owner.pauseRest();
+      pendingPause = visible('session-pre-timer');
+    } else {
+      pausedMs += Date.now() - pauseAt;
+      if (pausedSet) resumeSet(state);
+      pausedSet = false; pendingPause = false;
+      if (owner && owner.resumeRest) owner.resumeRest();
+      soon();
+    }
+    try { if (typeof window.updateSessionTimers === 'function') window.updateSessionTimers(); } catch (_) {}
+    leftAt = 0;
+    paintBar(state);
+  }
+  // Keeps the pause in step with what happens around it.
+  function syncPause(state, running) {
+    if (!paused) return;
+    if (!settings.on) { setPaused(false); return; }
+    if (running && !pausedSet) {
+      // The set began under a pause asked for during the 5 s timer: hold it at its start.
+      if (pendingPause) { pausedSet = pauseSet(state); pendingPause = false; }
+      // A set started by hand: the person is going on, so the pause ends.
+      else if (!state.__hypePaused) { paused = false; pausedMs += Date.now() - pauseAt; }
+    } else if (pausedSet && running && !state.__hypePaused) {
+      // Play from the cardio ring's own tap: Auto goes on too.
+      pausedSet = false; setPaused(false);
+    }
+  }
+
+  /* ── time left of the whole pass (Auto only), worked out from Auto's set time, the pass's rests,
+     between exercises, Auto's own rests and the 5 s start timer ── */
+  function preOn() { var t = document.getElementById('session-pretimer-toggle-v2'); return !t || t.getAttribute('aria-pressed') !== 'false'; }
+  function preFor(ex) { return preOn() && !(ex && ex.round && (ex.round.lap > 1 || ex.round.pos > 1)) ? 5 : 0; }
+  function setSeconds(ex) {
+    if (!ex) return 0;
+    if (ex.__betweenCustomV3) return Math.max(1, Number(ex.time) * 60);
+    if (ex.kind !== 'cardio') return settings.seconds;
+    return ex.timerMode !== 'up' && Number(ex.time) > 0 ? Number(ex.time) * 60 : 0;
+  }
+  function transitionSeconds(view, i, set, kind) {
+    var owner = restOwner(), cfg = null;
+    try { cfg = owner && owner.transitionConfig ? owner.transitionConfig(view(i, set), kind) : null; } catch (_) {}
+    var list = view.exercises, cur = list[i], next = list[i + 1];
+    var sameRound = kind === 'finish' && cur && next && cur.round && next.round && cur.round.id === next.round.id;
+    var exRest = kind === 'finish' && !sameRound ? settings.exerciseRest || 0 : 0;
+    if (cfg && cfg.type === 'rest') return cfg.seconds + exRest;
+    if (cfg && cfg.type === 'custom') return (preOn() ? 5 : 0) + cfg.seconds + Math.max(settings.betweenRest || 0, exRest);
+    return exRest;
+  }
+  function passLeft(state) {
+    var runtime = state.__betweenCustomRuntimeV3;
+    var exercises = state.exercises.slice(), logs = (state.logs || []).slice();
+    if (runtime && Number(runtime.index) >= 0) { exercises[runtime.index] = runtime.originalExercise; logs[runtime.index] = runtime.originalLogs; }
+    var view = function (i, set) { return Object.assign({}, state, { exercises: exercises, logs: logs, exerciseIndex: i, currentSet: set, __betweenCustomRuntimeV3: null, setRunning: false }); };
+    view.exercises = exercises;
+    var idx = Math.max(0, Number(state.exerciseIndex) || 0), cur = state.exercises[idx];
+    var running = !!(state.setRunning && state.setStartedAt);
+    var overlay = document.getElementById('session-between-overlay-v2');
+    var t = 0, consumed = false, skipPre = false, extra = 0, preEl = document.getElementById('session-pre-timer');
+    var preShown = visible('session-pre-timer'), preNum = preShown ? parseInt((preEl || {}).textContent, 10) : NaN;
+    var preLeft = isFinite(preNum) ? Math.min(5, Math.max(0, preNum)) : 5;
+    if (overlay && overlay.classList.contains('show') && (overlay.dataset.restDeadline || overlay.dataset.restPausedLeft)) {
+      t += overlay.dataset.restPausedLeft ? Number(overlay.dataset.restPausedLeft) / 1000 : Math.max(0, (Number(overlay.dataset.restDeadline) - Date.now()) / 1000);
+      consumed = true;
+    } else if (runtime) {
+      // A between exercise (Hopprep) is on: its time left, then Auto's rest after it.
+      t += running ? Math.max(0, setSeconds(cur) - elapsed(state)) : (preShown ? preLeft : preFor(cur)) + setSeconds(cur);
+      t += Math.max(settings.betweenRest || 0, runtime.transition === 'finish' ? settings.exerciseRest || 0 : 0);
+      consumed = true;
+    } else if (running) {
+      t += Math.max(0, setSeconds(cur) - elapsed(state));
+      extra = 1;
+    } else if (preShown) {
+      t += preLeft;
+      consumed = true; skipPre = true;
+    }
+    var first = true, started = (state.logs || []).some(function (l) { return Array.isArray(l) && l.length; }) || running;
+    for (var i = idx; i < exercises.length; i++) {
+      var ex = exercises[i];
+      if (!ex || ex.__betweenCustomV3) continue;
+      var planned = Math.max(1, Number(ex.plannedSets) || 1), done = (Array.isArray(logs[i]) ? logs[i].length : 0) + (i === idx ? extra : 0);
+      for (var set = done + 1; set <= planned; set++) {
+        if (!(first && consumed)) {
+          if (set > 1) t += transitionSeconds(view, i, set - 1, 'next');
+          else if (i > 0 && (started || i > idx)) t += transitionSeconds(view, i - 1, Math.max(1, Number(exercises[i - 1] && exercises[i - 1].plannedSets) || 1), 'finish');
+        }
+        if (!(first && skipPre)) t += preFor(ex);
+        t += setSeconds(ex);
+        first = false;
+      }
+    }
+    return t;
+  }
+
+  var bar = null, armAt = 0, barShown = false, leftCached = 0, leftAt = 0, leftPaused = false;
+  var PAUSE_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.2" height="11" rx="1" fill="currentColor"/><rect x="8.3" y="1.5" width="3.2" height="11" rx="1" fill="currentColor"/></svg>';
+  var PLAY_SVG = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.8v10.4a.8.8 0 0 0 1.2.7l8-5.2a.8.8 0 0 0 0-1.4l-8-5.2a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg>';
+  function ensureBar() {
+    if (bar && document.body.contains(bar)) return bar;
+    bar = document.createElement('div');
+    bar.id = 'auto-pass-bar-v1';
+    bar.setAttribute('data-overlay-companion', '');
+    bar.innerHTML = '<button type="button" class="apb-btn" aria-label="Pausa automatläget">' + PAUSE_SVG + '</button>' +
+      '<div class="apb-copy"><div class="apb-line"><span class="apb-time">0:00</span><span class="apb-label">kvar</span></div><div class="apb-track"><span class="apb-fill"></span></div></div>';
+    bar.querySelector('.apb-btn').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); setPaused(!paused); });
+    document.body.appendChild(bar);
+    return bar;
+  }
+  function clock(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s2).padStart(2, '0');
+  }
+  function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  function paintBar(state) {
+    var modal = document.getElementById('session-modal');
+    var open = !!(state && settings.on && modal && modal.classList.contains('show') && !modal.classList.contains('session-overview-mode') && !visible('session-complete-box'));
+    if (!open) {
+      if (bar && barShown) { bar.classList.remove('show'); barShown = false; document.documentElement.classList.remove('auto-pass-bar-on'); }
+      return;
+    }
+    ensureBar();
+    var title = modal.querySelector('.session-top .session-mode-title-v1') || modal.querySelector('.session-top .session-title');
+    var r = title && title.getBoundingClientRect();
+    if (r && r.height) {
+      var top = Math.round(r.top + r.height / 2 - 20) + "px", left = Math.round(r.left - 2) + "px";
+      if (bar.style.top !== top) bar.style.top = top;
+      if (bar.style.left !== left) bar.style.left = left;
+    }
+    var rgb = getComputedStyle(modal).getPropertyValue('--pf-rgb').trim();
+    if (rgb && bar.dataset.rgb !== rgb) { bar.dataset.rgb = rgb; bar.style.setProperty('--apb-rgb', rgb); }
+    // Worked out once a second (it reads the pass's rests); in between it counts down.
+    var now = paused ? pauseAt : Date.now(), left;
+    if (!leftAt || Date.now() - leftAt >= 1000 || paused !== leftPaused) {
+      try { leftCached = passLeft(state); } catch (_) { leftCached = 0; }
+      leftAt = Date.now(); leftPaused = paused;
+    }
+    left = paused ? leftCached : Math.max(0, leftCached - (Date.now() - leftAt) / 1000);
+    var spent = armAt ? Math.max(0, (now - armAt - pausedMs) / 1000) : 0;
+    var total = spent + left;
+    bar.style.setProperty('--apb-p', total > 0 ? (spent / total).toFixed(4) : '0');
+    setText(bar.querySelector('.apb-time'), clock(left));
+    setText(bar.querySelector('.apb-label'), paused ? 'Pausad' : 'kvar');
+    bar.classList.toggle('is-paused', paused);
+    var btn = bar.querySelector('.apb-btn'), want = paused ? 'play' : 'pause';
+    if (btn.dataset.icon !== want) {
+      btn.dataset.icon = want;
+      btn.innerHTML = paused ? PLAY_SVG : PAUSE_SVG;
+      btn.setAttribute('aria-label', paused ? 'Fortsätt automatläget' : 'Pausa automatläget');
+    }
+    if (!barShown) { bar.classList.add('show'); barShown = true; document.documentElement.classList.add('auto-pass-bar-on'); }
+  }
+
   /* ── engine ── */
   var armed = false;          // the pass is under way (a set has run with Auto on)
   var sawBetween = false;     // a between exercise has been running
@@ -291,7 +485,11 @@
     ensureToggle();
     var modal = document.getElementById('session-modal');
     var open = !!(state && modal && modal.classList.contains('show') && !modal.classList.contains('session-overview-mode'));
-    if (!state) { armed = false; sawBetween = false; needRest = false; lastRunIdx = -1; paintToggle(null); keepAwake(false); return; }
+    if (!state) {
+      armed = false; sawBetween = false; needRest = false; lastRunIdx = -1; paintToggle(null); keepAwake(false);
+      paused = false; pausedSet = false; pendingPause = false; pausedMs = 0; armAt = 0; paintBar(null);
+      return;
+    }
     refresh(state.date || '');
     keepAwake(open && settings.on);
     var ex = current(state);
@@ -300,8 +498,10 @@
     var idx = Number(state.exerciseIndex) || 0;
     if (running && ex && !ex.__betweenCustomV3) lastRunIdx = idx;
     if (!running && sawBetween && !(ex && ex.__betweenCustomV3) && !state.__betweenCustomRuntimeV3) { sawBetween = false; if (settings.on) needRest = true; }
-    if (!settings.on) { paintToggle(null); return; }
-    if (running) armed = true;
+    syncPause(state, running);
+    if (!settings.on) { paintToggle(null); paintBar(state); return; }
+    if (running) { armed = true; if (!armAt) armAt = Number(state.setStartedAt) || Date.now(); }
+    paintBar(state);
 
     // Seconds left in this set (strength by the chosen time, a between exercise by its own).
     var limit = null;
@@ -314,7 +514,7 @@
     var left = limit != null ? limit - elapsed(state) : null;
     paintToggle(left != null && !ex.__betweenCustomV3 ? left : null);
     if (resting) { restTick(); return; }
-    if (blocked() || state.__hypePaused) return;
+    if (paused || blocked() || state.__hypePaused) return;
 
     if (running && left != null) {
       var token = setToken(state);
@@ -354,7 +554,7 @@
       needRest = false;
       if (newExercise) lastRunIdx = idx;
       if (restSec > 0) {
-        startRest(state, restSec, newExercise ? 'Före nästa övning' : 'Efter mellanövningen', newExercise ? 'exercise' : 'set', function () { var b = controlButton(/^starta (set|nästa set|nästa övning)$/i); if (b && settings.on) b.click(); });
+        startRest(state, restSec, newExercise ? 'Före nästa övning' : 'Efter mellanövningen', newExercise ? 'exercise' : 'set', function () { var b = controlButton(/^starta (set|nästa set|nästa övning)$/i); if (b && settings.on && !paused) b.click(); });
         return;
       }
     }

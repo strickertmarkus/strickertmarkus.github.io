@@ -131,6 +131,7 @@
         if (!activeRest || overlay.dataset.transitionStabilityRestV142 !== 'true') return;
         event.preventDefault();
         event.stopImmediatePropagation();
+        if (activeRest.paused) return;   // paused in Auto: a tap does not skip
         finishRest();
       },true);
 
@@ -153,7 +154,7 @@
   }
 
   function paintRest() {
-    if (!activeRest) return;
+    if (!activeRest || activeRest.paused) return;
 
     var overlay = document.getElementById('session-between-overlay-v2');
     if (!overlay || overlay.dataset.transitionStabilityRestV142 !== 'true') {
@@ -193,7 +194,7 @@
       overlay.removeAttribute('data-between-type');
     }
     overlay.removeAttribute('data-transition-stability-rest-v142');
-    delete overlay.dataset.restDeadline;delete overlay.dataset.restTotalMs;delete overlay.dataset.restScope;
+    delete overlay.dataset.restDeadline;delete overlay.dataset.restTotalMs;delete overlay.dataset.restScope;delete overlay.dataset.restPausedLeft;overlay.classList.remove('is-paused');
     if (overlay.dataset.autoRestV118 === 'true' && owned) overlay.removeAttribute('data-auto-rest-v118');
   }
 
@@ -208,7 +209,7 @@
       overlay.classList.remove('show');
       overlay.removeAttribute('data-between-type');
       overlay.removeAttribute('data-transition-stability-rest-v142');
-      delete overlay.dataset.restDeadline;delete overlay.dataset.restTotalMs;delete overlay.dataset.restScope;
+      delete overlay.dataset.restDeadline;delete overlay.dataset.restTotalMs;delete overlay.dataset.restScope;delete overlay.dataset.restPausedLeft;overlay.classList.remove('is-paused');
       overlay.removeAttribute('data-auto-rest-v118');
     }
 
@@ -287,6 +288,28 @@
       if (controller2 && typeof controller2.normalizeSegments === 'function') controller2.normalizeSegments();
     } catch (_) {}
 
+    paintRest();
+    return true;
+  }
+
+  /* Auto's pause (exercise-auto-mode-v1.js): the rest stops where it is and goes on from there.
+     While paused the overlay carries data-rest-paused-left (ms) for the ring and the next card. */
+  function pauseRest() {
+    if (!activeRest || activeRest.paused) return false;
+    if (activeRest.timer) clearTimeout(activeRest.timer);
+    activeRest.timer = 0;
+    activeRest.paused = true;
+    activeRest.pausedLeft = Math.max(0,activeRest.deadline - Date.now());
+    var overlay = document.getElementById('session-between-overlay-v2');
+    if (overlay) { overlay.dataset.restPausedLeft = String(activeRest.pausedLeft); overlay.classList.add('is-paused'); }
+    return true;
+  }
+  function resumeRest() {
+    if (!activeRest || !activeRest.paused) return false;
+    activeRest.paused = false;
+    activeRest.deadline = Date.now() + activeRest.pausedLeft;
+    var overlay = document.getElementById('session-between-overlay-v2');
+    if (overlay) { overlay.dataset.restDeadline = String(activeRest.deadline); delete overlay.dataset.restPausedLeft; overlay.classList.remove('is-paused'); }
     paintRest();
     return true;
   }
@@ -444,7 +467,11 @@
     window.__exerciseSessionTransitionStabilityV142 = {
       sync:syncTransition,
       ensureOverlay:ensureOverlay,
-      beginRest:beginRest
+      beginRest:beginRest,
+      pauseRest:pauseRest,
+      resumeRest:resumeRest,
+      restPaused:function () { return !!(activeRest && activeRest.paused); },
+      transitionConfig:transitionConfig
     };
   }
 

@@ -25,6 +25,7 @@
   var VISIBLE_MS = 7000;
   var PRELOAD_AFTER_MS = 6000;
   var COUNTDOWN_SHOW_S = 10;    // sets that count down: this many seconds before the end
+  var AUTO_REST_SHOW_S = 10;    // rests in Auto: this many seconds before the next start
   var COUNTDOWN_PRELOAD_S = 25;
   var MANUAL_MS = 12000;        // the figure button keeps the card up this long
 
@@ -393,11 +394,13 @@
     var ex = state.exercises[Math.max(0, Number(state.exerciseIndex) || 0)];
     var limit = countdownSeconds(ex, state), elapsed = running ? elapsedSeconds(state) : 0, preload, visible;
     if (rest) {
-      // The whole rest shows what comes after it (from a moment in, until it ends).
+      // The rest shows what comes after it: from a moment in until it ends, and in Auto only its
+      // last AUTO_REST_SHOW_S seconds (the figure is loaded from the start, so it appears at once).
       var deadline = Number(rest.dataset.restDeadline) || 0, total = Number(rest.dataset.restTotalMs) || 0;
-      var restLeft = deadline ? (deadline - Date.now()) / 1000 : 0;
+      var restLeft = rest.dataset.restPausedLeft ? Number(rest.dataset.restPausedLeft) / 1000 : deadline ? (deadline - Date.now()) / 1000 : 0;
+      var auto = window.ExAutoConfig ? window.ExAutoConfig.get(state.date || '') : null;
       preload = true;
-      visible = restLeft > 0.6 && (!total || total / 1000 - restLeft >= 0.8);
+      visible = restLeft > 0.6 && (auto && auto.on ? restLeft <= AUTO_REST_SHOW_S : (!total || total / 1000 - restLeft >= 0.8));
     } else if (limit != null) {
       var left = limit - elapsed;
       preload = left <= COUNTDOWN_PRELOAD_S;

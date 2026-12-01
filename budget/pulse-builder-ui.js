@@ -441,6 +441,15 @@ function ownMatches(name,sq){
  var g=guideByName(name),muscles=g?g.muscles:musclesFromText(name);
  return muscles.some(function(m){return sq.muscles.indexOf(m)>=0;});
 }
+/* "Senast 67,5 kg × 10 · 4 set": the latest pass's top set (window.PulseExerciseHistory in
+   training-exercise-history-fill-v1.js), the values picking the exercise fills in. */
+function lastText(name){
+ var h=window.PulseExerciseHistory,top=null;
+ try{top=h&&h.latest(name);}catch(_e){}
+ if(!top)return '';
+ var kg=(Math.round(top.weight*100)/100).toLocaleString('sv-SE');
+ return 'Senast '+(top.bodyweight||!top.weight?top.reps+' reps':kg+' kg × '+top.reps)+' · '+top.sets+' set';
+}
 function renderOptions(row,query){
  var box=row.querySelector('.pbu-options');if(!box)return;
  var ctx=passContext(row),q=key(query),used=usedNames(row),current=key((nameInput(row)||{}).value);
@@ -466,7 +475,8 @@ function renderOptions(row,query){
   var limit=q?own.length:Math.min(own.length,6);
   ownHtml+='<div class="pbu-group">Dina övningar</div>';
   ownHtml+=own.slice(0,limit).map(function(e){
-   return '<div class="pbu-opt is-own'+(key(e.name)===current?' is-current':'')+'"><button type="button" class="pbu-opt-main" data-pbu-pick="'+esc(e.name)+'" data-pbu-kind-pick="'+e.kind+'"><span class="pbu-opt-copy"><span class="pbu-opt-name">'+esc(e.name)+'</span></span></button></div>';
+   var last=e.kind==='cardio'?'':lastText(e.name);
+   return '<div class="pbu-opt is-own'+(key(e.name)===current?' is-current':'')+'"><button type="button" class="pbu-opt-main" data-pbu-pick="'+esc(e.name)+'" data-pbu-kind-pick="'+e.kind+'"><span class="pbu-opt-copy"><span class="pbu-opt-name">'+esc(e.name)+'</span>'+(last?'<small class="pbu-last">'+esc(last)+'</small>':'')+'</span></button></div>';
   }).join('');
  }
  if(guide.length){
@@ -476,7 +486,7 @@ function renderOptions(row,query){
    return '<div class="pbu-opt'+(isUsed?' is-used':'')+(key(e.name)===current?' is-current':'')+'">'
     +'<button type="button" class="pbu-opt-main" data-pbu-pick="'+esc(e.name)+'" data-pbu-kind-pick="'+(e.group==='Kondition'?'cardio':'strength')+'" data-pbu-guide-id="'+e.id+'">'
     +'<span class="pbu-thumb is-small">'+(img?'<img alt="" src="assets/atlas-art-v1/'+img+'.webp" loading="lazy" decoding="async">':'')+'</span>'
-    +'<span class="pbu-opt-copy"><span class="pbu-opt-name">'+esc(e.name)+'</span><small>'+esc(e.muscles.slice(0,3).join(' · '))+(isUsed?' · redan i passet':'')+'</small></span></button>'
+    +'<span class="pbu-opt-copy"><span class="pbu-opt-name">'+esc(e.name)+'</span>'+(function(){var last=e.group==='Kondition'?'':lastText(e.name);return last?'<small class="pbu-last">'+esc(last)+'</small>':'<small>'+esc(e.muscles.slice(0,3).join(' · '))+(isUsed?' · redan i passet':'')+'</small>';})()+'</span></button>'
     +'<button type="button" class="pbu-link" data-pbu-guide="'+e.id+'" aria-label="Visa '+esc(e.name)+' i övningsguiden">Visa</button></div>';
   }).join('');
  }

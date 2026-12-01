@@ -1,15 +1,15 @@
 /*
  * Pass builder: picking a strength exercise you have done before (Axelpress …) fills in the
- * sets, reps and weight from your heaviest logged time with it: the highest weight, the reps you
- * did at that weight and how many sets that pass had. Bodyweight exercises take the most reps.
+ * sets, reps and weight from the latest pass with it: that pass's highest weight, the most reps
+ * you did at that weight and how many sets it had. Bodyweight exercises take the most reps.
  * Only when the exercise is picked (the name picker's change event), so values you type yourself
  * afterwards are kept. Works in the day builder (#day-workout-ex-list) and the template editor
  * that shares it. Reads the log through getWorkouts() in archive/exercise.html.
+ * window.PulseExerciseHistory.latest(name) gives the same values, for the picker's
+ * "Senast 67,5 kg × 10" line (pulse-builder-ui.js).
  */
 (function () {
   'use strict';
-  var list = document.getElementById('day-workout-ex-list');
-  if (!list) return;
 
   function key(name) {
     try { if (typeof window.exerciseNameKey === 'function') return window.exerciseNameKey(name); } catch (_) {}
@@ -17,33 +17,47 @@
   }
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
 
-  // The best logged time with this exercise: highest weight, then most reps, then latest.
-  function best(name) {
-    var wanted = key(name), top = null;
+  // The top set of one logged exercise: highest weight, then most reps at it.
+  function topSet(ex) {
+    var bodyweight = ex.weightMode === 'bodyweight';
+    var logs = Array.isArray(ex.logs) && ex.logs.length ? ex.logs : null;
+    var weight = 0, reps = 0, sets = logs ? logs.length : Math.max(1, num(ex.sets));
+    if (logs) {
+      logs.forEach(function (l) {
+        var lw = bodyweight ? 0 : num(l.actualWeight != null ? l.actualWeight : ex.weight), lr = num(l.actualReps != null ? l.actualReps : ex.reps);
+        if (lw > weight || (lw === weight && lr > reps)) { weight = lw; reps = lr; }
+      });
+    } else {
+      weight = bodyweight ? 0 : num(ex.weight);
+      reps = num(ex.reps);
+    }
+    return (reps || weight) ? { weight: weight, reps: reps, sets: sets, bodyweight: bodyweight } : null;
+  }
+
+  // The latest pass with this exercise (by date, then log id); within it the top set.
+  function latest(name) {
+    var wanted = key(name), found = null;
+    if (!wanted) return null;
     var workouts = [];
     try { workouts = typeof window.getWorkouts === 'function' ? window.getWorkouts() || [] : []; } catch (_) {}
     workouts.forEach(function (w) {
+      var date = String(w && w.date || ''), id = num(w && w.id);
       (Array.isArray(w && w.exercises) ? w.exercises : []).forEach(function (ex) {
-        if (!ex || key(ex.name) !== wanted || ex.kind === 'cardio') return;
-        var bodyweight = ex.weightMode === 'bodyweight';
-        var logs = Array.isArray(ex.logs) && ex.logs.length ? ex.logs : null;
-        var weight = 0, reps = 0, sets = logs ? logs.length : Math.max(1, num(ex.sets));
-        if (logs) {
-          logs.forEach(function (l) {
-            var lw = bodyweight ? 0 : num(l.actualWeight != null ? l.actualWeight : ex.weight), lr = num(l.actualReps != null ? l.actualReps : ex.reps);
-            if (lw > weight || (lw === weight && lr > reps)) { weight = lw; reps = lr; }
-          });
-        } else {
-          weight = bodyweight ? 0 : num(ex.weight);
-          reps = num(ex.reps);
-        }
-        if (!reps && !weight) return;
-        var cand = { weight: weight, reps: reps, sets: sets, bodyweight: bodyweight, date: String(w.date || '') };
-        if (!top || cand.weight > top.weight || (cand.weight === top.weight && (cand.reps > top.reps || (cand.reps === top.reps && cand.date > top.date)))) top = cand;
+        if (!ex || ex.kind === 'cardio' || key(ex.name) !== wanted) return;
+        var top = topSet(ex);
+        if (!top) return;
+        top.date = date; top.id = id;
+        var newer = !found || date > found.date || (date === found.date && id > found.id);
+        var sameBetter = found && date === found.date && id === found.id && (top.weight > found.weight || (top.weight === found.weight && top.reps > found.reps));
+        if (newer || sameBetter) found = top;
       });
     });
-    return top;
+    return found;
   }
+  window.PulseExerciseHistory = { latest: latest };
+
+  var list = document.getElementById('day-workout-ex-list');
+  if (!list) return;
 
   function setValue(input, value) {
     if (!input || input.disabled) return;
@@ -62,7 +76,7 @@
     var name = String(input.value || '').trim();
     if (!name || row.dataset.historyFilledFor === key(name)) return;
     row.dataset.historyFilledFor = key(name);
-    var found = best(name);
+    var found = latest(name);
     if (!found) return;
     if (found.bodyweight && typeof window.setExerciseWeightMode === 'function') window.setExerciseWeightMode(row, 'bodyweight');
     setValue(row.querySelector('[data-role="sets"]'), found.sets);
