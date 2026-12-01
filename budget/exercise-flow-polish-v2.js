@@ -348,8 +348,6 @@
           width:min(94vw,500px);
           margin-top:14px;
           padding:9px 10px;
-          max-height:170px;
-          overflow:auto;
         }
         .bs-rest-overview-row { font-size:9px; padding:4px 0; }
         .pretimer-builder-v2 { padding:9px 10px; }

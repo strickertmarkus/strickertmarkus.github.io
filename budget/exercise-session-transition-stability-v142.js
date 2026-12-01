@@ -125,7 +125,9 @@
     if (overlay.dataset.transitionStabilityV142Bound !== 'true') {
       overlay.dataset.transitionStabilityV142Bound = 'true';
 
+      // A tap skips the rest, except inside a [data-rest-keep] part (the editable sets just done).
       overlay.addEventListener('click',function (event) {
+        if (event.target.closest && event.target.closest('[data-rest-keep]')) return;
         if (!activeRest || overlay.dataset.transitionStabilityRestV142 !== 'true') return;
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -133,6 +135,7 @@
       },true);
 
       overlay.addEventListener('keydown',function (event) {
+        if (event.target.closest && event.target.closest('[data-rest-keep]')) return;
         if (!activeRest || overlay.dataset.transitionStabilityRestV142 !== 'true') return;
         if (event.key !== 'Enter' && event.key !== ' ') return;
         event.preventDefault();
