@@ -239,7 +239,7 @@
       links: []
     },
     {
-      id: 'fam', cat: 'side', motif: 'grid',
+      id: 'fam', cat: 'side', motif: 'phone',
       short: 'Family app',
       title: 'Family app',
       kind: 'Side project', where: 'Built at home', period: 'ongoing',
