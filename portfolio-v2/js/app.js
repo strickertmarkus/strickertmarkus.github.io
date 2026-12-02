@@ -160,6 +160,50 @@
       c.globalAlpha = .95; c.strokeStyle = '#FDBA74'; c.shadowColor = '#FDBA74'; c.shadowBlur = 14; c.lineCap = 'round';
       c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + ph * Math.PI * 2); c.stroke(); c.shadowBlur = 0; c.lineCap = 'butt';
     },
+    phone: function (c, w, h, t, col) { /* the family app on a phone: calendar, budget and list screens slide by, a finger taps */
+      var ph = h * .84, pw = Math.min(ph * .49, w * .34), px = w * .5 - pw / 2, py = (h - ph) / 2, r = pw * .16;
+      var SC = 3.2, n = Math.floor(t / SC), u = (t % SC) / SC, scene = n % 3, slide = u < .14 ? 1 - u / .14 : 0;
+      c.globalAlpha = .1; c.fillStyle = col; c.beginPath(); c.roundRect(px - pw * .12, py - pw * .08, pw * 1.24, ph + pw * .16, r * 1.5); c.fill();   /* soft glow */
+      c.globalAlpha = 1; c.fillStyle = '#10141C'; c.beginPath(); c.roundRect(px, py, pw, ph, r); c.fill();
+      c.globalAlpha = .35; c.strokeStyle = '#DCE3EC'; c.lineWidth = 1.2; c.stroke();
+      var sx = px + pw * .08, sy = py + pw * .2, sw = pw * .84, sh = ph - pw * .44;
+      c.save(); c.beginPath(); c.rect(sx, sy, sw, sh); c.clip();
+      function draw(k, off) {
+        var x0 = sx + off * sw, y = sy + 2;
+        c.globalAlpha = .9; c.fillStyle = '#DCE3EC'; c.beginPath(); c.roundRect(x0 + sw * .22, y, sw * .56, 3.2, 1.6); c.fill(); y += 11;   /* title */
+        if (k === 0) { /* calendar: today ringed, events as small bars */
+          var cw = sw / 5, ch = (sh - 18) / 5.2;
+          for (var i = 0; i < 20; i++) {
+            var cx0 = x0 + (i % 5) * cw, cy0 = y + Math.floor(i / 5) * ch, ev = (i * 7) % 5 === 1;
+            c.globalAlpha = .12; c.fillStyle = '#DCE3EC'; c.beginPath(); c.roundRect(cx0 + 1.5, cy0 + 1.5, cw - 3, ch - 3, 2.5); c.fill();
+            if (ev) { c.globalAlpha = .9; c.fillStyle = i % 2 ? '#38BDF8' : col; c.fillRect(cx0 + 3, cy0 + ch - 6, cw - 8, 2); }
+            if (i === 8) { c.globalAlpha = 1; c.strokeStyle = '#FDBA74'; c.lineWidth = 1.4; c.beginPath(); c.arc(cx0 + cw / 2, cy0 + ch / 2 - 1, Math.min(cw, ch) * .3, 0, 6.283); c.stroke(); }
+          }
+        } else if (k === 1) { /* budget: planned and spent bars growing */
+          for (var b = 0; b < 5; b++) {
+            var by = y + 4 + b * (sh - 24) / 5, full = sw * .86, grow = clamp01((u - .08 - b * .05) * 3), spent = [.62, .9, .4, .75, .55][b];
+            c.globalAlpha = .14; c.fillStyle = '#DCE3EC'; c.beginPath(); c.roundRect(x0 + sw * .07, by, full, 5, 2.5); c.fill();
+            c.globalAlpha = .9; c.fillStyle = spent > .85 ? '#F9A8B8' : b % 2 ? '#38BDF8' : col; c.beginPath(); c.roundRect(x0 + sw * .07, by, full * spent * grow, 5, 2.5); c.fill();
+          }
+        } else { /* list: items ticked one after another */
+          for (var j = 0; j < 5; j++) {
+            var ly = y + 6 + j * (sh - 24) / 5, done = u > .2 + j * .13;
+            c.globalAlpha = done ? .95 : .4; c.strokeStyle = done ? col : '#DCE3EC'; c.fillStyle = col; c.lineWidth = 1.2;
+            c.beginPath(); c.arc(x0 + sw * .14, ly + 2, 3.2, 0, 6.283); if (done) c.fill(); else c.stroke();
+            c.globalAlpha = done ? .3 : .55; c.fillStyle = '#DCE3EC'; c.beginPath(); c.roundRect(x0 + sw * .26, ly + .5, sw * (.4 + (j * 13 % 5) * .08), 3, 1.5); c.fill();
+          }
+        }
+      }
+      draw(scene, slide * 1); if (slide > 0) draw((scene + 2) % 3, slide - 1);
+      c.restore();
+      for (var d = 0; d < 3; d++) { c.globalAlpha = d === scene ? 1 : .3; c.fillStyle = d === scene ? '#FDBA74' : '#DCE3EC'; c.beginPath(); c.arc(px + pw / 2 + (d - 1) * pw * .16, py + ph - pw * .12, 2, 0, 6.283); c.fill(); }   /* tab bar */
+      var tu = (u - .62) / .3; if (tu > 0 && tu < 1) { /* a tap */
+        var tx = sx + sw * [.5, .7, .2][scene], ty = sy + sh * [.45, .35, .6][scene];
+        c.globalAlpha = (1 - tu) * .8; c.strokeStyle = '#FDBA74'; c.lineWidth = 1.5; c.beginPath(); c.arc(tx, ty, 3 + tu * 14, 0, 6.283); c.stroke();
+        c.globalAlpha = (1 - tu) * .5; c.fillStyle = '#FDBA74'; c.beginPath(); c.arc(tx, ty, 4, 0, 6.283); c.fill();
+      }
+      c.globalAlpha = 1;
+    },
     grid: function (c, w, h, t, col) { /* a month of cells and a row of budget bars */
       var cols = 7, rowsN = 4, gw = w * .5, cell = gw / cols, x0 = w * .08, y0 = h * .16, hot = pts('grid', 28, 17, function (r) { return r(); });
       for (var i = 0; i < cols * rowsN; i++) { var x = x0 + (i % cols) * cell, y = y0 + Math.floor(i / cols) * cell * .82, on = hot[i] > .7, pu = .5 + .5 * Math.sin(t * 1.2 + i); c.globalAlpha = on ? .25 + pu * .5 : .1; c.fillStyle = on ? col : '#DCE3EC'; c.beginPath(); c.roundRect(x + 3, y + 3, cell - 6, cell * .82 - 6, 5); c.fill(); }
@@ -302,10 +346,22 @@
   }
   var CATCHIPS = [['all', 'All'], ['engineering', 'Engineering', COLOR.engineering], ['research', 'Research', COLOR.research], ['side', 'Side projects', COLOR.side]];
 
-  /* ---------- home: featured work, three side by side on wide screens ---------- */
-  ['ta', 'sv', 'cme'].forEach(function (id, i) {
-    var p = P[id], a = h('a', 'feat rv', [motifWrap(p, 'home'), h('span', 'feat-t', [h('span', 'eyebrow', meta(p)), h('h3', null, p.title), h('p', null, p.desc), h('span', 'link go', ['Open project', arrow(1)])])]);
+  /* ---------- home: featured work, four side by side on wide screens ---------- */
+  /* The family app's card also opens its live demo full screen ("Try it live"). */
+  ['ta', 'sv', 'cme', 'fam'].forEach(function (id, i) {
+    var p = P[id], go = h('span', 'feat-acts', [h('span', 'link go', ['Open project', arrow(1)])]);
+    var a = h('a', 'feat rv', [motifWrap(p, 'home'), h('span', 'feat-t', [h('span', 'eyebrow', meta(p)), h('h3', null, p.title), h('p', null, p.desc), go])]);
     a.href = '#work/' + id; a.style.setProperty('--d', i); a.querySelector('.eyebrow').style.color = COLOR[p.cat]; a.querySelector('.eyebrow').style.display = 'block';
+    if (p.demo) {
+      var tryIt = h('span', 'link try-it', ['Try it live', arrow(1)]); tryIt.setAttribute('role', 'link'); tryIt.tabIndex = 0;
+      var launch = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        try { sessionStorage.setItem('demoBack', '#home'); } catch (_) {}
+        demoWorker().then(function () { location.href = p.demo.src; }, function () { location.hash = '#work/' + id; });
+      };
+      tryIt.addEventListener('click', launch); tryIt.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') launch(e); });
+      go.insertBefore(tryIt, go.firstChild);
+    }
     $('home-work').appendChild(a);
   });
 
@@ -463,17 +519,6 @@
     return h('section', 'block wide rv demo', [phone.el, text]);
   }
 
-  /* ---------- home: "Try it live", the family app and the training app in one phone ---------- */
-  (function () {
-    var apps = [['fam', 'Family app'], ['pulse', 'Training app']].filter(function (x) { return P[x[0]] && P[x[0]].demo; });
-    if (!apps.length || !$('try-phone')) return;
-    var phone = demoPhone(P[apps[0][0]].demo, '#home'), tip = $('try-tip'), about = h('a', 'link quiet', ['About the project', arrow(1)]);
-    function pick(id) { phone.show(P[id].demo); tip.textContent = P[id].demo.tip; about.href = '#work/' + id; }
-    $('try-phone').appendChild(phone.el);
-    $('try-acts').appendChild(openLink(phone)); $('try-acts').appendChild(about);
-    chips($('try-chips'), apps, pick);
-    pick(apps[0][0]);
-  })();
 
   /* Full-size view of one screen, with arrows and Esc. */
   function wrapDialogFocus(dialog, first, last) {
