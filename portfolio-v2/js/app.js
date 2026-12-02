@@ -403,36 +403,77 @@
     });
     return demoReady;
   }
-  function demoBlock(demo, back) {
-    var start = demo.src;
-    var screen = h('div', 'demo-screen', h('p', 'demo-wait', 'Starting the demo…')), phoneEl = h('div', 'demo-phone', screen);
-    var open = linkTo(start, 'Open the demo full screen'); open.removeAttribute('target'); open.removeAttribute('rel');
-    var text = h('div', 'demo-text', [
-      h('h3', null, 'Live demo'),
-      h('p', null, demo.tip + ' Everything runs in your browser on made-up numbers and names. Nothing is saved, and nothing reaches the app my family uses.'),
-      open, h('p', 'demo-note', 'Some parts need a login in the real app and are left out. Reload the page to start over.')
-    ]);
-    var el = h('section', 'block wide rv demo', [phoneEl, text]);
-    open.addEventListener('click', function (e) { e.preventDefault(); try { sessionStorage.setItem('demoBack', back); } catch (_) {} demoWorker().then(function () { location.href = start; }, function () { open.textContent = 'The demo needs a newer browser.'; }); });
+  /* The phone with a live demo inside, shared by the project pages and Home's "Try it live" band.
+     Wide screens load the app in the phone once it comes near the screen; phones show a still with
+     "Try it now" and open the demo full screen. phone.show(demo) switches to another app. */
+  var NARROW = '(max-width: 760px)';
+  function demoPhone(demo, back) {
+    var screen = h('div', 'demo-screen', h('p', 'demo-wait', 'Starting the demo…')), phoneEl = h('div', 'demo-phone', screen), frame = null, near = false;
+    var phone = { el: phoneEl, demo: demo };
+    phone.open = function () {
+      try { sessionStorage.setItem('demoBack', back); } catch (_) {}
+      return demoWorker().then(function () { location.href = phone.demo.src; });
+    };
+    function paint() {
+      if (window.matchMedia(NARROW).matches) {
+        var img = screen.querySelector('img') || h('img');
+        img.src = 'img/family/' + phone.demo.poster + '.jpg'; img.alt = '';
+        if (!img.parentNode) { screen.textContent = ''; screen.appendChild(img); screen.appendChild(h('span', 'demo-play', 'Try it now')); }
+        screen.classList.add('ready', 'poster');
+        return;
+      }
+      if (!near) return;
+      demoWorker().then(function () {
+        if (!phoneEl.isConnected) return;
+        if (!frame) {
+          frame = h('iframe'); frame.title = 'Live app demo';
+          frame.addEventListener('load', function () { screen.classList.add('ready'); });
+          screen.appendChild(frame);
+        }
+        if (frame.getAttribute('src') !== phone.demo.src) { screen.classList.remove('ready'); frame.src = phone.demo.src; }
+      }, function () { screen.firstChild.textContent = 'The demo needs a browser with service workers.'; });
+    }
+    phone.show = function (next) { phone.demo = next; paint(); };
+    screen.addEventListener('click', function () { if (screen.classList.contains('poster')) phone.open(); });
     var fit = function () { /* on desktop the whole phone fits the window height, below the top bar */
-      if (!el.isConnected && fit.done) { window.removeEventListener('resize', fit); return; } fit.done = true;
-      if (window.matchMedia('(max-width: 760px)').matches) { phoneEl.style.removeProperty('--s'); return; }
+      if (!phoneEl.isConnected && fit.done) { window.removeEventListener('resize', fit); return; } fit.done = true;
+      if (window.matchMedia(NARROW).matches) { phoneEl.style.removeProperty('--s'); return; }
       phoneEl.style.setProperty('--s', Math.max(.5, Math.min(.72, (window.innerHeight - 190) / 864)).toFixed(3));
     };
     fit(); window.addEventListener('resize', fit);
-    if (!window.matchMedia('(max-width: 760px)').matches) {
-      demoWorker().then(function () {
-        if (!el.isConnected) return;
-        var f = h('iframe'); f.src = start; f.title = 'Family app demo'; f.setAttribute('loading', 'lazy');
-        f.addEventListener('load', function () { screen.classList.add('ready'); });
-        screen.appendChild(f);
-      }, function () { screen.firstChild.textContent = 'The demo needs a browser with service workers.'; });
-    } else {
-      var img = h('img'); img.src = 'img/family/' + demo.poster + '.jpg'; img.alt = ''; screen.textContent = ''; screen.appendChild(img); screen.classList.add('ready', 'poster');
-      screen.addEventListener('click', function () { open.click(); });
-    }
-    return el;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { if (en.some(function (e) { return e.isIntersecting; })) { near = true; io.disconnect(); paint(); } }, { rootMargin: '400px 0px' });
+      io.observe(phoneEl);
+    } else near = true;
+    paint();
+    return phone;
   }
+  function openLink(phone) {
+    var a = h('a', 'link', ['Open the demo full screen', arrow(1)]); a.href = phone.demo.src;
+    a.addEventListener('click', function (e) { e.preventDefault(); phone.open().catch(function () { a.textContent = 'The demo needs a newer browser.'; }); });
+    return a;
+  }
+  function demoBlock(demo, back) {
+    var phone = demoPhone(demo, back);
+    var text = h('div', 'demo-text', [
+      h('h3', null, 'Live demo'),
+      h('p', null, demo.tip + ' Everything runs in your browser on made-up numbers and names. Nothing is saved, and nothing reaches the app my family uses.'),
+      openLink(phone), h('p', 'demo-note', 'Some parts need a login in the real app and are left out. Reload the page to start over.')
+    ]);
+    return h('section', 'block wide rv demo', [phone.el, text]);
+  }
+
+  /* ---------- home: "Try it live", the family app and the training app in one phone ---------- */
+  (function () {
+    var apps = [['fam', 'Family app'], ['pulse', 'Training app']].filter(function (x) { return P[x[0]] && P[x[0]].demo; });
+    if (!apps.length || !$('try-phone')) return;
+    var phone = demoPhone(P[apps[0][0]].demo, '#home'), tip = $('try-tip'), about = h('a', 'link quiet', ['About the project', arrow(1)]);
+    function pick(id) { phone.show(P[id].demo); tip.textContent = P[id].demo.tip; about.href = '#work/' + id; }
+    $('try-phone').appendChild(phone.el);
+    $('try-acts').appendChild(openLink(phone)); $('try-acts').appendChild(about);
+    chips($('try-chips'), apps, pick);
+    pick(apps[0][0]);
+  })();
 
   /* Full-size view of one screen, with arrows and Esc. */
   function wrapDialogFocus(dialog, first, last) {
