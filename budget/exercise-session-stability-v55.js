@@ -216,9 +216,9 @@
       }
       html.exercise-concept-pulse-home-v1 #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .timer-lbl {
         color:#718095 !important;
-        font-size:8px !important;
+        font-size:11px !important;
         font-weight:650 !important;
-        letter-spacing:1.1px !important;
+        letter-spacing:1px !important;
       }
       html.exercise-concept-pulse-home-v1 #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .timer-val {
         color:var(--pf-soft) !important;
@@ -355,9 +355,9 @@
         margin:0 !important;
         padding:10px 2px 8px !important;
         color:#67E8F9 !important;
-        font-size:8px !important;
+        font-size:11px !important;
         font-weight:750 !important;
-        letter-spacing:1.15px !important;
+        letter-spacing:1px !important;
         text-transform:uppercase !important;
       }
       html.exercise-concept-pulse-home-v1 body #session-between-overlay-v2 .bs-rest-overview-row {
@@ -369,7 +369,7 @@
         padding:7px 2px !important;
         border-top:1px solid rgba(148,163,184,.09) !important;
         background:transparent !important;
-        font-size:10px !important;
+        font-size:12px !important;
       }
       html.exercise-concept-pulse-home-v1 body #session-between-overlay-v2 .bs-rest-name {
         color:#7D8A9C !important;

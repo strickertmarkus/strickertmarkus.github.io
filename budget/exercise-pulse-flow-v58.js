@@ -188,9 +188,15 @@
         box-shadow:none !important;
         transition:none !important;
       }
+      /* Touch floor: buttons drawn under 44px get an invisible 44px hit area (what is drawn stays). */
+      #session-modal.show #session-auto-toggle-v1,#session-modal.show #session-pretimer-toggle-v2,#session-modal.show #session-energy-toggle,
+      #session-modal.show .session-top .session-cta { position:relative; }
+      #session-modal.show #session-auto-toggle-v1::before,#session-modal.show #session-pretimer-toggle-v2::before,#session-modal.show #session-energy-toggle::before,
+      #session-modal.show #session-figure-btn-v1::before { content:""; position:absolute; inset:-3px; border-radius:50%; }
+      #session-modal.show .session-top .session-cta::after { content:""; position:absolute; inset:-4px 0; }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .timer-lbl {
         color:#697789 !important;
-        font-size:8px !important;
+        font-size:11px !important;
         letter-spacing:1.05px !important;
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .timer-val {
@@ -299,7 +305,7 @@
         align-items:center;
         gap:5px;
         color:var(--pf-soft);
-        font-size:7.5px;
+        font-size:11px;
         line-height:1;
         font-weight:850;
         letter-spacing:1px;
@@ -346,7 +352,7 @@
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) #session-stable-details .stable-detail-label {
         color:#687689 !important;
-        font-size:7.5px !important;
+        font-size:11px !important;
         letter-spacing:.95px !important;
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) #session-stable-details .stable-detail-value {
@@ -370,7 +376,7 @@
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .hype-progress-title {
         color:#6F7C8E !important;
-        font-size:8px !important;
+        font-size:11px !important;
         letter-spacing:1px !important;
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .hype-progress-percent {
@@ -446,7 +452,7 @@
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .hype-progress-meta {
         margin-top:2px !important;
         color:#657285 !important;
-        font-size:8px !important;
+        font-size:11px !important;
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .hype-progress-legend {
         gap:10px !important;
@@ -465,7 +471,7 @@
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .session-log-section > div:first-child:not(#session-set-log) {
         color:#6E7B8D !important;
-        font-size:8px !important;
+        font-size:11px !important;
         letter-spacing:1px !important;
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) #session-set-log {
@@ -486,7 +492,7 @@
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) #session-set-log .set-tag {
         color:var(--pf-soft) !important;
-        font-size:9px !important;
+        font-size:11px !important;
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) #session-set-log input {
         height:34px !important;
@@ -550,7 +556,7 @@
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .session-grid > .session-card:nth-child(2) > div:first-child {
         color:#6C798B !important;
-        font-size:8px !important;
+        font-size:11px !important;
         letter-spacing:1px !important;
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .session-table th,
@@ -561,7 +567,7 @@
       }
       #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .session-table th {
         color:#697789 !important;
-        font-size:8px !important;
+        font-size:11px !important;
       }
 
       /* Rest gets the same ribbon at a slower cadence. */
@@ -663,7 +669,7 @@
         }
         .pulse-flow-band-v58 { height:67px; }
         .pulse-flow-band-v58 svg { inset:0 0 -3px;height:67px; }
-        .pulse-flow-status-v58 { top:5px;font-size:7px; }
+        .pulse-flow-status-v58 { top:5px;font-size:11px; }
         #session-modal.pulse-flow-v58.show:not(.session-overview-mode) #session-stable-details {
           padding:8px 0 9px !important;
         }
@@ -709,7 +715,7 @@
         .pulse-flow-band-v58 { height:58px; }
         .pulse-flow-band-v58 svg { height:61px; }
         #session-modal.pulse-flow-v58.show:not(.session-overview-mode) .hype-progress-meta {
-          font-size:7px !important;
+          font-size:11px !important;
         }
       }
 

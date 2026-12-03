@@ -121,13 +121,14 @@
       '#auto-pass-bar-v1 .apb-btn{appearance:none;flex:0 0 36px;width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;' +
         'border:1px solid rgba(var(--apb-rgb,251,146,60),.38);background:rgba(var(--apb-rgb,251,146,60),.09);color:rgb(var(--apb-rgb,251,146,60));-webkit-tap-highlight-color:transparent}' +
       '#auto-pass-bar-v1 .apb-btn:active{transform:scale(.95)}' +
+      '#auto-pass-bar-v1 .apb-btn{position:relative}#auto-pass-bar-v1 .apb-btn::after{content:"";position:absolute;inset:-4px;border-radius:50%}' +
       '#auto-pass-bar-v1.is-rest-next .apb-btn,#auto-pass-bar-v1.is-rest-next .apb-fill,#auto-pass-bar-v1.is-rest-next.is-paused .apb-label{filter:hue-rotate(-32deg) saturate(1.08)}' +
       '#auto-pass-bar-v1 .apb-btn svg{width:14px;height:14px;display:block}' +
       '#auto-pass-bar-v1.is-paused .apb-btn{background:rgb(var(--apb-rgb,251,146,60));color:#0b0e13;box-shadow:0 0 16px rgba(var(--apb-rgb,251,146,60),.45)}' +
       '#auto-pass-bar-v1 .apb-copy{display:grid;gap:4px;min-width:84px}' +
       '#auto-pass-bar-v1 .apb-line{display:flex;align-items:baseline;gap:6px;white-space:nowrap}' +
       '#auto-pass-bar-v1 .apb-time{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}' +
-      '#auto-pass-bar-v1 .apb-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8b95a3}' +
+      '#auto-pass-bar-v1 .apb-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8b95a3}' +
       '#auto-pass-bar-v1.is-paused .apb-label{color:rgb(var(--apb-rgb,251,146,60))}' +
       '#auto-pass-bar-v1 .apb-track{position:relative;height:3px;border-radius:2px;background:rgba(255,255,255,.09);overflow:hidden}' +
       '#auto-pass-bar-v1 .apb-fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--apb-p,0));border-radius:2px;background:rgb(var(--apb-rgb,251,146,60));box-shadow:0 0 8px rgba(var(--apb-rgb,251,146,60),.6);transition:transform .45s linear}' +
