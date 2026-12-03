@@ -686,7 +686,9 @@ var monthNames = ['jan.','feb.','mars','apr.','maj','juni','juli','aug.','sep.',
   }
 
   function chartTipAttrs(title,value,detail,color) {
-    return ' data-chart-tip="1" data-chart-tip-title="'+escapeHtml(title)+'" data-chart-tip-value="'+escapeHtml(value)+'" data-chart-tip-detail="'+escapeHtml(detail||'')+'"'+(color?' data-chart-tip-color="'+escapeHtml(color)+'"':'')+' tabindex="0"';
+    // Focusable for the tooltip, so it also needs a name for screen readers ("Tis 24 nov., Pull").
+    var label=[title,value,detail].filter(function(part){return part!=null&&String(part).trim();}).join(', ');
+    return ' data-chart-tip="1" data-chart-tip-title="'+escapeHtml(title)+'" data-chart-tip-value="'+escapeHtml(value)+'" data-chart-tip-detail="'+escapeHtml(detail||'')+'"'+(color?' data-chart-tip-color="'+escapeHtml(color)+'"':'')+' tabindex="0" role="img" aria-label="'+escapeHtml(label)+'"';
   }
   function ensureChartTooltip() {
     var tip=byId('field-chart-tooltip');
