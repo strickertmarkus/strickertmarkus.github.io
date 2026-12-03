@@ -2,8 +2,9 @@
  * Pass builder: picking a strength exercise you have done before (Axelpress …) fills in the
  * sets, reps and weight from the latest pass with it: that pass's highest weight, the most reps
  * you did at that weight and how many sets it had. Bodyweight exercises take the most reps.
- * Only when the exercise is picked (the name picker's change event), so values you type yourself
- * afterwards are kept. Works in the day builder (#day-workout-ex-list) and the template editor
+ * When the exercise is picked (the name picker's change event) and when a template fills the
+ * builder (fillList(true): template rows follow the latest pass); a programme's rows only get a
+ * missing weight (fillList(false)). Values you type yourself afterwards are kept. Works in the day builder (#day-workout-ex-list) and the template editor
  * that shares it. Reads the log through getWorkouts() in archive/exercise.html.
  * window.PulseExerciseHistory.latest(name) gives the same values, for the picker's
  * "Senast 67,5 kg × 10" line (pulse-builder-ui.js).
@@ -66,21 +67,47 @@
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
+  /* One row from the log. full: sets, reps and weight (the picked exercise, a template's rows);
+     otherwise only a missing weight (a programme's rows, which bring their own sets and reps).
+     Round rows keep their sets (laps). */
+  function fillRow(row, full) {
+    if (!row) return false;
+    var input = row.querySelector('.exercise-name-picker-input-v1') || row.querySelector('input[class$="-name"]');
+    var kind = row.querySelector('[class$="-kind"]');
+    if (!input || (kind && kind.value === 'cardio')) return false;
+    var name = String(input.value || '').trim();
+    if (!name) return false;
+    row.dataset.historyFilledFor = key(name);
+    var found = latest(name);
+    if (!found) return false;
+    var weightInput = row.querySelector('[data-role="weight"]');
+    if (!full) {
+      if (found.bodyweight || !found.weight || !weightInput || Number(String(weightInput.value).replace(',', '.')) > 0) return false;
+      setValue(weightInput, found.weight);
+      return true;
+    }
+    if (found.bodyweight && typeof window.setExerciseWeightMode === 'function') window.setExerciseWeightMode(row, 'bodyweight');
+    if (!row.dataset.roundV1) setValue(row.querySelector('[data-role="sets"]'), found.sets);
+    setValue(row.querySelector('[data-role="reps"]'), found.reps);
+    if (!found.bodyweight) setValue(weightInput, found.weight);
+    return true;
+  }
+  // Every row in the builder (after a template or a programme filled it).
+  function fillList(full) {
+    var count = 0;
+    list.querySelectorAll('.ex-row-item').forEach(function (row) { if (fillRow(row, full)) count++; });
+    return count;
+  }
+  window.PulseExerciseHistory.fillRow = fillRow;
+  window.PulseExerciseHistory.fillList = fillList;
+
   list.addEventListener('change', function (e) {
     var input = e.target;
     if (!input.matches || !input.matches('.exercise-name-picker-input-v1')) return;
     var row = input.closest('.ex-row-item');
-    var kind = row && row.querySelector('[class$="-kind"]');
-    if (!row || (kind && kind.value === 'cardio')) return;
     // Once per chosen name: a change event for the same name (re-renders, typing) changes nothing.
     var name = String(input.value || '').trim();
-    if (!name || row.dataset.historyFilledFor === key(name)) return;
-    row.dataset.historyFilledFor = key(name);
-    var found = latest(name);
-    if (!found) return;
-    if (found.bodyweight && typeof window.setExerciseWeightMode === 'function') window.setExerciseWeightMode(row, 'bodyweight');
-    setValue(row.querySelector('[data-role="sets"]'), found.sets);
-    setValue(row.querySelector('[data-role="reps"]'), found.reps);
-    if (!found.bodyweight) setValue(row.querySelector('[data-role="weight"]'), found.weight);
+    if (!row || !name || row.dataset.historyFilledFor === key(name)) return;
+    fillRow(row, true);
   });
 })();

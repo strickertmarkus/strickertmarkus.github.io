@@ -37,6 +37,8 @@ function setRows(exercises){
   if(row)row.dataset.betweenSetsV7=ex&&ex.betweenSets&&ex.betweenSets.enabled?JSON.stringify(ex.betweenSets):NO_BETWEEN;
  });
  else window.addDayWorkoutExRow();
+ // Template rows follow the latest pass with each exercise (sets, reps, weight).
+ if(Array.isArray(exercises)&&exercises.length&&window.PulseExerciseHistory&&window.PulseExerciseHistory.fillList)window.PulseExerciseHistory.fillList(true);
 }
 function populateSelect(selected){
  var select=byId('day-workout-template-select');

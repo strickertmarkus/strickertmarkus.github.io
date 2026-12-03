@@ -548,6 +548,7 @@
       document.getElementById('day-workout-type').value = template.type || template.name || 'Övrigt';
       document.getElementById('day-workout-ex-list').replaceChildren();
       template.exercises.forEach(function(exercise) { window.addDayWorkoutExRow(exercise); });
+      if (window.PulseExerciseHistory && window.PulseExerciseHistory.fillList) window.PulseExerciseHistory.fillList(true);
     }
   }
 

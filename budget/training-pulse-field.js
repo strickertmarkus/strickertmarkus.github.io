@@ -367,45 +367,51 @@ var monthNames = ['jan.','feb.','mars','apr.','maj','juni','juli','aug.','sep.',
       if(left.length)return whenLabel(d,i)+' · '+String(left[0].plan.name||left[0].plan.type);}
     return '';
   }
-  // One arc per pass toward the goal, in the pass's colour; extra passes as small sparks on an outer orbit.
+  /* One arc per active day toward the goal (day order), coloured by what the day held: strength
+     red, cardio cyan, stretch green, meditation yellow. Several kinds on one day make one arc that
+     runs through their colours (strength and cardio: red into cyan). A second of the same kind on
+     that day (two strength passes, two stretches) lies over the same arc on an outer track, as
+     many tracks out as needed. Days past the goal are small sparks on an outer orbit. */
+  var RO_KINDS=['strength','cardio','stretch','meditation'];
+  var RO_COLOURS={strength:'#ff657a',cardio:'#7fe3ef',stretch:'#b8e99b',meditation:'#f5d58c'};
+  function rhythmDays(week,zenDays){
+    var monday=startOfWeek(new Date()),days=[];
+    for(var d=0;d<7;d++){
+      var key=isoDate(shiftDate(monday,d)),zen=zenDays[key]||{};
+      var counts={strength:0,cardio:0,stretch:number(zen.stretch),meditation:number(zen.meditation)};
+      week.forEach(function(w){if(w.date===key)counts[workoutKind(w)==='cardio'?'cardio':'strength']++;});
+      var layers=[],depth=Math.max(counts.strength,counts.cardio,counts.stretch,counts.meditation);
+      for(var k=0;k<depth;k++)layers.push(RO_KINDS.filter(function(kind){return counts[kind]>k;}));
+      if(layers.length)days.push({date:key,layers:layers});
+    }
+    return days;
+  }
   function rhythmOrbit(week,goal,zenDays){
-    var R=46,c=60,gap=goal>6?6:10,seg=360/goal,s='<svg class="rhythm-orbit-svg" viewBox="0 0 120 120" aria-hidden="true"><defs><filter id="ro-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"/></filter><filter id="ro-glow-tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>';
-    var sorted=week.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date))||number(a.id)-number(b.id);});
-    function arc(i){var a0=(-90+i*seg+gap/2)*Math.PI/180,a1=(-90+(i+1)*seg-gap/2)*Math.PI/180;return 'M '+(c+R*Math.cos(a0)).toFixed(2)+' '+(c+R*Math.sin(a0)).toFixed(2)+' A '+R+' '+R+' 0 0 1 '+(c+R*Math.cos(a1)).toFixed(2)+' '+(c+R*Math.sin(a1)).toFixed(2);}
+    var R=46,c=60,gap=goal>6?6:10,seg=360/goal,defs='',s='';
+    function point(angle,r){var a=angle*Math.PI/180;return [c+r*Math.cos(a),c+r*Math.sin(a)];}
+    function arc(i,r){var p0=point(-90+i*seg+gap/2,r),p1=point(-90+(i+1)*seg-gap/2,r);return 'M '+p0[0].toFixed(2)+' '+p0[1].toFixed(2)+' A '+r+' '+r+' 0 0 1 '+p1[0].toFixed(2)+' '+p1[1].toFixed(2);}
+    // A stroke paint for one arc: a plain colour, or a gradient from the arc's start to its end.
+    function paint(i,r,kinds,id){
+      if(kinds.length===1)return RO_COLOURS[kinds[0]];
+      var p0=point(-90+i*seg+gap/2,r),p1=point(-90+(i+1)*seg-gap/2,r);
+      defs+='<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+p0[0].toFixed(2)+'" y1="'+p0[1].toFixed(2)+'" x2="'+p1[0].toFixed(2)+'" y2="'+p1[1].toFixed(2)+'">'+
+        kinds.map(function(kind,n){return '<stop offset="'+(kinds.length>1?Math.round(n/(kinds.length-1)*100):0)+'%" stop-color="'+RO_COLOURS[kind]+'"/>';}).join('')+'</linearGradient>';
+      return 'url(#'+id+')';
+    }
+    var days=rhythmDays(week,zenDays);
     for(var i=0;i<goal;i++){
-      var w=sorted[i];
-      if(w){var col=workoutKind(w)==='cardio'?'#7fe3ef':'#ff657a';s+='<path d="'+arc(i)+'" stroke="'+col+'" stroke-width="12" opacity=".5" filter="url(#ro-glow)"/><path d="'+arc(i)+'" stroke="'+col+'" stroke-width="6" opacity=".7" filter="url(#ro-glow-tight)"/><path class="ro-arc" d="'+arc(i)+'" stroke="'+col+'" stroke-width="4"/><path d="'+arc(i)+'" stroke="#fff" stroke-width="1.2" opacity=".45"/>';}
-      else s+='<path class="ro-empty" d="'+arc(i)+'"/>';
-    }
-    // The recovery tracks share the training ring's *four-stop* rhythm.
-    // Fill one segment per distinct day with that recovery type, regardless
-    // of whether one or several sessions were completed on that day.
-    // Keep these rings separate from the workout goal and centre count.
-    var monday=startOfWeek(new Date()),zenSlots=4,zenAngle=360/zenSlots,zenGap=10;
-    function zenArc(slot,r){
-      var a0=(-90+slot*zenAngle+zenGap/2)*Math.PI/180;
-      var a1=(-90+(slot+1)*zenAngle-zenGap/2)*Math.PI/180;
-      return 'M '+(c+r*Math.cos(a0)).toFixed(2)+' '+(c+r*Math.sin(a0)).toFixed(2)+
-        ' A '+r+' '+r+' 0 0 1 '+(c+r*Math.cos(a1)).toFixed(2)+' '+(c+r*Math.sin(a1)).toFixed(2);
-    }
-    ['stretch','meditation'].forEach(function(kind,index){
-      var radius=index?58:53,color=index?'#f5d58c':'#b8e99b',completed=0;
-      for(var day=0;day<7;day++){
-        var counts=zenDays[isoDate(shiftDate(monday,day))]||{};
-        if(number(counts[kind])>0)completed++;
+      var day=days[i];
+      if(!day){s+='<path class="ro-empty" d="'+arc(i,R)+'"/>';continue;}
+      var d=arc(i,R),col=paint(i,R,day.layers[0],'ro-g'+i);
+      s+='<path d="'+d+'" stroke="'+col+'" stroke-width="12" opacity=".5" filter="url(#ro-glow)"/><path d="'+d+'" stroke="'+col+'" stroke-width="6" opacity=".7" filter="url(#ro-glow-tight)"/><path class="ro-arc" d="'+d+'" stroke="'+col+'" stroke-width="4"/><path d="'+d+'" stroke="#fff" stroke-width="1.2" opacity=".45"/>';
+      for(var k=1;k<day.layers.length&&k<4;k++){
+        var r=R+2+k*5.5,dk=arc(i,r),ck=paint(i,r,day.layers[k],'ro-g'+i+'-'+k);
+        s+='<path class="ro-extra" d="'+dk+'" stroke="'+ck+'" stroke-width="2.7" filter="url(#ro-glow-tight)"/><path class="ro-extra-lit" d="'+dk+'" stroke="'+ck+'" stroke-width="2.15"/>';
       }
-      s+='<g class="ro-zen-track ro-zen-'+kind+'">';
-      for(var slot=0;slot<zenSlots;slot++){
-        var active=slot<completed,shape=zenArc(slot,radius);
-        s+='<path class="ro-zen-segment'+(active?' is-filled':'')+'" data-slot="'+slot+'" d="'+shape+'" stroke="'+(active?color:'#ffffff1d')+'" stroke-width="'+(active?2.7:1.65)+'"'+
-          (active?' filter="url(#ro-glow-tight)"':'')+'/>';
-        if(active)s+='<path class="ro-zen-lit" d="'+shape+'" stroke="'+color+'" stroke-width="2.15"/>';
-      }
-      s+='</g>';
-    });
-    var bonus=Math.max(0,sorted.length-goal);
-    if(bonus){s+='<g class="ro-bonus">';for(var j=0;j<Math.min(bonus,6);j++){var ang=(-90+j*(360/Math.min(bonus,6)))*Math.PI/180;s+='<circle cx="'+(c+56*Math.cos(ang)).toFixed(2)+'" cy="'+(c+56*Math.sin(ang)).toFixed(2)+'" r="2.2"/>';}s+='</g>';}
-    return s+'</svg>';
+    }
+    var bonus=Math.max(0,days.length-goal);
+    if(bonus){s+='<g class="ro-bonus">';for(var j=0;j<Math.min(bonus,6);j++){var ang=(-90+j*(360/Math.min(bonus,6)))*Math.PI/180;s+='<circle cx="'+(c+64*Math.cos(ang)).toFixed(2)+'" cy="'+(c+64*Math.sin(ang)).toFixed(2)+'" r="2.2"/>';}s+='</g>';}
+    return '<svg class="rhythm-orbit-svg" viewBox="0 0 120 120" aria-hidden="true"><defs><filter id="ro-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"/></filter><filter id="ro-glow-tight" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8"/></filter>'+defs+'</defs>'+s+'</svg>';
   }
   function renderRhythm() {
     var week=workoutsInWeek(new Date()),goal=Math.max(1,number(data.goals.weeklyWk)||4);

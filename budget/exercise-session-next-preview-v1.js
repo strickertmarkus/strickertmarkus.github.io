@@ -317,8 +317,10 @@
     button.hidden = true;
     button.setAttribute('aria-label', 'Visa övningen');
     button.setAttribute('aria-pressed', 'false');
-    button.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<circle cx="12" cy="4.6" r="2"/><path d="M12 7.5v6.5M12 14l-3 6.5M12 14l3 6.5M7 10.5l5-2 5 2"/></svg>';
+    // A cube with turning arrows: the exercise in 3D (the figure turns).
+    button.innerHTML = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M12 4.5l6 3.4v6.8l-6 3.4-6-3.4V7.9z"/><path d="M6.2 8.1L12 11.4l5.8-3.3M12 11.4v6.5"/>' +
+      '<path d="M20.5 9.5a9 9 0 0 1-2 9.6M3.5 14.5a9 9 0 0 1 2-9.6"/><path d="M18.3 16.8l.3 2.4 2.3-.6M5.7 7.2l-.3-2.4-2.3.6"/></svg>';
     button.addEventListener('click', function (e) {
       e.stopPropagation();
       if (manualUntil) { closeManual(); return; }
