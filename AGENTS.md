@@ -36,7 +36,7 @@
 | Zen data (sessions, own routines, cloud) | `budget/zen-store.js` — other pages read `ZenStore`, never their own Firebase listener |
 | Zen session clock and step time | `budget/zen-model.js` |
 | Zen session view and its 200 ms tick | `budget/zen.js` (`tick`) |
-| Training overview (hero, week, log, charts) | `budget/training-pulse-field.js` |
+| Training overview (hero, week, log, charts) | `budget/training-pulse-field.js` (legibility floor: functional text ≥11px and secondary grey `#78838e` ≥4.5:1 on the field; controls drawn under 44px get an invisible 44px hit area via `::after` or negative margins, see the touch-floor block at the end of `training-pulse-field.css`; chart tooltip cells carry `role="img"` and an `aria-label` from `chartTipAttrs`) |
 | Week ring on the training home (`rhythmOrbit`): one arc per active day toward the goal, in day order (a stretch- or meditation-only day counts as a day); several kinds that day make one arc that runs through their colours (strength `#ff657a`, cardio `#7fe3ef`, stretch `#b8e99b`, meditation `#f5d58c`, `linearGradient` from the arc's start to its end); a second of the same kind on that day lies over the arc on an outer track (`.ro-extra`); days past the goal are sparks on an outer orbit; the count in the middle stays passes | `budget/training-pulse-field.js` (`rhythmDays`, `rhythmOrbit`) |
 | Pass builder layout and main button | `budget/pulse-builder-ui.js` + `.css` |
 | Running pass, summary and save | `budget/archive/exercise.html` (`sessionDoneWork`, `saveSessionWorkout`) |
