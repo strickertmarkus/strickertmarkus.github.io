@@ -1084,10 +1084,9 @@ body{padding-bottom:calc(63px + env(safe-area-inset-bottom,0px))}
 .wd4[data-plan-kind="stretch"]:not(.is-complete) .wd-type,.wd4[data-plan-kind="meditation"]:not(.is-complete) .wd-type{opacity:.7}
 
 
-/* Zen recovery in the main orbit and eight-week rhythm map.
-   Strength/cardio /4 remains the primary ring and primary pass count. */
-.rhythm-orbit-svg .ro-zen-track{pointer-events:none}
-.rhythm-orbit-svg .ro-zen-track path{fill:none;stroke-linecap:round}
+/* Main orbit: one arc per active day (several kinds that day run through their colours);
+   a second of the same kind lies over the arc on an outer track (.ro-extra). */
+.rhythm-orbit-svg .ro-extra,.rhythm-orbit-svg .ro-extra-lit{pointer-events:none}
 .rhythm-zen-facts{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px!important}
 .rhythm-zen-mark{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:#c4c5c9}
 .rhythm-zen-mark::before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%}

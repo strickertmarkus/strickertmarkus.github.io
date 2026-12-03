@@ -78,6 +78,8 @@
     list.innerHTML = '';
     var importedRows=rowsFor(plan);
     importedRows.forEach(function (row) { win.addDayWorkoutExRow(row); });
+    // The programme brings sets and reps; a weight it leaves open comes from the latest pass.
+    if (win.PulseExerciseHistory && win.PulseExerciseHistory.fillList) win.PulseExerciseHistory.fillList(false);
     // A previously planned stretch/meditation on this date can leave the
     // embedded builder in Zen mode even after the visible fields are changed.
     // Reset that mode for a strength programme, without touching saved data.

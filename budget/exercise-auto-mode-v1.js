@@ -121,6 +121,7 @@
       '#auto-pass-bar-v1 .apb-btn{appearance:none;flex:0 0 36px;width:36px;height:36px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;' +
         'border:1px solid rgba(var(--apb-rgb,251,146,60),.38);background:rgba(var(--apb-rgb,251,146,60),.09);color:rgb(var(--apb-rgb,251,146,60));-webkit-tap-highlight-color:transparent}' +
       '#auto-pass-bar-v1 .apb-btn:active{transform:scale(.95)}' +
+      '#auto-pass-bar-v1.is-rest-next .apb-btn,#auto-pass-bar-v1.is-rest-next .apb-fill,#auto-pass-bar-v1.is-rest-next.is-paused .apb-label{filter:hue-rotate(-32deg) saturate(1.08)}' +
       '#auto-pass-bar-v1 .apb-btn svg{width:14px;height:14px;display:block}' +
       '#auto-pass-bar-v1.is-paused .apb-btn{background:rgb(var(--apb-rgb,251,146,60));color:#0b0e13;box-shadow:0 0 16px rgba(var(--apb-rgb,251,146,60),.45)}' +
       '#auto-pass-bar-v1 .apb-copy{display:grid;gap:4px;min-width:84px}' +
@@ -449,8 +450,14 @@
       if (bar.style.top !== top) bar.style.top = top;
       if (bar.style.left !== left) bar.style.left = left;
     }
-    var rgb = getComputedStyle(modal).getPropertyValue('--pf-rgb').trim();
+    // The bar takes the colour of what is on screen: a rest's own colour (and the rest before the
+    // next exercise turned green the same way, exercise-pulse-flow-v58.js), otherwise the session's.
+    var rest = document.getElementById('session-between-overlay-v2');
+    rest = rest && rest.classList.contains('show') ? rest : null;
+    var rgb = getComputedStyle(rest || modal).getPropertyValue('--pf-rgb').trim();
     if (rgb && bar.dataset.rgb !== rgb) { bar.dataset.rgb = rgb; bar.style.setProperty('--apb-rgb', rgb); }
+    var green = !!(rest && rest.dataset.restScope === 'exercise');
+    if (bar.classList.contains('is-rest-next') !== green) bar.classList.toggle('is-rest-next', green);
     // Worked out once a second (it reads the pass's rests); in between it counts down.
     var now = paused ? pauseAt : Date.now(), left;
     if (!leftAt || Date.now() - leftAt >= 1000 || paused !== leftPaused) {
