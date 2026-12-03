@@ -64,12 +64,13 @@
       #bs-last-set-v1.bls-in-focus{--pf-rgb:248,113,113;position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 50px);z-index:3;width:min(430px,86vw);max-height:calc(59dvh - min(162px,41vw) - 94px - max(14px,env(safe-area-inset-top)) - 62px);overflow:auto;margin:0;padding:8px 2px 2px;border-top:0;transform:translateX(-50%);pointer-events:auto}
       html.cardio-focus-dragging #bs-last-set-v1.bls-in-focus{display:none}
       #bs-last-set-v1 .bls-head{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
-      #bs-last-set-v1 .bls-set{display:flex;align-items:center;gap:14px;min-height:34px}
+      #bs-last-set-v1 .bls-set{display:flex;align-items:center;gap:14px;min-height:40px}
+      #bs-last-set-v1 .bls-value::after{content:"";position:absolute;inset:-8px -6px}
       #bs-last-set-v1 .bls-no{width:46px;color:#7D8A9C;font:600 12px Inter,system-ui,sans-serif}
       #bs-last-set-v1[hidden]{display:none}
-      #bs-last-set-v1 .bls-label{color:rgb(var(--pf-rgb,34,211,238));font:700 10px/1.2 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+      #bs-last-set-v1 .bls-label{color:rgb(var(--pf-rgb,34,211,238));font:700 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
       #bs-last-set-v1 .bls-name{color:#E2E8F0;font:600 14px/1.3 Inter,system-ui,sans-serif}
-      #bs-last-set-v1 .bls-value{padding:4px 2px;border:0;background:none;color:#A8B3C2;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline dashed rgba(var(--pf-rgb,34,211,238),.5);text-decoration-thickness:1.5px;text-underline-offset:6px}
+      #bs-last-set-v1 .bls-value{position:relative;padding:4px 2px;border:0;background:none;color:#A8B3C2;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:underline dashed rgba(var(--pf-rgb,34,211,238),.5);text-decoration-thickness:1.5px;text-underline-offset:6px}
       #bs-last-set-v1 .bls-value b{color:#F1F5F9;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;margin-right:3px}
       #bs-last-set-v1 .bls-bw{color:#A8B3C2;font:500 13px Inter,system-ui,sans-serif}
       #bs-last-set-v1 .sd-edit{display:flex;align-items:center;gap:4px}
