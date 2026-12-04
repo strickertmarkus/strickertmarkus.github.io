@@ -253,7 +253,7 @@
 /* Fixed dialog geometry: only the content column scrolls, never the modal shell.
    Prevent native date/time min-content from pushing controls outside the viewport. */
 html:has(dialog:modal),body:has(dialog:modal){overflow:hidden!important;overscroll-behavior:none}
-dialog[open]:not(.inline-editor){
+dialog[open]:not(#editor){
   position:fixed!important;inset:0!important;top:0!important;left:0!important;
   right:0!important;bottom:0!important;transform:none!important;margin:auto!important;
   width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);
@@ -261,33 +261,6 @@ dialog[open]:not(.inline-editor){
   overflow:hidden!important;overflow-x:hidden!important;
   overscroll-behavior:contain;isolation:isolate;
 }
-#editor[open]{display:block}
-#editor[open] #edit-form{display:flex;flex-direction:column;min-width:0;max-height:calc(100dvh - 24px);overflow:hidden}
-#editor[open] .dialog-head,#editor[open] .dialog-actions{position:relative;top:auto;bottom:auto;flex:0 0 auto}
-#editor[open] .fields{
-  min-width:0;min-height:0;max-width:100%;width:100%;box-sizing:border-box;
-  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  scrollbar-gutter:stable;align-content:start;grid-auto-rows:max-content;
-  gap:11px;padding:14px 16px;grid-template-columns:repeat(2,minmax(0,1fr))
-}
-#editor[open] .fields label{min-width:0;max-width:100%;overflow:hidden}
-#editor[open] .fields .wide{grid-column:1/-1}
-#editor[open] .form-note{flex:0 0 auto;margin:7px 16px;font-size:10px;line-height:1.4}
-#editor[open] #form-error{flex:0 0 auto;margin:0 16px;font-size:11px}
-#editor[open] .dialog-head{padding:13px 16px}
-#editor[open] .dialog-actions{padding:10px 16px}
-#editor[open] .fields input,#editor[open] .fields select,#editor[open] .fields textarea{
-  box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:16px
-}
-#editor[open] .fields input[type=date],
-#editor[open] .fields input[type=time],
-#editor[open] .fields input[type=datetime-local]{
-  display:block;width:100%;min-width:0;max-width:100%;min-height:40px;height:40px;
-  padding:6px 7px;text-align:left;direction:ltr;
-}
-#editor[open] .fields input::-webkit-date-and-time-value{min-width:0;text-align:left}
-#editor[open] .fields input::-webkit-datetime-edit{padding:0;min-width:0;max-width:100%}
-#editor[open] .fields input::-webkit-calendar-picker-indicator{margin-left:auto;min-width:12px}
 #trash-dialog[open],#utility[open]{display:flex;flex-direction:column}
 #trash-dialog[open] .dialog-head,#utility[open] .dialog-head{position:relative;top:auto;flex:0 0 auto}
 #trash-dialog[open] #trash-list,#utility[open] #utility-body{
@@ -299,119 +272,9 @@ dialog[open]:not(.inline-editor){
 #viewer[open]{overflow:hidden!important;display:flex;flex-direction:column;align-items:stretch}
 #viewer[open] #viewer-body{flex:1;min-height:0;max-width:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 @media(max-width:620px){
-  #editor[open] .fields{grid-template-columns:minmax(0,1fr);padding:11px 13px;gap:10px}
-  #editor[open] .fields label.wide{grid-column:1}
-  dialog[open]:not(.inline-editor){max-height:calc(100dvh - 14px);width:calc(100vw - 14px);max-width:calc(100vw - 14px)}
-  #editor[open] #edit-form{max-height:calc(100dvh - 14px)}
-  #editor[open] .dialog-head{padding:11px 13px}
-  #editor[open] .dialog-actions{padding:9px 13px}
-  #editor[open] .form-note{margin:5px 13px}
+  dialog[open]:not(#editor){max-height:calc(100dvh - 14px);width:calc(100vw - 14px);max-width:calc(100vw - 14px)}
 }
 
-/* 2026-10-17 compact booking/budget editor: native Safari picker, compact layout,
-   permanently reachable Save action, no horizontal movement of the modal shell. */
-#editor[open]{max-height:calc(100dvh - 20px);width:min(590px,calc(100vw - 16px));max-width:calc(100vw - 16px)}
-#editor[open] #edit-form{max-height:calc(100dvh - 20px)}
-#editor[open] .dialog-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:9px;padding:10px 12px;min-height:58px;
-}
-#editor[open] .travel-editor-title{flex:1;min-width:0}
-#editor[open] .travel-editor-title .eyebrow{font-size:9px;letter-spacing:.17em}
-#editor[open] #edit-title{margin:1px 0 0;font-size:clamp(18px,4.8vw,25px);line-height:1.15}
-#editor[open] .travel-editor-header-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
-#editor[open] .travel-dialog-save{
-  min-width:68px;min-height:35px;padding:7px 13px;border-radius:9px;
-  font-size:12px;line-height:1.2;font-weight:700
-}
-#editor[open] #close{width:35px;height:35px;min-width:35px;min-height:35px;padding:0;border-radius:9px}
-#editor[open] .fields{gap:9px;padding:12px 14px;align-content:start;grid-auto-rows:max-content}
-#editor[open] .fields label{gap:4px;min-width:0;max-width:100%;font-size:11px;line-height:1.4}
-#editor[open] .fields label input:not([type=checkbox]):not([type=file]){
-  min-height:39px;height:39px;padding:8px 10px;border-radius:8px
-}
-#editor[open] .fields label select{
-  appearance:none;-webkit-appearance:none;min-height:44px;height:44px;line-height:20px;
-  padding:8px 30px 8px 10px;border-radius:8px;background-color:var(--bg);
-  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
-  background-position:calc(100% - 15px) 19px,calc(100% - 10px) 19px;background-size:5px 5px;background-repeat:no-repeat;
-}
-#editor[open] .fields label textarea{padding:8px 10px;min-height:85px;border-radius:8px}
-#editor[open] .fields label.wide{grid-column:1/-1}
-#editor[open] .form-note{display:none}
-#editor[open] .travel-editor-draft-link{grid-column:1/-1;margin-top:0}
-#editor[open] .travel-editor-draft-link button{min-height:28px;padding:4px 2px;font-size:10px;color:var(--muted)}
-#editor[open] .dialog-actions:has(#delete[hidden]){display:none!important}
-#editor[open] .dialog-actions{padding:7px 13px}
-#editor[open] .dialog-actions #delete{min-height:30px;padding:4px 8px;font-size:10px;background:none;border:0}
-#editor[open] .travel-editor-advanced{grid-column:1/-1;min-width:0;margin:2px 0 1px;padding:0;border-top:1px solid var(--line)}
-#editor[open] .travel-editor-advanced summary{
-  list-style:none;cursor:pointer;color:var(--accent);font-size:11px;
-  padding:9px 2px 7px;min-height:34px
-}
-#editor[open] .travel-editor-advanced summary::-webkit-details-marker{display:none}
-#editor[open] .travel-editor-advanced summary::before{content:"+";font-size:15px;vertical-align:-1px;margin-right:7px}
-#editor[open] .travel-editor-advanced[open] summary::before{content:"−"}
-#editor[open] .travel-editor-advanced-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;padding:7px 0 8px;align-content:start
-}
-#editor[open] .travel-editor-advanced-grid>label{min-width:0;max-width:100%}
-#editor[open] .travel-editor-advanced-grid>label.wide{grid-column:1/-1}
-/* A real input spans the whole control (for iOS's native picker). Its intrinsic
-   date shadow content is visually replaced so it cannot stretch beyond the card. */
-#editor[open] .fields .travel-picker-face{
-  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;
-  gap:5px;box-sizing:border-box;min-width:0;max-width:100%;width:100%;
-  height:39px;min-height:39px;overflow:hidden;border:1px solid #ffffff22;
-  border-radius:8px;background:#0f141d;color:var(--ink);padding:6px 10px;
-}
-#editor[open] .fields .travel-picker-value{
-  min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-  font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums;pointer-events:none
-}
-#editor[open] .fields .travel-picker-face svg{
-  flex:0 0 15px;width:15px;height:15px;fill:none;stroke:var(--accent);
-  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
-}
-#editor[open] .fields .travel-picker-face input[type=date],
-#editor[open] .fields .travel-picker-face input[type=time],
-#editor[open] .fields .travel-picker-face input[type=datetime-local]{
-  position:absolute!important;inset:0!important;display:block!important;
-  box-sizing:border-box!important;width:100%!important;height:100%!important;
-  min-width:0!important;max-width:100%!important;min-height:0!important;
-  margin:0!important;padding:0!important;border:0!important;
-  opacity:0!important;cursor:pointer!important;z-index:2!important;
-}
-#editor[open] .fields .travel-picker-face:focus-within{
-  border-color:var(--accent);box-shadow:0 0 0 2px #fdba7420
-}
-/* Pair each booking date with its time in a single row, rather than stacking four
-   full-width fields. The custom picker face has no Safari min-content overflow. */
-@media(max-width:620px){
-  #editor[open]{max-height:calc(100dvh - 16px)}
-  #editor[open] #edit-form{max-height:calc(100dvh - 16px)}
-  #editor[open] .fields{padding:10px 12px;gap:9px}
-  #editor[data-editor-type="booking"][open] .fields{
-    grid-template-columns:repeat(2,minmax(0,1fr))
-  }
-  #editor[data-editor-type="booking"][open] .fields>label.travel-field-category,
-  #editor[data-editor-type="booking"][open] .fields>label.travel-field-title,
-  #editor[data-editor-type="booking"][open] .fields>label.travel-field-location,
-  #editor[data-editor-type="booking"][open] .fields>label.travel-field-status{
-    grid-column:1/-1
-  }
-  #editor[open] .travel-editor-advanced-grid{grid-template-columns:minmax(0,1fr)}
-  #editor[open] .travel-editor-advanced-grid>label{grid-column:1/-1}
-}
-@media(max-width:350px){
-  #editor[data-editor-type="booking"][open] .fields{
-    grid-template-columns:minmax(0,1fr)
-  }
-  #editor[open] .travel-editor-title .eyebrow{font-size:8px}
-  #editor[open] #edit-title{font-size:18px}
-  #editor[open] .travel-dialog-save{min-width:59px;padding:7px 9px}
-}
 .travel-budget-target{
   display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
   gap:2px;min-width:0
@@ -468,15 +331,6 @@ dialog[open]:not(.inline-editor){
 .calendar-days.day-view .calendar-event small{font-size:11px}
 .calendar-days.day-view .calendar-event{left:calc(49px + (100% - 51px)*var(--lane)/var(--lanes));width:calc((100% - 51px)/var(--lanes) - 3px)}
 .calendar-days.day-view .calendar-slot span{font-size:11px}
-/* Ordinary record editing is a panel in the page; only trip-wide settings use a modal. */
-#editor.inline-editor[open]{position:static!important;inset:auto!important;transform:none!important;display:block;grid-column:1/-1;width:100%;max-width:100%;height:auto;max-height:none!important;margin:16px 0!important;border:1px solid #fdba7440;border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:none;scroll-margin-top:16px;overflow:visible}
-#editor.inline-editor[open] #edit-form{max-height:none;overflow:visible}
-#editor.inline-editor[open] .fields{overflow:visible;max-height:none}
-#editor.inline-editor[open] .dialog-head{position:static;max-width:100%}
-#editor.inline-editor[open] .fields textarea{min-height:100px}
-#editor.inline-editor[data-editor-type=note] .fields textarea{min-height:210px;line-height:1.8;background:#ffffff02}
-#editor.inline-editor[data-editor-type=note]{border-top:3px solid var(--accent)}
-#editor.inline-editor[open] .dialog-actions{position:static}
 .expense-quick{display:grid;grid-template-columns:minmax(0,2fr) minmax(90px,1fr) minmax(100px,1fr) auto;gap:12px;padding:20px;border:1px solid #fdba7430;border-radius:17px;background:#fdba7405;margin:18px 0 22px;align-items:end}
 .expense-quick label,.expense-extra label{display:grid;gap:5px;min-width:0;font-size:11px;color:var(--muted)}
 .expense-quick input,.expense-quick select{width:100%;min-width:0;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}
@@ -533,9 +387,7 @@ dialog[open]:not(.inline-editor){
  .budget-category-figures{gap:15px;font-size:11px}
  .places-list>.grid{grid-template-columns:1fr}.map-panel .map-frame{height:310px}
  .direct-upload{flex-direction:column;align-items:start;padding:15px;gap:3px}
- #editor.inline-editor[open] .dialog-head{gap:8px}#editor.inline-editor[open] #edit-title{font-size:18px}
 }
-@media(prefers-reduced-motion:reduce){#editor.inline-editor[open]{scroll-behavior:auto}}
 
 /* Six travel workspaces: navigation stays quiet; each workspace owns its layout. */
 .view-switch{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 26px;border-bottom:1px solid var(--line)}
@@ -870,16 +722,36 @@ dialog[open]:not(.inline-editor){
   #content[data-rendered-tab="booking"] .booking-top{gap:5px}
 }
 
-/* Trip head: open, in the family-site style (title, one meta line, the countdown as a sentence). */
-.trip-head{position:relative;padding:6px 0 4px;isolation:isolate}
-.trip-head .hero-cover{position:absolute;inset:-12px -24px auto;height:calc(100% + 24px);width:calc(100% + 48px);object-fit:cover;opacity:.2;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
-.trip-head h2{margin:0;font-size:clamp(30px,4.4vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.08;overflow-wrap:anywhere;text-wrap:balance}
-.trip-meta{margin:10px 0 0;font-size:14px;color:#c2c8d1}
-.trip-people{margin:4px 0 0;font-size:13px;color:var(--muted)}
-.trip-count{margin:14px 0 0;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
-.trip-count strong{color:var(--accent);font-size:22px;font-weight:500}
-.trip-count span{margin-left:4px}
-.trip-actions{display:flex;gap:20px;margin-top:10px}
+/* Trip head (sketch C): title and countdown, the route day by day, important notes behind a dashed perforation. */
+.trip-head{position:relative;padding:6px 0 0;isolation:isolate}
+.trip-head .hero-cover{position:absolute;inset:-12px -24px auto;height:calc(100% + 24px);width:calc(100% + 48px);object-fit:cover;opacity:.18;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.trip-head-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.trip-head-title{min-width:0}
+.trip-head h2{margin:0;font-size:clamp(28px,4.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.08;overflow-wrap:anywhere;text-wrap:balance}
+.trip-meta{margin:8px 0 0;font-size:14px;color:#c2c8d1}
+.trip-count{flex:none;margin:2px 0 0;display:grid;justify-items:end;text-align:right}
+.trip-count strong{color:var(--accent);font-size:clamp(34px,5vw,46px);line-height:.95;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.trip-count span{margin-top:4px;font-size:12px;color:var(--muted)}
+.trip-route{position:relative;display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));grid-template-rows:18px auto;row-gap:6px;margin:22px 0 4px}
+.trip-route-line{grid-column:1/-1;grid-row:1;align-self:center;margin:0 calc(50% / var(--days));border-top:1.5px dashed #fdba7466}
+.trip-route-day{grid-row:1;justify-self:center;display:grid;place-items:center;width:28px;height:28px;margin:-5px 0;padding:0;border:0;border-radius:50%;background:transparent;min-height:0}
+.trip-route-day i{width:9px;height:9px;border-radius:50%;background:var(--tone);opacity:.6;transition:transform .2s}
+.trip-route-day.is-edge i{width:13px;height:13px;opacity:1}
+.trip-route-day.is-past i{opacity:.3}
+.trip-route-day.is-today i{width:14px;height:14px;opacity:1;background:#161b22;box-shadow:0 0 0 2.5px var(--tone),0 0 14px var(--tone)}
+.trip-route-day:hover i{transform:scale(1.25)}
+.trip-route-city{grid-row:2;justify-self:start;min-width:0;padding-left:calc(50% / (var(--days)) - 7px);font-size:12px;color:var(--tone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trip-route-city.is-last{justify-self:end;text-align:right;padding-left:0}
+.trip-notes{margin:16px 0 0;border-top:1.5px dashed #ffffff22}
+.trip-note{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:44px;padding:11px 0;border:0;border-bottom:1px dashed #ffffff14;border-radius:0;background:transparent;color:#d7dce3;text-align:left;font-size:14px}
+.trip-note svg{flex:none;width:17px;height:17px;margin-top:1px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trip-note span{min-width:0;display:grid;gap:2px}
+.trip-note strong{font-weight:500;color:var(--ink)}
+.trip-note em{font-style:normal;line-height:1.45;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.trip-note strong+em{color:#aab3bf}
+.trip-note:hover strong,.trip-note:hover em:first-child{color:var(--accent)}
+.trip-notes-more{padding-left:27px;font-size:13px}
+.trip-actions{display:flex;gap:20px;margin-top:8px}
 .trip-actions .text-button{padding-left:0;padding-right:0;min-height:40px;font-size:13px}
 /* The overview has no section heading of its own (the tab already says it). */
 #workspace:has(#content[data-rendered-tab="overview"]) .section-head{display:none}
@@ -889,3 +761,79 @@ dialog[open]:not(.inline-editor){
 .tl-stops .tl-note{color:#b5becb;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tl-stops .tl-place+.tl-note{margin-top:-6px}
 @media(max-width:420px){.tl-stops button{grid-template-columns:56px minmax(0,1fr)}.tl-stops small{display:none}}
+
+/* Editing sheet: from the bottom on phones, from the right on wide screens. No boxed fields:
+   a borderless name, chips for short choices, then rows (icon, label, value) on hairlines. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#editor{position:fixed;inset:auto 0 0 0;width:100%;max-width:640px;max-height:calc(100dvh - 24px);margin:0 auto;padding:0;border:0;border-radius:24px 24px 0 0;background:#161b22;color:var(--ink);overflow:hidden;box-shadow:0 -18px 50px -20px #000c}
+#editor[open]{display:flex;flex-direction:column}
+#editor::backdrop{background:#05070bb8;backdrop-filter:blur(4px)}
+#edit-form{display:flex;flex-direction:column;min-height:0;max-height:inherit;flex:1}
+#editor .sheet-grab{flex:none;width:38px;height:4px;margin:9px auto 0;border-radius:2px;background:#ffffff26}
+#editor .sheet-head{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:4px 14px 2px;position:static;border:0;background:transparent}
+#editor .sheet-head h2{margin:0;font-size:14px;font-weight:500;color:var(--muted);text-align:center;white-space:nowrap}
+#editor .sheet-cancel,#editor .sheet-save{width:auto;min-height:44px;padding:0 6px;border:0;background:transparent;font-size:15px}
+#editor .sheet-cancel{justify-self:start;color:var(--muted)}
+#editor .sheet-save{justify-self:end;color:var(--accent);font-weight:600}
+#editor .sheet-save:disabled{opacity:.5}
+#editor .fields{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:block;padding:4px 20px 18px}
+#editor .sheet-name{display:block;margin:6px 0 10px}
+#editor .sheet-name input{width:100%;padding:6px 0;border:0;border-radius:0;background:transparent;color:var(--ink);font-size:26px;font-weight:500;letter-spacing:-.02em;caret-color:var(--accent)}
+#editor .sheet-name input::placeholder{color:#6f7886}
+#editor .sheet-name input:focus{outline:none}
+#editor .sheet-chips{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 0 -12px;padding:2px 0 12px;border:0;min-width:0}
+#editor .sheet-row+.sheet-chips,#editor .sheet-chips+.sheet-chips{margin-top:0;padding-top:10px;border-top:1px solid #ffffff12;border-radius:0}
+#editor .sheet-row+.sheet-chips{margin-left:0;padding-left:22px}
+#editor .sheet-chips label{position:relative;display:inline-flex}
+#editor .sheet-chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#editor .sheet-chips span{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:18px;color:var(--muted);font-size:14px;transition:background-color .15s,color .15s}
+#editor .sheet-chips input:checked+span{background:#fdba741f;color:var(--accent)}
+#editor .sheet-chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+#editor .sheet-row{display:grid;grid-template-columns:22px auto minmax(0,1fr);align-items:center;column-gap:12px;min-height:52px;padding:4px 0;border-top:1px solid #ffffff12;font-size:15px;color:var(--ink)}
+#editor .sheet-icon{width:20px;height:20px;fill:none;stroke:#8b95a3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#editor .sheet-label{display:grid;color:#c2c8d1;white-space:nowrap}
+#editor .sheet-label small{font-size:12px;color:#7d8794;white-space:normal}
+#editor .sheet-control{min-width:0;display:flex;justify-content:flex-end}
+#editor .sheet-control input,#editor .sheet-control select{width:100%;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font-size:15px;text-align:right;text-overflow:ellipsis}
+#editor .sheet-control select{appearance:none;-webkit-appearance:none;padding-right:18px;text-align-last:right;background:no-repeat right center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%235b6573' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+#editor .sheet-control input::placeholder{color:#5b6573}
+#editor .sheet-control input:focus,#editor .sheet-control select:focus,#editor .sheet-control textarea:focus{outline:none}
+#editor .sheet-row:focus-within .sheet-icon{stroke:var(--accent)}
+#editor .travel-picker-face{position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:44px;width:100%;color:var(--ink);font-variant-numeric:tabular-nums}
+#editor .travel-picker-face input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#editor .sheet-row.travel-field-time .travel-picker-value{color:var(--accent)}
+#editor .sheet-row.is-block{grid-template-columns:22px minmax(0,1fr);grid-template-rows:auto auto;row-gap:4px;padding:12px 0 10px}
+#editor .sheet-row.is-block .sheet-control{grid-column:2;display:block}
+#editor .sheet-row.is-block textarea{width:100%;min-height:52px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font-size:15px;line-height:1.55;resize:none;field-sizing:content}
+#editor .sheet-row.is-block textarea::placeholder{color:#5b6573}
+#editor[data-editor-type=note] .sheet-row.travel-field-notes textarea{min-height:180px}
+#editor .sheet-row.is-block input[type=file]{width:100%;font-size:13px;color:var(--muted)}
+#editor .sheet-row.is-check{grid-template-columns:22px minmax(0,1fr) auto}
+#editor .sheet-row.is-check .sheet-label{white-space:normal}
+#editor .sheet-switch{appearance:none;-webkit-appearance:none;position:relative;width:46px;height:28px;min-height:0;border-radius:14px;background:#ffffff1f;cursor:pointer;transition:background-color .2s}
+#editor .sheet-switch:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#f0f6fc;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+#editor .sheet-switch:checked{background:var(--accent)}
+#editor .sheet-switch:checked:before{transform:translateX(18px)}
+#editor .sheet-switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#editor .travel-editor-advanced{border-top:1px solid #ffffff12}
+#editor .travel-editor-advanced>summary{display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;column-gap:12px;min-height:52px;list-style:none;cursor:pointer;color:var(--muted);font-size:14px}
+#editor .travel-editor-advanced>summary::-webkit-details-marker{display:none}
+#editor .travel-editor-advanced>summary .sheet-icon{stroke:var(--accent)}
+#editor .travel-editor-advanced[open]>summary{color:var(--ink)}
+#editor .travel-editor-advanced-grid{display:block}
+#editor .travel-editor-draft-link{padding:10px 0 0}
+#editor .travel-editor-draft-link button{min-height:36px;padding:0;font-size:12px;color:var(--muted)}
+#editor #form-error{flex:none;margin:0 20px;font-size:13px;color:#fca5a5}
+#editor #form-error:empty{display:none}
+#editor .dialog-actions{flex:none;position:static;padding:4px 20px calc(10px + env(safe-area-inset-bottom));border:0;background:transparent}
+#editor .dialog-actions:has(#delete[hidden]){display:none}
+#editor .dialog-actions #delete{min-height:44px;padding:0;border:0;background:none;color:#fca5a5;font-size:14px}
+@media(min-width:760px){
+ #editor{inset:0 0 0 auto;width:440px;max-width:440px;height:100dvh;max-height:100dvh;margin:0;border-radius:24px 0 0 24px;box-shadow:-18px 0 50px -20px #000c}
+ #editor .sheet-grab{visibility:hidden;height:2px}
+}
+#editor .sheet-row.is-block input:not([type=file]){text-align:left;min-height:36px}
+#editor .sheet-chips.has-legend{flex-wrap:wrap}
+#editor .sheet-legend{float:left;width:100%;margin:0 0 4px;padding:0;font-size:13px;color:#c2c8d1}
+#editor .sheet-chips.has-legend{padding-left:34px}
+#editor input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border:0;border-radius:16px;background:#fdba741f;color:var(--accent);font:inherit;font-size:13px;cursor:pointer}
