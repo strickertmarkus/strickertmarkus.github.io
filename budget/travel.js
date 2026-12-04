@@ -106,10 +106,19 @@ function tripHead(t,when){
   tripRoute(t)+headNotes(t)+
   '<div class="trip-actions">'+btn('data-edit="'+esc(t.id)+'"','Redigera resa','text-button')+btn('data-action="trip-tools"','Hantera resa','text-button')+'</div></header>';
 }
-/* Packing, to-dos and the travel money as one quiet line of links. */
-function statusLine(){const t=trip(),p=list('packing'),todos=list('task').filter(x=>!x.done),cost=M.budget(list('expense'),list('categoryBudget'));
- const item=(go,label,value,note='',extra='')=>'<button class="ov-stat" data-go="'+go+'" '+extra+'><span>'+label+'</span><strong>'+value+'</strong>'+(note?'<small>'+note+'</small>':'')+'</button>';
- return '<div class="ov-status">'+item('packing','Packning',p.filter(x=>x.done).length+' av '+p.length,'','data-status="todo"')+item('task','Att göra',todos.length?todos.length+' kvar':'Klart','','data-status="todo"')+item('expense','Reskassa',money(cost.actual),t.budget?'av '+money(t.budget):'')+'</div>';}
+/* Getting ready: packing, to-dos and the travel money as three rows with an icon, what is next,
+   the count on the right and a thin line for how far along it is. During the trip money comes first. */
+function statusLine(){const t=trip(),p=list('packing'),all=list('task'),todos=all.filter(x=>!x.done).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')),cost=M.budget(list('expense'),list('categoryBudget')),during=M.tripState(t)==='Pågående';
+ const icon={pack:'<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7v13M15 7v13"/>',todo:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11"/><circle cx="5" cy="18" r="1.3"/>',money:'<rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><path d="M16 12.5h4.5M3.5 10h17"/>'};
+ const row=(go,ic,label,note,value,share,extra='',tone='')=>'<button class="ready-row'+(tone?' is-'+tone:'')+'" data-go="'+go+'" '+extra+'><svg viewBox="0 0 24 24" aria-hidden="true">'+icon[ic]+'</svg><span class="ready-text"><strong>'+label+'</strong><small>'+esc(note)+'</small></span><span class="ready-value">'+value+'</span><span class="ready-bar" aria-hidden="true"><i style="--p:'+Math.max(0,Math.min(1,share)).toFixed(3)+'"></i></span></button>';
+ const packed=p.filter(x=>x.done).length,left=p.length-packed,nextPack=p.find(x=>!x.done);
+ const budget=Number(t.budget)||0,over=budget&&cost.actual>budget;
+ const rows=[
+  row('packing','pack','Packning',p.length?(left?(nextPack?nextPack.title+(left>1?' och '+(left-1)+' till':''):left+' kvar'):'Allt är packat'):'Ingen packlista än',p.length?packed+'<span> av '+p.length+'</span>':'—',p.length?packed/p.length:0,'data-status="todo"',p.length&&!left?'done':''),
+  row('task','todo','Att göra',todos.length?todos[0].title+(todos.length>1?' och '+(todos.length-1)+' till':''):all.length?'Allt är klart':'Inga uppgifter',todos.length?todos.length+'<span> kvar</span>':'Klart',all.length?(all.length-todos.length)/all.length:0,'data-status="todo"',all.length&&!todos.length?'done':''),
+  row('expense','money','Reskassa',budget?(over?money(cost.actual-budget)+' över budget':money(budget-cost.actual)+' kvar av '+money(budget)):'Ingen budget satt',money(cost.actual),budget?cost.actual/budget:0,'',over?'over':'')];
+ if(during)rows.unshift(rows.pop());
+ return '<section class="ov-ready"><div class="day-heading">'+(during?'Under resan':'Inför avresan')+'</div>'+rows.join('')+'</section>';}
 function overview(){const t=trip();if(M.tripState(t)==='Tidigare')return afterTrip();
  const during=M.tripState(t)==='Pågående',dates=availableDays().filter(d=>!during||d>=currentDay());
  return statusLine()+'<section class="ov-plan"><div class="day-heading">'+(during?'Resten av resan':'Resplan')+btn('data-tab="activity"','Hela resplanen','text-button ov-more')+'</div>'+timeline(dates,{compact:true})+'</section>';}
@@ -410,9 +419,11 @@ async function checkFiles(){for(const el of document.querySelectorAll('[data-fil
 const currencies=['SEK','EUR','NOK','DKK','USD','GBP'];
 const field=(key,label,kind='text',extra={})=>({key,label,kind,...extra});
 const references=(type)=>list(type).map(x=>[x.id,x.title]);
+/* Saved places first, then addresses already used in the trip. */
+function placeSuggestions(){return [...new Set([...list('place').map(x=>x.title),...list('activity').map(x=>x.location),...list('booking').map(x=>x.location)].map(x=>String(x||'').trim()).filter(Boolean))].slice(0,40);}
 function fieldsFor(type,v={}){const title=field('title',type==='packing'?'Vad ska packas?':'Namn','text',{required:true,wide:true});const date=field('date','Datum','date'),notesField=field('notes',type==='note'?'Text · # rubrik och - lista stöds':'Anteckningar','textarea',{wide:true});const url=field('url','Länk','url',{wide:true});const place=field('placeId','Plats','select',{options:references('place'),empty:'Ingen sparad plats'}),booking=field('bookingId','Bokning','select',{options:references('booking'),empty:'Ingen koppling'});const owner=field('owner','Ansvarig / person','text',{suggest:members()});
  if(type==='trip')return [title,field('destination','Resmål'),field('departure','Avresa · lokal tid i vald tidszon','datetime-local',{required:true}),field('endDate','Hemresa','date'),field('timezone','Tidszon','text',{required:true,suggest:['Europe/Stockholm','Europe/Oslo','Europe/Copenhagen','Europe/London','Europe/Lisbon','America/New_York','Asia/Tokyo']}),field('travelers','Resenärer · separera med kommatecken','text',{wide:true}),field('packingPeople','Personer / grupper i packlistan · kommaseparerade','text',{wide:true}),field('currency','Basvaluta','select',{options:currencies}),field('budget','Totalbudget','number',{min:0}),field('upload','Omslagsbild','file',{accept:'image/*',wide:true}),notesField];
- if(type==='activity')return [title,date,field('timing','Tidssättning','select',{options:[['timed','Bestämd tid'],['allDay','Heldag'],['flex','Utan bestämd tid']]}),...(v.timing==='timed'?[field('time','Starttid','time',{required:true}),field('endTime','Sluttid','time'),field('endDate','Slutdatum · om annat än start','date')]:[]),field('category','Typ','select',{options:['Aktivitet','Transport','Mat','Boende','Vila']}),place,booking,field('location','Plats / adress'),url,notesField];
+ if(type==='activity')return [title,date,field('timing','Tidssättning','select',{options:[['timed','Bestämd tid'],['allDay','Heldag'],['flex','Utan bestämd tid']]}),...(v.timing==='timed'?[field('time','Starttid','time',{required:true}),field('endTime','Sluttid','time'),field('endDate','Slutdatum · om annat än start','date')]:[]),field('category','Typ','select',{options:['Aktivitet','Transport','Mat','Boende','Vila']}),field('location','Plats','text',{suggest:placeSuggestions(),placeholder:'Sparad plats eller adress'}),booking,url,notesField];
  if(type==='packing')return [title,field('quantity','Antal','number',{min:0.1,required:true}),field('unit','Enhet','text',{suggest:['st','par','set','förpackningar']}),owner,field('category','Kategori','text',{suggest:['Kläder','Hygien','Teknik','Friluftsliv','Övrigt']}),notesField];
  if(type==='task')return [title,owner,field('date','Klart senast','date'),field('priority','Prioritet','select',{options:[['normal','Normal'],['important','Viktig'],['urgent','Brådskande']]}),booking,field('showHome','Visa även i familjens att-göra-lista','checkbox',{wide:true}),notesField];
  if(type==='categoryBudget')return [title,field('amount','Planerad budget i '+trip().currency,'number',{min:0,required:true})];
@@ -472,11 +483,13 @@ function openEditor(type,id,prefill={}){
  $('edit-title').textContent=(id?'Redigera ':'Ny ')+names[type];$('form-error').textContent=draft?'Ett tidigare utkast har återställts.':'';$('delete').hidden=!id;drawEditor(value);showEditor(type,id,prefill);$('edit-title').focus({preventScroll:true});
 }
 function drawEditor(value){
+ // Activities have one place field: a saved place shows by its name.
+ if(editing.type==='activity'&&value.placeId&&!value.location)value.location=S.get(value.placeId)?.title||'';
  editing.fields=fieldsFor(editing.type,value);
  // Show only common fields at first; advanced fields still belong to the SAME form.
  const bookingBasics=new Set(['category','title','date','time','endDate','endTime','status','location']);
  const expenseBasics=new Set(['title','entryKind','category','planned','actual','currency','payer','date']);
- const typeBasics={activity:['title','date','timing','time','endTime','category',references('place').length?'placeId':'location','notes'],place:['title','location','category'],note:['title','date','notes'],task:['title','owner','date']};
+ const typeBasics={activity:['title','date','timing','time','endTime','category','location','notes'],place:['title','location','category'],note:['title','date','notes'],task:['title','owner','date']};
  const essentials=editing.type==='booking'?bookingBasics:editing.type==='expense'?expenseBasics:typeBasics[editing.type]?new Set(typeBasics[editing.type]):null;
  const basic=essentials?editing.fields.filter(f=>essentials.has(f.key)):editing.fields;
  const advanced=essentials?editing.fields.filter(f=>!essentials.has(f.key)):[];
@@ -512,7 +525,8 @@ function showEditor(type,id,prefill){
 function readData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Filen kunde inte läsas.'));r.readAsDataURL(file);});}
 async function prepareFile(file){if(file.type==='application/pdf'){if(file.size>1024*1024)throw Error('PDF-filen får vara högst 1 MB. Lägg till större dokument som länk.');return readData(file);}if(!file.type.startsWith('image/'))throw Error('Välj en bild eller PDF.');const img=new Image();img.src=await readData(file);await img.decode();const scale=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);let data=c.toDataURL('image/jpeg',.78);if(data.length>1400000)data=c.toDataURL('image/jpeg',.5);if(data.length>1400000)throw Error('Bilden är för stor. Välj en mindre bild.');return data;}
 async function saveEditor(event){event.preventDefault();if(!editing||savingEditor)return;savingEditor=true;$('fields').inert=true;const submit=$('edit-form').querySelector('[type=submit]');submit.disabled=true;
- try{let value={...formData(),...editing.extra},type=editing.type;const old=editing.id?S.get(editing.id):null;if(old?.deleted)throw Error('Posten har tagits bort på en annan enhet. Ditt utkast är kvar.');
+ try{let value={...formData(),...editing.extra},type=editing.type;
+ if(type==='activity'){const typed=String(value.location||'').trim().toLocaleLowerCase('sv-SE'),saved=list('place').find(x=>String(x.title||'').trim().toLocaleLowerCase('sv-SE')===typed);value.placeId=typed&&saved?saved.id:'';if(saved)value.location=saved.title;}const old=editing.id?S.get(editing.id):null;if(old?.deleted)throw Error('Posten har tagits bort på en annan enhet. Ditt utkast är kvar.');
  if(value.url&&!S.safeURL(value.url))throw Error('Använd en fullständig http- eller https-länk.');
  if(type==='expense'){if(value.currency===trip().currency)value.rate=1;value.splits=M.parseSplits(value.splitText||'');delete value.splitText;if(value.entryKind==='plan'){value.actual=null;value.payer='';value.splits=[];}if(value.entryKind==='payment')value.planned=null;}
  if(type==='activity'&&value.timing!=='timed'){value.time='';value.endTime='';value.endDate='';}
