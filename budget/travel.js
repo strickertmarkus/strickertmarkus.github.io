@@ -77,12 +77,14 @@ function metric(label,value,detail,to,filter=''){return '<button class="card met
    (one dot per day, coloured by where you sleep, labels under each stretch, today ringed),
    then the important notes behind a dashed perforation, as on a boarding pass. */
 function cityOf(text){const parts=String(text||'').split(',').map(x=>x.trim()).filter(Boolean);return parts[parts.length-1]||'';}
+/* The place you sleep on day d: the stay (Boende) covering that night, else the one starting or ending that day. */
+function nightCity(d){const stays=list('booking').filter(x=>x.category==='Boende'&&x.status!=='Avbokat'),night=stays.find(x=>x.date<=d&&(x.endDate||x.date)>d)||stays.find(x=>x.date===d)||stays.find(x=>(x.endDate||x.date)===d);return night?cityOf(night.location)||cityOf(night.title):'';}
 function tripRoute(t){
  const start=(t.departure||'').slice(0,10),end=t.endDate||start;if(!M.validDate(start)||!M.validDate(end)||end<start)return '';
  const days=[];for(let d=start,i=0;d<=end&&i<60;d=M.addDays(d,1),i++)days.push(d);if(days.length<2)return '';
- const stays=list('booking').filter(x=>x.category==='Boende'&&x.status!=='Avbokat');
- let last=t.destination||'';
- const cities=days.map(d=>{const night=stays.find(x=>x.date<=d&&(x.endDate||x.date)>d)||stays.find(x=>x.date===d);const act=dayActivities(d).map(locationOf).find(Boolean);const city=cityOf(night?.location)||cityOf(night?.title)||cityOf(act)||last;last=city||last;return city||t.destination||'';});
+ // Coloured by where you sleep (the stays); without stays the whole trip is the destination.
+ let last='';
+ const cities=days.map(d=>{const city=nightCity(d)||last;last=city;return city||t.destination||t.title||'';});
  const segments=[];cities.forEach((c,i)=>{if(!segments.length||segments[segments.length-1].city!==c)segments.push({city:c,from:i,to:i});else segments[segments.length-1].to=i;});
  const tones=['#fdba74','#d0c2ff','#7dd3c0','#f9a8d4'];
  const today=currentDay();
@@ -141,14 +143,14 @@ function journey(){
 function timeline(dates,{compact=false}={}){
  const start=(trip().departure||'').slice(0,10),end=trip().endDate||start;
  return '<ol class="tl'+(compact?' is-compact':'')+'">'+dates.map(d=>{
-  const rows=dayActivities(d),booked=dayBookings(d),stay=booked.filter(x=>x.category==='Boende'),travel=booked.filter(x=>x.category!=='Boende'&&x.date===d&&!rows.some(a=>a.bookingId===x.id)),cities=[...new Set([...rows.map(locationOf),...booked.map(x=>x.location)].filter(Boolean))];
-  const stops=[...travel.map(x=>({id:x.id,time:x.time||'',title:x.title,kind:x.category})),...rows.map(x=>({id:x.id,time:x.date<d?'↳':x.timing==='allDay'?'Heldag':x.time||'',title:x.title,kind:x.category||'',note:x.date<d?'':String(x.notes||'').trim(),place:x.date<d?'':locationOf(x)}))].sort((a,b)=>(a.time==='↳'?'':a.time||'99').localeCompare(b.time==='↳'?'':b.time||'99'));
+  const rows=dayActivities(d),booked=dayBookings(d),stay=booked.filter(x=>x.category==='Boende'),travel=booked.filter(x=>x.category!=='Boende'&&x.date===d&&!rows.some(a=>a.bookingId===x.id)),city=nightCity(d)||(d>=start&&d<=end?trip().destination||'':'');
+  const stops=[...travel.map(x=>({id:x.id,time:x.time||'',title:x.title,kind:x.category,place:x.location||''})),...rows.map(x=>({id:x.id,time:x.date<d?'↳':x.timing==='allDay'?'Heldag':x.time||'',title:x.title,kind:x.category||'',note:x.date<d?'':String(x.notes||'').trim(),place:locationOf(x)}))].sort((a,b)=>(a.time==='↳'?'':a.time||'99').localeCompare(b.time==='↳'?'':b.time||'99'));
   const label=d>=start&&d<=end?'Dag '+(M.dayDiff(start,d)+1):'Utanför resdatum';
   return '<li class="tl-day'+(d===currentDay()?' is-today':'')+(!stops.length&&!stay.length?' is-open':'')+'" data-journey-day="'+d+'">'+
    btn('data-open-day="'+d+'" aria-label="Öppna '+esc(dateLabel(d))+'"','<strong>'+Number(d.slice(8))+'</strong><small>'+esc(dateLabel(d,{weekday:'short'}).replace('.',''))+'</small>','tl-date')+
-   '<div class="tl-body"><div class="tl-head"><h3>'+esc(cities[0]||'Öppen dag')+'</h3><small>'+esc(label)+' · '+esc(dateLabel(d,{day:'numeric',month:'short'}))+'</small></div>'+
+   '<div class="tl-body"><div class="tl-head"><h3>'+esc(city||'Öppen dag')+'</h3><small>'+esc(label)+' · '+esc(dateLabel(d,{day:'numeric',month:'short'}))+'</small></div>'+
    stay.sort((a,b)=>Number(a.date<d&&(a.endDate||a.date)===d?0:1)-Number(b.date<d&&(b.endDate||b.date)===d?0:1)).map(x=>{const leaving=x.date<d&&(x.endDate||x.date)===d;return '<button class="tl-stay'+(leaving?' is-leaving':'')+'" data-edit="'+esc(x.id)+'"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12V5m0 4h12v3M14 9V8a2 2 0 0 0-2-2H7v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4.5" cy="7.2" r="1.2" fill="currentColor"/></svg><span>'+esc(x.title)+'</span>'+(leaving?'<em>Utcheckning</em>':x.status==='Att boka'?'<em>Att boka</em>':'')+'</button>';}).join('')+
-   (stops.length?'<ul class="tl-stops">'+stops.map(x=>'<li><button data-edit="'+esc(x.id)+'"><time>'+esc(x.time||'Valfri tid')+'</time><span>'+esc(x.title)+'</span>'+(compact?'':'<small>'+esc(x.kind)+'</small>'+(x.place&&x.place!==cities[0]?'<i class="tl-place">'+esc(x.place)+'</i>':'')+(x.note?'<i class="tl-note">'+esc(x.note)+'</i>':''))+'</button></li>').join('')+'</ul>':(compact?'':'<p class="tl-empty">Plats för något spontant.</p>'))+
+   (stops.length?'<ul class="tl-stops">'+stops.map(x=>'<li><button data-edit="'+esc(x.id)+'"><time>'+esc(x.time||'Valfri tid')+'</time><span>'+esc(x.title)+'</span>'+(compact?'':'<small>'+esc(x.kind)+'</small>')+(x.place?'<i class="tl-place">'+esc(x.place)+'</i>':'')+(!compact&&x.note?'<i class="tl-note">'+esc(x.note)+'</i>':'')+'</button></li>').join('')+'</ul>':(compact?'':'<p class="tl-empty">Plats för något spontant.</p>'))+
    (compact?'':btn('data-slot="'+d+'|"','+ Planera något','text-button tl-add'))+'</div></li>';
  }).join('')+'</ol>';
 }
