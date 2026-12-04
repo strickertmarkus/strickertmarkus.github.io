@@ -433,12 +433,6 @@ dialog[open]:not(#editor){
 .ov-note strong{font-size:15px;font-weight:500}
 .ov-note span{font-size:14px;line-height:1.5;color:#b5becb;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .ov-note:hover strong{color:var(--accent)}
-.ov-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ov-stat{display:grid;gap:3px;justify-items:start;min-height:64px;padding:12px 14px 12px 0;border:0;border-radius:0;background:transparent;text-align:left;color:var(--ink)}
-.ov-stat+.ov-stat{padding-left:14px;border-left:1px solid var(--line)}
-.ov-stat span{font-size:12px;color:var(--muted)}
-.ov-stat strong{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
-.ov-stat:hover strong{color:var(--accent)}
 .ov-plan .day-heading{margin-top:0}
 .ov-plan .day-heading .ov-more{order:3;padding:0;min-height:32px;font-size:12px}
 .compact-week{display:none}.day-gaps{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0;padding-top:15px;border-top:1px solid var(--line)}.day-gaps>small{font-size:9px;letter-spacing:.1em;color:var(--muted)}
@@ -462,7 +456,7 @@ dialog[open]:not(#editor){
 @media(max-width:750px){
  .view-switch{gap:18px;margin-bottom:20px}.view-switch button{font-size:13px;white-space:nowrap}
  .tl-day{grid-template-columns:44px minmax(0,1fr);gap:12px}.tl-day:before{left:21px;top:46px}.tl-date{width:44px;height:44px}.tl-date strong{font-size:20px}.tl-head h3{font-size:17px}
- .ov-stat{padding-right:8px}.ov-stat+.ov-stat{padding-left:10px}.ov-stat strong{font-size:15px}
+
  .compact-week{display:grid;gap:10px}.week-agenda-day{border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}.week-agenda-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.week-agenda-heading>button{padding-left:0;font-size:12px}.week-agenda-heading>small{font-size:9px;white-space:nowrap;color:var(--muted)}.week-agenda-event{display:flex;align-items:center;border-top:1px solid #ffffff09;min-width:0}.week-agenda-event>button:first-child{display:flex;align-items:baseline;gap:10px;flex:1;min-width:0;text-align:left;background:none;border:0;padding:10px 0}.week-agenda-event time{font-size:10px;color:var(--muted);min-width:48px}.week-agenda-event strong{font-size:12px;font-weight:500;overflow-wrap:anywhere}.week-agenda-event>.handle{border:0;background:transparent;padding:6px;min-width:27px;color:var(--muted)}
  .wallet-route .booking-grid{padding-left:12px}.wallet-route .booking-card:before{left:-17px;width:7px;height:7px}.wallet-next{padding:10px}.booking-ticket .booking-inline-datetime button[data-inline-key=time],.booking-ticket .booking-inline-datetime button[data-inline-key=endTime]{font-size:21px}
  .booking-documents .document-row{grid-template-columns:minmax(0,1fr) auto}.booking-documents .file-icon{display:none}
@@ -755,7 +749,6 @@ dialog[open]:not(#editor){
 .trip-actions .text-button{padding-left:0;padding-right:0;min-height:40px;font-size:13px}
 /* The overview has no section heading of its own (the tab already says it). */
 #workspace:has(#content[data-rendered-tab="overview"]) .section-head{display:none}
-.ov-stat small{font-size:12px;color:var(--muted)}
 .tl-stay.is-leaving{color:#9f94c7}.tl-stay.is-leaving em{color:var(--muted)}
 .tl-stops .tl-place,.tl-stops .tl-note{grid-column:2/-1;font-style:normal;font-size:13px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .tl-stops .tl-note{color:#b5becb;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -783,7 +776,7 @@ dialog[open]:not(#editor){
 #editor .sheet-name input:focus{outline:none}
 #editor .sheet-chips{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 0 -12px;padding:2px 0 12px;border:0;min-width:0}
 #editor .sheet-row+.sheet-chips,#editor .sheet-chips+.sheet-chips{margin-top:0;padding-top:10px;border-top:1px solid #ffffff12;border-radius:0}
-#editor .sheet-row+.sheet-chips{margin-left:0;padding-left:22px}
+#editor .sheet-row+.sheet-chips,#editor .sheet-chips+.sheet-chips{margin-left:0;padding-left:22px}
 #editor .sheet-chips label{position:relative;display:inline-flex}
 #editor .sheet-chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 #editor .sheet-chips span{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:18px;color:var(--muted);font-size:14px;transition:background-color .15s,color .15s}
@@ -837,3 +830,21 @@ dialog[open]:not(#editor){
 #editor .sheet-legend{float:left;width:100%;margin:0 0 4px;padding:0;font-size:13px;color:#c2c8d1}
 #editor .sheet-chips.has-legend{padding-left:34px}
 #editor input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border:0;border-radius:16px;background:#fdba741f;color:var(--accent);font:inherit;font-size:13px;cursor:pointer}
+/* Overview: getting ready (packing, to-dos, travel money) as icon rows with a thin progress line. */
+.ov-ready{margin:0 0 30px}
+.ov-ready .day-heading{margin-top:4px}
+.ready-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;grid-template-rows:auto 3px;column-gap:14px;row-gap:10px;align-items:center;width:100%;padding:13px 0 0;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:left}
+.ready-row+.ready-row{margin-top:6px}
+.ready-row svg{width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ready-text{display:grid;gap:2px;min-width:0}
+.ready-text strong{font-size:15px;font-weight:500}
+.ready-text small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ready-value{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ready-value span{font-size:13px;font-weight:400;color:var(--muted)}
+.ready-bar{grid-column:2/-1;height:3px;border-radius:2px;background:#ffffff0f;overflow:hidden}
+.ready-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(var(--p));border-radius:2px;background:var(--accent);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ready-row.is-done svg,.ready-row.is-done .ready-value{color:#86efac;stroke:#86efac}
+.ready-row.is-done .ready-bar i{background:#86efac}
+.ready-row.is-over .ready-value{color:#fca5a5}
+.ready-row.is-over .ready-bar i{background:#fca5a5}
+.ready-row:hover strong{color:var(--accent)}
