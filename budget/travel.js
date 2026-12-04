@@ -42,9 +42,11 @@ function setTab(next){if(editing)closeEditor(false);tab=next;if(next==='place')p
 function setPlanView(view){if(editing)closeEditor(false);planView=view;remember('travel-plan-view',view);tab=view==='map'?'place':'activity';daysWide=view==='week';render(true);}
 function renderFingerprint(){return JSON.stringify([tripId,tab,tripFilter,day,planView,filters,S.list()]);}
 
-function tick(){const t=trip(),el=$('countdown');if(!t||!el)return;const c=S.countdown(t.departureISO||t.departure,t.endDate,Date.now(),t.timezone);
- const html=c.parts.length?[[c.parts[0],'d'],[c.parts[1],'h'],[c.parts[2],'min']].filter((x,i)=>x[0]||i===2).map(x=>'<strong>'+x[0]+'</strong> '+x[1]).join(' ')+' <span>till avresa</span>':'<span>'+esc(c.label)+'</span>';
- if(el.innerHTML!==html)el.innerHTML=html;}
+function tick(){const t=trip(),el=$('countdown');if(!t||!el)return;const c=S.countdown(t.departureISO||t.departure,t.endDate,Date.now(),t.timezone),state=M.tripState(t);let big,small;
+ if(c.parts.length){const [d,h,m]=c.parts;big=d||h||m;small=d?(d===1?'dag kvar':'dagar kvar'):h?'tim kvar':'min kvar';}
+ else if(state==='Pågående'){const start=(t.departure||'').slice(0,10),days=availableDays().filter(x=>x>=start&&x<=(t.endDate||start)).length;big='Dag '+(M.dayDiff(start,currentDay())+1);small=days?'av '+days:'';}
+ else{big='Hemma';small='';}
+ const html='<strong>'+esc(big)+'</strong>'+(small?'<span>'+esc(small)+'</span>':'');if(el.innerHTML!==html)el.innerHTML=html;}
 function render(force=false){
  $('sync').textContent=S.status();$('sync').classList.toggle('error',/saknas|blockerad|Kunde/.test(S.status()));
  const renderKey=renderFingerprint();if(!force&&lastRenderKey===renderKey)return;
@@ -55,8 +57,7 @@ function render(force=false){
  $('empty').hidden=!!tripId;$('workspace').hidden=!tripId;if(!tripId)return;
  const currentURL=new URL(location.href);currentURL.searchParams.set('trip',tripId);currentURL.searchParams.set('tab',tab);if(sectionFor(tab)==='activity')currentURL.searchParams.set('view',planView);else currentURL.searchParams.delete('view');history.replaceState(null,'',currentURL);
  const t=trip(),span=[(t.departure||'').slice(0,10),t.endDate].filter(M.validDate),when=span.length===2?(span[0].slice(0,7)===span[1].slice(0,7)?Number(span[0].slice(8))+'–'+dateLabel(span[1],{day:'numeric',month:'short'}):dateLabel(span[0],{day:'numeric',month:'short'})+' – '+dateLabel(span[1],{day:'numeric',month:'short'})):span[0]?dateLabel(span[0],{day:'numeric',month:'short'}):'';
- // Open trip head in the family-site style: title, one meta line, the countdown as a sentence.
- $('hero').innerHTML='<header class="trip-head">'+(t.coverId?'<img class="hero-cover" data-file="'+esc(t.coverId)+'" alt="">':t.coverURL?'<img class="hero-cover" src="'+esc(S.safeURL(t.coverURL))+'" alt="">':'')+'<h2>'+esc(t.title)+'</h2><p class="trip-meta">'+[when,t.destination,M.tripState(t)].filter(Boolean).map(esc).join(' · ')+'</p>'+(t.travelers?'<p class="trip-people">'+esc(t.travelers)+'</p>':'')+'<p class="trip-count" id="countdown" aria-live="off"></p><div class="trip-actions">'+btn('data-edit="'+esc(t.id)+'"','Redigera resa','text-button')+btn('data-action="trip-tools"','Hantera resa','text-button')+'</div></header>';tick();
+ $('hero').innerHTML=tripHead(t,when);tick();
  $('tabs').innerHTML=tabs.map(([key,label])=>btn('data-tab="'+key+'" aria-current="'+(sectionFor(tab)===key?'page':'false')+'"',label,sectionFor(tab)===key?'active':'')).join('');
  const desc=tabs.find(x=>x[0]===sectionFor(tab));$('section-title').textContent=desc[1];$('add').hidden=tab==='overview'||tab==='packing';$('add').textContent='+ '+({photo:'Skriv ett minne',note:'Skriv ett minne',document:'Bokning',booking:'Bokning',packing:'Lägg till sak',task:'Ny uppgift',expense:filters.budget==='plan'?'Planera kostnad':'Ny utgift'}[tab]||'Lägg till '+names[tab]);
  // A filter change re-renders the list. Preserve its open state so users can
@@ -72,17 +73,46 @@ function render(force=false){
  hydrateImages();if(tab==='place')loadMap();if(sectionFor(tab)==='booking'||tab==='overview')checkFiles();
 }
 function metric(label,value,detail,to,filter=''){return '<button class="card metric metric-link" data-go="'+to+'" '+filter+'><small>'+label+'</small><strong>'+value+'</strong><p>'+detail+'</p></button>';}
-/* Important notes: pinned notes plus the trip's own note, readable at a glance; tap opens the note. */
-function importantNotes(){const t=trip(),pinned=list('note').filter(x=>x.pinned).sort((a,b)=>Number(b.updatedAt||0)-Number(a.updatedAt||0)),docs=M.tripState(t)==='Pågående'?list('document').filter(x=>x.important):[];
- if(!pinned.length&&!t.notes&&!docs.length)return '';
- return '<section class="ov-notes"><div class="day-heading">Viktigt</div>'+(t.notes?'<button class="ov-note" data-edit="'+esc(t.id)+'"><strong>Om resan</strong><span>'+esc(t.notes)+'</span></button>':'')+pinned.map(x=>'<button class="ov-note" data-edit="'+esc(x.id)+'"><strong>'+esc(x.title)+'</strong>'+(x.notes?'<span>'+esc(x.notes)+'</span>':'')+'</button>').join('')+docs.map(documentRow).join('')+'</section>';}
+/* Trip head (sketch C): title and dates with the countdown on the right, the route day by day
+   (one dot per day, coloured by where you sleep, labels under each stretch, today ringed),
+   then the important notes behind a dashed perforation, as on a boarding pass. */
+function cityOf(text){const parts=String(text||'').split(',').map(x=>x.trim()).filter(Boolean);return parts[parts.length-1]||'';}
+function tripRoute(t){
+ const start=(t.departure||'').slice(0,10),end=t.endDate||start;if(!M.validDate(start)||!M.validDate(end)||end<start)return '';
+ const days=[];for(let d=start,i=0;d<=end&&i<60;d=M.addDays(d,1),i++)days.push(d);if(days.length<2)return '';
+ const stays=list('booking').filter(x=>x.category==='Boende'&&x.status!=='Avbokat');
+ let last=t.destination||'';
+ const cities=days.map(d=>{const night=stays.find(x=>x.date<=d&&(x.endDate||x.date)>d)||stays.find(x=>x.date===d);const act=dayActivities(d).map(locationOf).find(Boolean);const city=cityOf(night?.location)||cityOf(night?.title)||cityOf(act)||last;last=city||last;return city||t.destination||'';});
+ const segments=[];cities.forEach((c,i)=>{if(!segments.length||segments[segments.length-1].city!==c)segments.push({city:c,from:i,to:i});else segments[segments.length-1].to=i;});
+ const tones=['#fdba74','#d0c2ff','#7dd3c0','#f9a8d4'];
+ const today=currentDay();
+ return '<div class="trip-route" style="--days:'+days.length+'" role="img" aria-label="'+esc(segments.map(x=>x.city+' '+(x.to-x.from+1)+' '+(x.to-x.from?'dagar':'dag')).join(', '))+'">'+
+  '<div class="trip-route-line"></div>'+
+  days.map((d,i)=>{const seg=segments.findIndex(x=>i>=x.from&&i<=x.to),edge=i===0||i===days.length-1||i===segments[seg].from;return '<button class="trip-route-day'+(edge?' is-edge':'')+(d===today?' is-today':'')+(d<today?' is-past':'')+'" style="--tone:'+tones[seg%tones.length]+';grid-column:'+(i+1)+'" data-open-day="'+d+'" aria-label="'+esc(dateLabel(d))+'"><i></i></button>';}).join('')+
+  segments.map((x,i)=>'<span class="trip-route-city'+(i===segments.length-1&&segments.length>1?' is-last':'')+'" style="--tone:'+tones[i%tones.length]+';grid-column:'+(x.from+1)+' / '+(x.to+2)+'">'+esc(x.city)+'</span>').join('')+
+ '</div>';
+}
+function headNotes(t){
+ const pinned=list('note').filter(x=>x.pinned).sort((a,b)=>Number(b.updatedAt||0)-Number(a.updatedAt||0)),docs=M.tripState(t)==='Pågående'?list('document').filter(x=>x.important):[];
+ const rows=[...(t.notes?[{id:t.id,text:t.notes,kind:'trip'}]:[]),...pinned.map(x=>({id:x.id,title:x.title,text:x.notes,kind:'note'})),...docs.map(x=>({id:x.id,title:x.title,kind:'doc'}))];
+ if(!rows.length)return '';
+ const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5zM12 14v6"/></svg>',doc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/></svg>';
+ const shown=rows.slice(0,4);
+ return '<div class="trip-notes">'+shown.map(x=>'<button class="trip-note" data-edit="'+esc(x.id)+'">'+(x.kind==='doc'?doc:pin)+'<span>'+(x.title?'<strong>'+esc(x.title)+'</strong>':'')+(x.text?'<em>'+esc(x.text)+'</em>':'')+'</span></button>').join('')+(rows.length>shown.length?btn('data-tab="note"','+ '+(rows.length-shown.length)+' till','text-button trip-notes-more'):'')+'</div>';
+}
+function tripHead(t,when){
+ return '<header class="trip-head">'+(t.coverId?'<img class="hero-cover" data-file="'+esc(t.coverId)+'" alt="">':t.coverURL?'<img class="hero-cover" src="'+esc(S.safeURL(t.coverURL))+'" alt="">':'')+
+  '<div class="trip-head-top"><div class="trip-head-title"><h2>'+esc(t.title)+'</h2><p class="trip-meta">'+[when,t.destination,t.travelers?t.travelers.split(',').filter(x=>x.trim()).length+' resenärer':''].filter(Boolean).map(esc).join(' · ')+'</p></div><p class="trip-count" id="countdown"></p></div>'+
+  tripRoute(t)+headNotes(t)+
+  '<div class="trip-actions">'+btn('data-edit="'+esc(t.id)+'"','Redigera resa','text-button')+btn('data-action="trip-tools"','Hantera resa','text-button')+'</div></header>';
+}
 /* Packing, to-dos and the travel money as one quiet line of links. */
 function statusLine(){const t=trip(),p=list('packing'),todos=list('task').filter(x=>!x.done),cost=M.budget(list('expense'),list('categoryBudget'));
  const item=(go,label,value,note='',extra='')=>'<button class="ov-stat" data-go="'+go+'" '+extra+'><span>'+label+'</span><strong>'+value+'</strong>'+(note?'<small>'+note+'</small>':'')+'</button>';
  return '<div class="ov-status">'+item('packing','Packning',p.filter(x=>x.done).length+' av '+p.length,'','data-status="todo"')+item('task','Att göra',todos.length?todos.length+' kvar':'Klart','','data-status="todo"')+item('expense','Reskassa',money(cost.actual),t.budget?'av '+money(t.budget):'')+'</div>';}
 function overview(){const t=trip();if(M.tripState(t)==='Tidigare')return afterTrip();
  const during=M.tripState(t)==='Pågående',dates=availableDays().filter(d=>!during||d>=currentDay());
- return importantNotes()+statusLine()+'<section class="ov-plan"><div class="day-heading">'+(during?'Resten av resan':'Resplan')+btn('data-tab="activity"','Hela resplanen','text-button ov-more')+'</div>'+timeline(dates,{compact:true})+'</section>';}
+ return statusLine()+'<section class="ov-plan"><div class="day-heading">'+(during?'Resten av resan':'Resplan')+btn('data-tab="activity"','Hela resplanen','text-button ov-more')+'</div>'+timeline(dates,{compact:true})+'</section>';}
 function afterTrip(){const balance=M.settlement(list('expense')),pictures=photoRows().slice(0,3);return '<div class="journey-phase"><h3>Välkomna hem. Resan lever vidare.</h3></div><div class="grid overview-metrics">'+metric('MINNEN',list('photo').length+' bilder',list('note').length+' anteckningar','note')+metric('RESANS KOSTNAD',money(M.budget(list('expense'),[]).actual),'registrerat i reskassan','expense')+'</div><div class="after-trip"><section><div class="day-heading">Att minnas</div><div class="gallery">'+pictures.map(photoFigure).join('')+'</div>'+btn('data-go="note"','Öppna resedagboken →','text-button')+'</section><section><div class="day-heading">Göra upp</div>'+settlementView(list('expense'),balance)+btn('data-cash-split="true"','Öppna reskassan →','text-button')+'</section></div>';}
 function availableDays(){const t=trip(),set=new Set([...list('activity'),...list('booking')].flatMap(x=>[x.date,x.endDate]).filter(M.validDate));let d=(t.departure||'').slice(0,10),end=t.endDate||d;for(let i=0;d&&d<=end&&i<366;i++,d=M.addDays(d,1))set.add(d);if(!set.size)set.add(currentDay());return [...set].sort();}
 function dateLabel(date,options={weekday:'long',day:'numeric',month:'short'}){return M.validDate(date)?new Date(date+'T12:00:00').toLocaleDateString('sv-SE',options):'Utan datum';}
@@ -403,25 +433,38 @@ function travelPickerText(kind,value){
    return kind==='datetime-local'?formatted+' · '+String(value).slice(11,16):formatted;
  }catch(_){return String(value);}
 }
+/* Editor fields as sheet rows: a borderless name, choices as chips, then one row per value
+   (icon, label, value) with hairlines between; notes open below their row. */
+const SHEET_ICONS={calendar:'<path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.6 1.7"/>',pin:'<path d="M12 21s-6-5.6-6-10.8a6 6 0 0 1 12 0C18 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.2"/>',notes:'<path d="M6.5 4h11v16h-11zM9.5 8.5h5M9.5 12h5M9.5 15.5h3"/>',link:'<path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>',user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',ticket:'<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4Z"/><path d="M14 7v10" stroke-dasharray="2 2"/>',globe:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.4 2.4 2.4 13.6 0 16M12 4c-2.4 2.4-2.4 13.6 0 16"/>',money:'<rect x="3.5" y="6.5" width="17" height="11" rx="2"/><circle cx="12" cy="12" r="2.4"/>',file:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/>',tag:'<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.4"/>'};
+const SHEET_ICON_FOR={date:'calendar',endDate:'calendar',departure:'calendar',time:'clock',endTime:'clock',placeId:'pin',location:'pin',destination:'pin',notes:'notes',splitText:'notes',url:'link',owner:'user',payer:'user',travelers:'user',packingPeople:'user',bookingId:'ticket',receiptId:'ticket',reference:'ticket',timezone:'globe',arrivalTimezone:'globe',planned:'money',actual:'money',total:'money',budget:'money',rate:'money',currency:'money',upload:'file',category:'tag',entryKind:'tag',status:'tag',priority:'tag'};
+function sheetIcon(key){const name=SHEET_ICON_FOR[key];return '<svg class="sheet-icon" viewBox="0 0 24 24" aria-hidden="true">'+(name?SHEET_ICONS[name]:'')+'</svg>';}
 function fieldHTML(f,v){
  const val=v[f.key]??'',dateTime=['date','time','datetime-local'].includes(f.kind);
  let input,attrs=' name="'+f.key+'" '+(f.required?'required ':'')+(f.min!==undefined?'min="'+f.min+'" ':'')+(f.max!==undefined?'max="'+f.max+'" ':'');
+ if(f.key==='title'&&f.kind==='text')return '<label class="sheet-name travel-field-title"><span class="sr-only">'+esc(f.label)+'</span><input'+attrs+' type="text" maxlength="500" placeholder="'+esc(f.label==='Namn'?'Namn':f.label)+'" value="'+esc(val)+'" autocomplete="off"></label>';
+ // A short list of choices reads better as chips than as a dropdown.
+ if(f.kind==='select'&&f.empty===undefined&&f.options.length>1&&f.options.length<=6){
+  const options=f.options.map(o=>Array.isArray(o)?o:[o,o]),current=options.some(o=>String(o[0])===String(val))?String(val):String(options[0][0]);
+  const quiet=['category','timing','status','entryKind','priority'].includes(f.key);
+  return '<fieldset class="sheet-chips'+(quiet?'':' has-legend')+' travel-field-'+f.key+'"><legend class="'+(quiet?'sr-only':'sheet-legend')+'">'+esc(f.label.split(' · ')[0])+'</legend>'+options.map(([key,label])=>'<label><input type="radio" name="'+f.key+'" value="'+esc(key)+'"'+(String(key)===current?' checked':'')+'><span>'+esc(label)+'</span></label>').join('')+'</fieldset>';
+ }
  if(f.kind==='select')input='<select'+attrs+'>'+opts(f.options,val,f.empty)+'</select>';
- else if(f.kind==='textarea')input='<textarea'+attrs+' rows="'+(editing?.type==='note'?10:3)+'" placeholder="'+esc(f.placeholder||'')+'">'+esc(val)+'</textarea>';
- else if(f.kind==='checkbox')input='<input'+attrs+' type="checkbox" '+(val?'checked':'')+'>';
+ else if(f.kind==='textarea')input='<textarea'+attrs+' rows="'+(editing?.type==='note'?8:2)+'" placeholder="'+esc(f.placeholder||'Skriv här')+'">'+esc(val)+'</textarea>';
+ else if(f.kind==='checkbox')input='<input'+attrs+' type="checkbox" class="sheet-switch" '+(val?'checked':'')+'>';
  else if(f.kind==='file')input='<input'+attrs+' type="file" accept="'+f.accept+'" '+(f.multiple?'multiple':'')+'>';
- else if(f.kind==='map')input=btn('data-action="pick-coordinate"','Placera en markör')+'<div id="coordinate-map" hidden></div>';
+ else if(f.kind==='map')input=btn('data-action="pick-coordinate"','Placera en markör','text-button')+'<div id="coordinate-map" hidden></div>';
  else {
-   const native='<input'+attrs+' type="'+f.kind+'" '+(f.kind==='number'?'step="any" inputmode="decimal"':'')+' '+(f.kind==='text'?'maxlength="500"':'')+' value="'+esc(val)+'" '+(f.suggest?'list="suggest-'+f.key+'"':'')+'>';
+   const native='<input'+attrs+' type="'+f.kind+'" '+(f.kind==='number'?'step="any" inputmode="decimal"':'')+' '+(f.kind==='text'?'maxlength="500"':'')+' value="'+esc(val)+'" placeholder="'+esc(f.placeholder||'—')+'" '+(f.suggest?'list="suggest-'+f.key+'"':'')+'>';
    // iOS Safari's date/time shadow controls have an intrinsic width larger than
    // their CSS box. Render a compact readable face while the native picker remains
    // the real, focusable form input spanning the entire face.
-   input=dateTime?'<span class="travel-picker-face" data-picker-kind="'+f.kind+'"><span class="travel-picker-value" aria-hidden="true">'+esc(travelPickerText(f.kind,val))+'</span>'+
-    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg>'+
-    native+'</span>':native;
+   input=dateTime?'<span class="travel-picker-face" data-picker-kind="'+f.kind+'"><span class="travel-picker-value" aria-hidden="true">'+esc(travelPickerText(f.kind,val))+'</span>'+native+'</span>':native;
    if(f.suggest)input+='<datalist id="suggest-'+f.key+'">'+f.suggest.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>';
  }
- return '<label class="'+(f.wide||['map','checkbox'].includes(f.kind)?'wide':'')+' '+(f.kind==='checkbox'?'check-label':'')+' travel-field-'+f.key+'">'+esc(f.label)+input+'</label>';
+ // "Resenärer · separera med kommatecken": the row shows the name, the hint sits under it.
+ const [name,...hint]=String(f.label).split(' · ');
+ const kind=f.kind==='textarea'||f.kind==='map'||f.kind==='file'||(f.wide&&['text','url'].includes(f.kind))?' is-block':f.kind==='checkbox'?' is-check':'';
+ return '<label class="sheet-row'+kind+' travel-field-'+f.key+'">'+sheetIcon(f.key)+'<span class="sheet-label">'+esc(name)+(hint.length?'<small>'+esc(hint.join(' · '))+'</small>':'')+'</span><span class="sheet-control">'+input+'</span></label>';
 }
 function defaults(type){return {packingPeople:M.people.join(', '),currency:trip()?.currency||'SEK',rate:1,date:day||currentDay(),timezone:trip()?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Stockholm',arrivalTimezone:trip()?.timezone||'Europe/Stockholm',timing:'timed',category:type==='booking'?'Boende':type==='packing'?'Övrigt':'',quantity:1,unit:'st',owner:'Övrigt',status:'Att boka',entryKind:filters.budget==='plan'?'plan':'payment',showHome:true,taskKind:'todo'};}
 function openEditor(type,id,prefill={}){
@@ -439,7 +482,7 @@ function drawEditor(value){
  const advanced=essentials?editing.fields.filter(f=>!essentials.has(f.key)):[];
  $('editor').dataset.editorType=editing.type;
  $('fields').innerHTML=basic.map(f=>fieldHTML(f,value)).join('')+
-  (advanced.length?'<details class="travel-editor-advanced"><summary>Fler '+(editing.type==='booking'?'bokningsuppgifter':editing.type==='expense'?'budgetuppgifter':'detaljer')+'</summary><div class="travel-editor-advanced-grid">'+advanced.map(f=>fieldHTML(f,value)).join('')+'</div></details>':'')+
+  (advanced.length?'<details class="travel-editor-advanced"><summary><svg class="sheet-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg><span>'+esc(advanced.slice(0,3).map(f=>f.label.split(' ·')[0]).join(', ')+(advanced.length>3?' och mer':''))+'</span></summary><div class="travel-editor-advanced-grid">'+advanced.map(f=>fieldHTML(f,value)).join('')+'</div></details>':'')+
   '<div class="travel-editor-draft-link">'+btn('data-action="discard-draft"','Kasta textutkast','text-button')+'</div>';
 }
 function syncTravelPickerFace(input){
@@ -452,16 +495,19 @@ function syncTravelPickerFace(input){
 function formData(){const out={};for(const f of editing.fields){const el=$('edit-form').elements[f.key];if(!el||['file','map'].includes(f.kind))continue;out[f.key]=f.kind==='checkbox'?el.checked:f.kind==='number'?(el.value===''?null:Number(el.value)):el.value.trim();}return out;}
 function keepDraft(){if(!editing)return;try{localStorage.setItem(editing.key,JSON.stringify(formData()));}catch(_){$('form-error').textContent='Utkastet kunde inte sparas på enheten. Spara innan du lämnar.';}}
 function restoreEditor(){const editor=$('editor');if(editor?.classList.contains('inline-editor')){editor.close();editor.classList.remove('inline-editor');document.body.append(editor);}}
-function closeEditor(redraw=true){if(savingEditor)return;keepDraft();const finish=()=>{$('editor').close();editing=null;restoreEditor();if(redraw)render(true);};if(redraw)MenuMotion.close($('editor'),finish);else finish();}
+function closeEditor(redraw=true){if(savingEditor)return;keepDraft();const finish=()=>{$('editor').close();editing=null;restoreEditor();if(redraw)render(true);};if(redraw&&$('editor').open)sheetMotion($('editor'),false,finish);else finish();}
+/* Editing is a sheet: from the bottom on phones, from the right on wide screens. */
+function sheetMotion(editor,opening,done){
+ const wide=matchMedia('(min-width:760px)').matches;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!editor.animate||document.documentElement.classList.contains('travel-embedded')){done?.();return;}
+ const k=[{translate:wide?'100% 0':'0 100%'},{translate:'0 0'}];
+ const motion=editor.animate(opening?k:k.slice().reverse(),{duration:opening?320:220,easing:opening?'cubic-bezier(.16,1,.3,1)':'cubic-bezier(.4,0,1,1)'});
+ motion.finished.then(()=>done?.()).catch(()=>done?.());
+}
 function showEditor(type,id,prefill){
- const editor=$('editor');
- if(type==='trip'){editor.classList.add('inline-editor');document.querySelector('.page-heading').after(editor);MenuMotion.show(editor);editor.scrollIntoView({block:'start',behavior:'smooth'});return;}
- editor.classList.add('inline-editor');
- const source=id||prefill.bookingId||prefill.placeId;
- let anchor=source?[...$('content').querySelectorAll('[data-item]')].find(x=>x.dataset.item===source):null;
- if(anchor?.classList.contains('calendar-event'))anchor=anchor.closest('.calendar-days');if(anchor?.classList.contains('week-agenda-event'))anchor=anchor.closest('.compact-week');
- if(anchor?.matches('.calendar-days,.compact-week'))anchor.before(editor);else if(anchor)anchor.after(editor);else $('content').prepend(editor);
- MenuMotion.show(editor);editor.scrollIntoView({block:'start',behavior:'smooth'});
+ const editor=$('editor');editor.classList.remove('inline-editor');
+ if(!editor.open)editor.showModal();sheetMotion(editor,true);
+ setTimeout(()=>{const name=editor.querySelector('.sheet-name input');if(name&&!name.value)name.focus({preventScroll:true});},60);
 }
 function readData(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(Error('Filen kunde inte läsas.'));r.readAsDataURL(file);});}
 async function prepareFile(file){if(file.type==='application/pdf'){if(file.size>1024*1024)throw Error('PDF-filen får vara högst 1 MB. Lägg till större dokument som länk.');return readData(file);}if(!file.type.startsWith('image/'))throw Error('Välj en bild eller PDF.');const img=new Image();img.src=await readData(file);await img.decode();const scale=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);let data=c.toDataURL('image/jpeg',.78);if(data.length>1400000)data=c.toDataURL('image/jpeg',.5);if(data.length>1400000)throw Error('Bilden är för stor. Välj en mindre bild.');return data;}
@@ -870,7 +916,7 @@ $('edit-form').addEventListener('submit',saveEditor);
 $('edit-form').addEventListener('input',event=>{syncTravelPickerFace(event.target);keepDraft();});
 $('edit-form').addEventListener('change',event=>syncTravelPickerFace(event.target));
 document.addEventListener('input',e=>{const f=e.target.closest('#quick-add');if(f)remember('travel-quick-'+tripId+'-'+f.dataset.type,Object.fromEntries(new FormData(f)));const inline=e.target.closest('.packing-inline-add');if(inline)remember('travel-pack-inline-'+tripId+'-'+inline.dataset.packKey+'-'+inline.dataset.packGroup,e.target.value);});
-$('editor').addEventListener('cancel',()=>{keepDraft();editing=null;});
+
 document.addEventListener('change',async e=>{const el=e.target;try{
  if(el.dataset.check){
   const done=el.checked,id=el.dataset.check;
@@ -1001,7 +1047,8 @@ document.addEventListener('change',async event=>{
 let calendarTouch=null;
 $('content').addEventListener('touchstart',event=>{if(tab!=='activity'||planView!=='day'||event.target.closest('button,input,select,textarea,a,dialog')){calendarTouch=null;return;}calendarTouch={x:event.changedTouches[0].clientX,y:event.changedTouches[0].clientY};},{passive:true});
 $('content').addEventListener('touchend',event=>{if(!calendarTouch||editing)return;const dx=event.changedTouches[0].clientX-calendarTouch.x,dy=event.changedTouches[0].clientY-calendarTouch.y;calendarTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5){day=M.addDays(day,dx<0?1:-1);render(true);}},{passive:true});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&editing&&$('editor').classList.contains('inline-editor')){event.preventDefault();closeEditor();}});
+$('editor').addEventListener('cancel',event=>{event.preventDefault();if(editing)closeEditor();});
+$('editor').addEventListener('click',event=>{if(event.target===$('editor')&&editing)closeEditor();});
 
 S.subscribe(()=>render());S.ready.then(()=>render());setInterval(tick,1000);
 })();
