@@ -9,8 +9,12 @@ const isWeekend=d=>[0,6].includes(parseDate(d).getDay());
 const sumText=n=>n?hm(n):'0:00';
 // Hours in quarters for tight spots: 8, 8½, 7¾, ¼.
 // Project shares as one ring of arcs (month summary and the reported week).
-const drawRing=(svg,entries,total)=>{const C=2*Math.PI*40,ps=entries.filter(x=>x.v),gap=ps.length>1?3:0;let at=0;
-      svg.innerHTML=`<circle cx="50" cy="50" r="40" class="ms-ring-bg"/>`+ps.map(({p,v})=>{const len=Math.max(0,v/total*C-gap),arc=`<circle cx="50" cy="50" r="40" class="ms-ring-arc" stroke="${p.color}" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-at).toFixed(1)}"/>`;at+=v/total*C;return arc;}).join('');};
+// Arcs have round ends: each dash is shortened by the gap and the stroke width and starts half of each in, so the caps
+// stay inside the project's share with half a gap on either side. A share too small for that becomes a dot in its
+// middle. One project draws a closed circle.
+const RING_W=7,RING_GAP=4;
+const drawRing=(svg,entries,total)=>{const C=2*Math.PI*40,ps=entries.filter(x=>x.v),one=ps.length===1;let at=0;
+      svg.innerHTML=`<circle cx="50" cy="50" r="40" class="ms-ring-bg"/>`+ps.map(({p,v})=>{const share=v/total*C,len=one?C:Math.max(0,share-RING_GAP-RING_W),start=one?0:len?at+(RING_GAP+RING_W)/2:at+share/2,arc=`<circle cx="50" cy="50" r="40" class="ms-ring-arc" stroke="${p.color}" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-start).toFixed(1)}"/>`;at+=share;return arc;}).join('');};
 const quarters=n=>{const q=Math.round(n/15),h=Math.floor(q/4),f=['','¼','½','¾'][q%4];return (h||!f?String(h):'')+f;};
 
 export function createTimeView({root,getState,change,mutate,icon,esc,toast}){
