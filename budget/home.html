@@ -1021,10 +1021,10 @@
 <script src="home-calendar-polish-v5.js?v=20261015-list-tabs-home-boot-1"></script>
 <script src="home-shopping-groups-v1.js?v=20261015-list-tabs-home-boot-1"></script>
 <script src="swedish-holidays-v1.js?v=20261112-always-1"></script>
-<link rel="stylesheet" href="home-sections.css?v=20261115-nolinks-1">
+<link rel="stylesheet" href="home-sections.css?v=20261225-2">
 <link rel="stylesheet" href="home-morph-router.css?v=20261111-nav7">
-<script defer src="home-morph-router.js?v=20261225-1"></script>
-<script src="home-calendar-theme-v12.js?v=20261112-monthrow-1" data-home-calendar-theme-v12="true"></script>
+<script defer src="home-morph-router.js?v=20261225-2"></script>
+<script src="home-calendar-theme-v12.js?v=20261225-2" data-home-calendar-theme-v12="true"></script>
 <script src="nav-menu-motion.js?v=20261111-keepicon-1"></script>
 <script src="pulse-bottom-nav-v1.js?v=20261123-sheet-1"></script>
 <script src="home-theme-controller-v1.js?v=20261019-orange-only-1"></script>
@@ -1032,8 +1032,10 @@
 <script defer src="ui-motion.js?v=20261108-rest-1"></script>
 <link rel="stylesheet" href="pulse-motion.css?v=20261029-home-1">
 <link rel="stylesheet" href="home-listor-v1.css?v=20261130-weekline-1">
-<script defer src="pulse-motion.js?v=20261029-home-1" data-surfaces=".modal-overlay,#home-day-popover,#day-panel,.fp-floating-menu"></script>
+<script defer src="pulse-motion.js?v=20261029-home-1" data-surfaces=".modal-overlay:not(#event-modal),#home-day-popover,#day-panel,.fp-floating-menu"></script>
   <script defer src="app-refresh.js?v=20261225-1"></script>
+<link rel="stylesheet" href="touch-floor-v1.css?v=1">
+<link rel="stylesheet" href="home-event-sheet-v1.css?v=1">
 </head>
 <body class="home-calendar-polish-v5 calendar-ui-v2" data-home-calendar-view="month" data-home-section="overview">
 <div class="app-wrap">
@@ -1211,58 +1213,59 @@
 
 <!-- EVENT MODAL -->
 <div class="modal-overlay" id="event-modal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeEventModal()">✕</button>
-    <h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg> <span id="modal-title-text">Ny händelse</span></h2>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text">
+    <div class="ev-sheet-head">
+      <button type="button" onclick="closeEventModal()">Avbryt</button>
+      <h2><span id="modal-title-text">Ny händelse</span></h2>
+      <button type="button" class="ev-sheet-save" onclick="saveEvent()">Spara</button>
+    </div>
     <input type="hidden" id="edit-event-id">
-    <div class="form-group">
-      <label>Titel</label>
-      <input type="text" id="ev-title" placeholder="Vad händer?">
+    <div class="form-group ev-name">
+      <input type="text" id="ev-title" aria-label="Titel" autocomplete="off" placeholder="Vad händer?">
     </div>
     <div class="form-row">
       <div class="form-group">
-        <label>Datum</label>
+        <label for="ev-date">Datum</label>
         <input type="text" id="ev-date" lang="sv-SE" data-picker="date" placeholder="YYYY-MM-DD">
       </div>
       <div class="form-group">
-        <label>Tid (valfri)</label>
+        <label for="ev-time">Tid</label>
         <input type="text" id="ev-time" lang="sv-SE" data-picker="time" placeholder="TT:MM">
       </div>
     </div>
     <div class="form-row cal-event-extra-row">
       <div class="form-group">
-        <label for="ev-location">Plats (valfri)</label>
+        <label for="ev-location">Plats</label>
         <input type="text" id="ev-location" autocomplete="off" placeholder="T.ex. Simhallen">
       </div>
       <div class="form-group">
-        <label for="ev-other-people">Fler personer (valfritt)</label>
+        <label for="ev-other-people">Fler personer</label>
         <input type="text" id="ev-other-people" autocomplete="off" placeholder="T.ex. Anna, Erik">
       </div>
     </div>
     <div id="event-end-toggle-v2" class="event-end-toggle-v2">
       <div class="event-end-toggle-v2-copy">
-        <strong>Slutdatum / sluttid</strong>
-        <span>Aktivera om händelsen har ett slut.</span>
+        <strong>Slutar</strong>
       </div>
       <button type="button" id="event-end-switch-v2" class="event-end-switch-v2" aria-pressed="false" aria-label="Aktivera slutdatum och sluttid"></button>
     </div>
     <div id="event-end-panel-v2" hidden>
       <div class="form-group">
-        <label>Slutdatum</label>
+        <label for="ev-end-date">Slutdatum</label>
         <input type="text" id="ev-end-date" lang="sv-SE" data-picker="date" placeholder="YYYY-MM-DD">
       </div>
       <div class="form-group">
-        <label>Sluttid</label>
+        <label for="ev-end-time">Sluttid</label>
         <input type="text" id="ev-end-time" lang="sv-SE" data-picker="time" placeholder="TT:MM">
       </div>
     </div>
     <div class="form-row calendar-repeat-row-v2">
       <div class="form-group">
-        <label>Slutdatum för upprepning (valfritt)</label>
+        <label for="ev-repeat-until">Upprepas till</label>
         <input type="text" id="ev-repeat-until" lang="sv-SE" data-picker="date" placeholder="YYYY-MM-DD">
       </div>
     </div>
-    <div class="form-group">
+    <div class="form-group ev-member">
       <label>Familjemedlem</label>
       <div class="member-color-row" id="member-color-row">
         <div class="mc-opt selected" data-member="family" style="border-color:var(--c-family);color:var(--c-family);background:rgba(251,191,36,.1)"><svg class="home-member-mark" viewBox="0 0 14 14" aria-hidden="true" focusable="false" style="color:var(--c-family)"><circle cx="7" cy="7" r="4.6" fill="currentColor"/><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" opacity=".24"/></svg> Familjen</div>
@@ -1274,21 +1277,19 @@
     </div>
     <input type="hidden" id="ev-emoji" value="">
     <div class="form-group">
-      <label>Upprepning</label>
+      <label for="ev-repeat">Upprepning</label>
       <select id="ev-repeat">
         <option value="none">Ingen upprepning</option>
         <option value="weekly">Varje vecka</option>
         <option value="monthly">Varje månad</option>
       </select>
     </div>
-    <div class="form-group">
-      <label>Anteckningar</label>
+    <div class="form-group ev-notes">
+      <label for="ev-notes">Anteckningar</label>
       <textarea id="ev-notes" rows="2" placeholder="Valfri info…"></textarea>
     </div>
     <div class="modal-footer">
       <button class="btn-danger" id="delete-btn" style="display:none" onclick="deleteCurrentEvent()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V4h6v2M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg> Ta bort</button>
-      <button class="btn-ghost" onclick="closeEventModal()">Avbryt</button>
-      <button class="btn-primary" onclick="saveEvent()">Spara</button>
     </div>
   </div>
 </div>

@@ -136,8 +136,6 @@ body[data-home-section="lists"] #home-lists-frame{
 .home-member-mark{display:inline-block;width:14px;height:14px;flex:0 0 14px;vertical-align:middle;margin-right:3px}
 .home-sidebar-label{display:inline-flex;align-items:center;gap:9px}
 .home-sidebar-label svg{width:16px;height:16px;flex:0 0 16px;color:var(--home-view-accent,#FDBA74)}
-#event-modal h2 svg{width:20px;height:20px;vertical-align:-3px;margin-right:6px;color:var(--home-view-accent,#FDBA74)}
-#event-modal .btn-danger svg{width:15px;height:15px;vertical-align:-3px;margin-right:5px;stroke:currentColor}
 .transfer-edit-icon svg{width:15px;height:15px;display:block}
 
 

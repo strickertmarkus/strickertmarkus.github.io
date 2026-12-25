@@ -1,0 +1,47 @@
+/*
+ * Touch floor for the family pages: small controls keep their drawn size but get an invisible
+ * area around them, up to 44 px where the neighbours leave room. Touch screens only.
+ * The training pages have their own floor (training-pulse-field.css, exercise-pulse-flow-v58.js).
+ */
+@media (pointer:coarse){
+  :is(.home-month-step,#home-month-btn,
+      .finance-month-arrow-clean-v1,.section-more-btn,
+      .fb-ica-name,.fb-link,
+      .shopping-clear-done,.store-sort-btn,.undo-btn,#items-list .shopping-drag-grip,.shopping-del,
+      .trip-route-day,.ov-more,.page-heading .primary,
+      #filterToggle):not(#tf){position:relative}
+  .delete-btn:not(#tf),.section-card .editable-field:not(#tf){position:relative}
+
+  :is(.home-month-step,#home-month-btn,
+      .finance-month-arrow-clean-v1,.section-more-btn,
+      .fb-link,.shopping-clear-done,.store-sort-btn,.undo-btn,
+      .trip-route-day,.ov-more,#filterToggle)::after,
+  #items-list .shopping-drag-grip::after,.shopping-del::after,
+  .delete-btn[data-ica="delcat"]::after,[data-ica="budget"]::after,[data-hus="budget"]::after,
+  #items-list input[type="checkbox"]::after,.shopping-item input[type="checkbox"]::after{content:"";position:absolute}
+
+  .home-month-step:not(#tf){overflow:visible}
+  .home-month-step .ripple-wave{display:none}
+  .home-month-step::after{inset:-9px -11px}
+  #home-month-btn::after{inset:-9px 0}
+  .finance-month-arrow-clean-v1::after{inset:-6px}
+  .section-more-btn::after{inset:-5px}
+  .fb-link::after{inset:-7px 0}
+  .ov-more::after{inset:-6px -4px}
+  #filterToggle::after{inset:-5px}
+  .trip-route-day::after{inset:-8px -4px}
+  .store-sort-btn::after,.undo-btn::after{inset:-4px}
+  .shopping-clear-done::after{inset:-9px -4px -11px}
+
+  /* List rows: box, cross and grip share the row, so they meet without overlapping. */
+  :is(#items-list,.shopping-item) input[type="checkbox"]:not(#tf){position:relative}
+  :is(#items-list,.shopping-item) input[type="checkbox"]::after{inset:-13px -5px -13px -18px}
+  .shopping-del::after{inset:-9px -3px -9px -15px}
+  #items-list .shopping-drag-grip::after{inset:-6px -12px -6px -3px}
+
+  .delete-btn[data-ica="delcat"]::after{inset:-14px -20px -4px -6px}
+  [data-ica="budget"]::after,[data-hus="budget"]::after{inset:-6px -24px -10px -44px}
+  .section-card:not(#tf) .item-input:not(#tf){min-height:40px}
+  .section-card:not(#tf) .add-btn:not(#tf){min-height:44px}
+  :is(.btn-export,.btn-reset):not(#tf){min-height:44px}
+}
