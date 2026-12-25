@@ -1,5 +1,5 @@
 /**
- * Firebase Realtime Sync Module v9
+ * Firebase Realtime Sync Module v10
  * 
  * Syncs localStorage keys to Firebase Realtime Database for multi-device updates.
  * Self-contained: does NOT depend on indexeddb-fallback.js.
@@ -8,6 +8,11 @@
  *   - Checks localStorage every 1s for changes to push (local → remote)
  * Nothing polls while the page is hidden. The polling avoids depending on
  * monkey-patching localStorage.setItem, which fails silently on iOS Safari.
+ *
+ * Unsent edits survive a closed app: the value an edit started from is kept in
+ * localStorage ('fb_pending_v1:<key>') until the server has confirmed the edit, and
+ * every push is a three-way merge in a transaction, so changes made on another
+ * device in the meantime are kept.
  */
 
 let firebaseInitialized = false;
@@ -15,7 +20,8 @@ let authReady = false;
 let authUser = null;
 let db = null;
 let syncEnabled = true;
-const syncQueue = {};
+const syncQueue = {};      // key -> debounce timer of a push that has not started
+const pushing = {};        // key -> true while a transaction runs
 let remotePollTimer = null;
 let localPollInterval = null;
 let remotePolling = null;
@@ -28,7 +34,7 @@ const lastKnownValues = {};
 const remoteCheckedKeys = new Set();
 const isDailyPlannerPage = /\/daily-planner(?:\/|$)/i.test(window.location.pathname);
 const isShoppingPage = /\/(?:budget\/)?shopping\.html$/i.test(window.location.pathname);
-console.log('[Firebase] firebase-sync.js v9 loaded');
+console.log('[Firebase] firebase-sync.js v10 loaded');
 
 // Save REAL localStorage methods before any monkey-patching.
 const _realSetItem = localStorage.setItem.bind(localStorage);
@@ -69,8 +75,14 @@ function logicalExerciseKey(key) {
 // original keys; Maja receives a completely separate *_maja data set.
 Storage.prototype.getItem = function(key) {
   const stringKey = String(key);
-  const mappedKey = this === localStorage ? scopedExerciseKey(stringKey) : stringKey;
-  return _nativeStorageGetItem.call(this, mappedKey);
+  if (this !== localStorage) return _nativeStorageGetItem.call(this, stringKey);
+  const mappedKey = scopedExerciseKey(stringKey);
+  if (!SYNC_KEYS.includes(mappedKey)) return _nativeStorageGetItem.call(this, mappedKey);
+  const value = mappedKey in heldValues ? heldValues[mappedKey]
+    : mappedKey in unsavedValues ? unsavedValues[mappedKey]
+    : _nativeStorageGetItem.call(this, mappedKey);
+  seenValues[mappedKey] = value;
+  return value;
 };
 
 const firebaseConfig = window.FIREBASE_CONFIG || {
@@ -119,6 +131,97 @@ const LIVE_KEYS = isExercisePage
     : SYNC_KEYS.slice();
 const REMOTE_POLL_OFFLINE_MS = 3000;   // WebSocket down (seen on iOS): poll as before
 const REMOTE_POLL_ONLINE_MS = 30000;   // WebSocket up: listeners deliver, poll only as a safety net
+
+const PENDING_PREFIX = 'fb_pending_v1:';
+const RETRY_MS = 15000;
+const seenValues = {};     // the value this page last read or wrote, i.e. what its edits build on
+const heldValues = {};     // what the page keeps seeing while a newer stored value waits for a text field
+const unsavedValues = {};  // values localStorage refused (full or blocked)
+let retryTimer = null;
+
+/** The value an unsent edit started from: {base} or null when nothing is waiting. */
+const pendingInMemory = {}; // only when localStorage refused the mark
+function readPending(key) {
+  try { return JSON.parse(_realGetItem(PENDING_PREFIX + key) || 'null') || pendingInMemory[key] || null; }
+  catch (_) { return pendingInMemory[key] || null; }
+}
+function movePending(key, base) {
+  const mark = { base: base == null ? null : base };
+  if (safeSetLocal(PENDING_PREFIX + key, JSON.stringify(mark))) delete pendingInMemory[key];
+  else { try { localStorage.removeItem(PENDING_PREFIX + key); } catch (_) {} pendingInMemory[key] = mark; }
+}
+function markPending(key, base) { if (!readPending(key)) movePending(key, base); }
+function clearPending(key) {
+  delete pendingInMemory[key];
+  try { localStorage.removeItem(PENDING_PREFIX + key); } catch (_) {}
+}
+function currentLocal(key) {
+  if (key in unsavedValues) return unsavedValues[key];
+  try { return _realGetItem(key); } catch (_) { return null; }
+}
+
+/** How the records in a list are told apart; null when they cannot be (then a list is one value). */
+function recordKey(lists) {
+  const ways = [x => x.id, x => x.key, x => x.year != null && x.month != null ? x.year + '|' + x.month : null, x => x.name];
+  return ways.find(way => lists.every(list => {
+    const seen = new Set();
+    return list.every(x => {
+      if (!x || typeof x !== 'object' || Array.isArray(x)) return false;
+      const id = way(x);
+      if (id == null || id === '' || seen.has(String(id))) return false;
+      seen.add(String(id));
+      return true;
+    });
+  })) || null;
+}
+/**
+ * Three-way merge: only what changed locally since base is laid over remote. An edit beats
+ * a deletion; if both sides changed the same value the local one is kept, and if both
+ * sides added the same record the one on the server is kept.
+ */
+function mergeValues(base, local, remote) {
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (same(base, local)) return remote;
+  if (same(base, remote) || same(local, remote)) return local;
+  if (local === undefined) return remote;
+  if (remote === undefined) return local;
+  if (Array.isArray(local) && Array.isArray(remote)) {
+    const start = Array.isArray(base) ? base : [];
+    const way = recordKey([start, local, remote]);
+    if (!way) return base === undefined ? remote : local;
+    const id = x => String(way(x));
+    const map = list => Object.fromEntries(list.map(x => [id(x), x]));
+    const [b, l, r] = [map(start), map(local), map(remote)];
+    // A reordering made here wins, otherwise the server's order is kept.
+    const order = same(start.map(id), local.map(id)) ? [remote, local] : [local, remote];
+    return [...new Set(order.flat().map(id))].map(k => mergeValues(b[k], l[k], r[k])).filter(x => x !== undefined);
+  }
+  if (local && remote && typeof local === 'object' && typeof remote === 'object' && !Array.isArray(local) && !Array.isArray(remote)) {
+    const start = base && typeof base === 'object' && !Array.isArray(base) ? base : {};
+    const out = {};
+    for (const k of new Set([...Object.keys(remote), ...Object.keys(local)])) {
+      const value = mergeValues(start[k], local[k], remote[k]);
+      if (value !== undefined) out[k] = value;
+    }
+    // Purchases sorted on both phones at once: the post's amount gets both.
+    if (!same(start.payments, local.payments) && !same(start.payments, remote.payments) && !same(local.payments, remote.payments)
+        && [local.actual, remote.actual].every(Number.isFinite)) {
+      out.actual = local.actual + remote.actual - (Number(start.actual) || 0);
+    }
+    return out;
+  }
+  return base === undefined ? remote : local;
+}
+/** The same for the stored strings. Without a known start value the server's copy is kept. */
+function mergeStored(base, local, remote) {
+  if (remote == null) return local;
+  if (local == null || local === remote || local === base || base == null) return remote;
+  if (remote === base) return local;
+  try {
+    const merged = JSON.stringify(mergeValues(JSON.parse(base), JSON.parse(local), JSON.parse(remote)));
+    return merged === undefined ? local : merged;
+  } catch (_) { return local; /* plain text such as the list title */ }
+}
 
 /** Safe write to localStorage (won't throw even if blocked on iOS) */
 function safeSetLocal(key, value) {
@@ -342,6 +445,7 @@ function backfillBodyweight(store) {
 async function runBodyweight78Migration() {
   if (!isExercisePage || !db || !syncEnabled) return;
   const keys = ['ex_wk', 'ex_templates', 'ex_plannedSessions', 'ex_prs', 'ex_goals', 'ex_vo2'];
+  if (keys.some(readPending)) return; // unsent training edits go first; the fixes run next time
   const before = {}, store = {};
   // Work only on what the server holds right now. A device whose first load failed
   // or that has an old local copy must never push that copy back over newer data.
@@ -375,6 +479,7 @@ async function runBodyweight78Migration() {
       const result = await db.ref(key).transaction(current => (current == null || current === before[key]) && (before[key] != null || current == null) ? value : undefined);
       if (!result || !result.committed) { if (key === 'ex_wk') workoutsFailed = true; console.warn('[Firebase] Training data fix skipped, data changed meanwhile:', key); continue; }
     } catch (error) { if (key === 'ex_wk') workoutsFailed = true; console.warn('[Firebase] Training data fix failed', key, error.message); continue; }
+    if (isBusy(key)) continue; // edited meanwhile: that push merges the fix in
     safeSetLocal(key, value);
     lastKnownValues[key] = value;
     if (exerciseUser === 'markus') window.dispatchEvent(new CustomEvent('firebase-sync', { detail: { key, value } }));
@@ -383,39 +488,34 @@ async function runBodyweight78Migration() {
 }
 
 /**
- * Load all keys from Firebase (one-time REST-like fetch).
- * Writes directly to localStorage using _realSetItem (bypasses monkey-patch).
+ * Load all keys from Firebase (one-time REST-like fetch), all at once and each on its own,
+ * so one failed read does not leave the rest of the page on old data.
  */
 async function loadAllFromFirebase() {
   if (!db) return;
-  try {
-    for (const key of SYNC_KEYS) {
+  await Promise.all(SYNC_KEYS.map(async key => {
+    try {
       const snapshot = await db.ref(key).get();
       remoteCheckedKeys.add(key);
-      if (snapshot.exists()) {
-        const value = snapshot.val();
-        if (isShoppingPage && key.startsWith('sh_')) {
-          // The shopping UI may already be rendered while the initial fetch runs.
-          handleRemoteUpdate(key, value);
-        } else {
-          const previousValue = _realGetItem(key);
-          safeSetLocal(key, value);
-          lastKnownValues[key] = value;
-          // Pages may have rendered before the initial asynchronous Firebase load.
-          // Refresh finance views if their shared income / transfer source changed.
-          if (previousValue !== value &&
-              (key === 'familjebudget_data' || key === 'home_transfer_income_v1')) {
-            window.dispatchEvent(new CustomEvent('firebase-sync', {
-              detail: { key, value }
-            }));
-          }
-        }
-        console.log(`[Firebase] Loaded '${key}'`);
+      const pending = readPending(key);
+      if (!snapshot.exists()) {
+        if (pending && currentLocal(key) !== null) queuePush(key);
+        return;
       }
+      const value = snapshot.val();
+      if (!pending) { handleRemoteUpdate(key, value); return; }
+      // Edits from last time (or from while this loaded) that never reached the server.
+      const local = currentLocal(key);
+      const merged = mergeStored(pending.base, local, value);
+      if (merged === value) { clearPending(key); handleRemoteUpdate(key, value); return; }
+      movePending(key, value);
+      if (merged !== local) deliver(key, merged);
+      lastKnownValues[key] = merged;
+      queuePush(key);
+    } catch (error) {
+      console.warn(`[Firebase] Load failed '${key}':`, error.message);
     }
-  } catch (error) {
-    console.warn('[Firebase] Load failed:', error.message);
-  }
+  }));
 }
 
 /**
@@ -437,6 +537,7 @@ function setupRealtimeListeners() {
       const connected = snapshot.val() === true;
       if (connected === realtimeConnected) return;
       realtimeConnected = connected;
+      if (connected) pushWaiting();
       scheduleRemotePoll();
     });
   } catch (_) { realtimeConnected = false; }
@@ -453,11 +554,11 @@ async function pollRemoteOnce() {
   lastRemotePollAt = Date.now();
   remotePolling = (async () => {
     for (const key of LIVE_KEYS) {
-      if (syncQueue[key]) continue;
+      if (isBusy(key)) continue;
       const before = lastKnownValues[key];
       try {
         const snapshot = await db.ref(key).get();
-        if (snapshot.exists() && !syncQueue[key] && lastKnownValues[key] === before) {
+        if (snapshot.exists() && !isBusy(key) && lastKnownValues[key] === before) {
           handleRemoteUpdate(key, snapshot.val());
         }
       } catch (error) { break; /* offline: retry next round */ }
@@ -488,6 +589,7 @@ function scheduleRemotePoll() {
 async function flushLocalChanges() {
   if (!db || !syncEnabled) return;
   for (const key of LIVE_KEYS) {
+    if (key in unsavedValues) continue; // localStorage still holds the older value
     let currentValue = null;
     try {
       currentValue = _realGetItem(key);
@@ -505,8 +607,9 @@ async function flushLocalChanges() {
 
     if (currentValue !== null && currentValue !== lastKnownValues[key]) {
       console.log(`[Firebase] Local change detected: '${key}'`);
+      markPending(key, lastKnownValues[key]);
       lastKnownValues[key] = currentValue;
-      syncToFirebase(key, currentValue);
+      queuePush(key);
     }
   }
 }
@@ -535,6 +638,7 @@ function stopLocalPolling() {
 function onPageHidden() {
   if (!db) return;
   flushLocalChanges();
+  for (const key of Object.keys(syncQueue)) pushKey(key); // iOS may freeze the page before a timer runs
   stopLocalPolling();
   clearTimeout(remotePollTimer);
   remotePollTimer = null;
@@ -542,6 +646,7 @@ function onPageHidden() {
 async function onPageShown() {
   if (!db || document.hidden) return;
   startLocalPolling();
+  pushWaiting();
   if (Date.now() - lastRemotePollAt > 2000) await pollRemoteOnce();
   scheduleRemotePoll();
 }
@@ -550,64 +655,150 @@ window.addEventListener('pagehide', onPageHidden);
 window.addEventListener('pageshow', onPageShown);
 window.addEventListener('focus', onPageShown);
 
-/**
- * Handle a remote update from Firebase (via listener OR polling).
- * Writes to localStorage and dispatches event for page UI refresh.
- */
-function handleRemoteUpdate(key, value) {
-  if (lastKnownValues[key] === value) return;
-  // A local write is about to be pushed: it wins, so an older remote value must not overwrite it
-  // locally in the meantime (the polling path already skips these keys).
-  if (syncQueue[key]) return;
-  console.log(`[Firebase] Remote update: '${key}'`);
-  lastKnownValues[key] = value;
-  safeSetLocal(key, value);
+/** A text field in this page has focus: a re-render now would throw away what is being typed. */
+function isTyping() {
+  const el = document.activeElement;
+  if (!el || !document.hasFocus()) return false;
+  return el.isContentEditable || el.tagName === 'TEXTAREA'
+    || (el.tagName === 'INPUT' && !/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(el.type));
+}
 
+function store(key, value) {
+  if (safeSetLocal(key, value)) { delete unsavedValues[key]; return true; }
+  unsavedValues[key] = value;
+  return false;
+}
+
+/** Store a value that came from the server and let the page show it. */
+function deliver(key, value) {
+  if (isTyping() && key in seenValues) {
+    // The page keeps working on what it has shown; the new value follows when the field is left.
+    if (!(key in heldValues)) heldValues[key] = seenValues[key];
+    store(key, value);
+    return;
+  }
+  delete heldValues[key];
+  store(key, value);
   const eventKey = logicalExerciseKey(key);
   if (isExercisePage && exerciseUser === 'maja' && EXERCISE_KEYS.includes(key)) return;
   if (isExercisePage && exerciseUser === 'markus' && key.endsWith('_maja')) return;
+  window.dispatchEvent(new CustomEvent('firebase-sync', { detail: { key: eventKey, value } }));
+}
+function deliverHeld() {
+  if (isTyping()) return;
+  for (const key of Object.keys(heldValues)) deliver(key, currentLocal(key));
+}
+document.addEventListener('focusout', () => setTimeout(deliverHeld, 0));
 
-  window.dispatchEvent(new CustomEvent('firebase-sync', {
-    detail: { key: eventKey, value }
-  }));
+/** Handle a remote update from Firebase (via listener OR polling). */
+function handleRemoteUpdate(key, value) {
+  if (lastKnownValues[key] === value) return;
+  // A local edit is on its way: the push merges it with what the server holds.
+  if (isBusy(key)) return;
+  const changed = currentLocal(key) !== value || (key in seenValues && seenValues[key] !== value);
+  lastKnownValues[key] = value;
+  if (changed) { console.log(`[Firebase] Remote update: '${key}'`); deliver(key, value); }
 }
 
-/** Write to Firebase (debounced 500ms) */
-function syncToFirebase(key, value) {
-  if (!syncEnabled || !db) return;
-  lastKnownValues[key] = value;
-  if (syncQueue[key]) clearTimeout(syncQueue[key]);
-  syncQueue[key] = setTimeout(async () => {
-    try {
-      await db.ref(key).set(value);
-      console.log(`[Firebase] Synced '${key}'`);
-    } catch (error) {
-      console.warn(`[Firebase] Sync failed '${key}':`, error.message);
+function isBusy(key) { return !!(syncQueue[key] || pushing[key] || readPending(key)); }
+
+/** Push a key 500 ms after its last edit. */
+function queuePush(key) {
+  if (!syncEnabled || !db) return; // the pending mark brings the edit along at the next load
+  clearTimeout(syncQueue[key]);
+  syncQueue[key] = setTimeout(() => pushKey(key), 500);
+}
+function pushWaiting() {
+  for (const key of SYNC_KEYS) if (!syncQueue[key] && !pushing[key] && readPending(key)) queuePush(key);
+}
+
+async function pushKey(key) {
+  clearTimeout(syncQueue[key]);
+  delete syncQueue[key];
+  if (pushing[key]) return; // the running push picks up newer edits when it is done
+  const sent = currentLocal(key);
+  if (sent === null || !db) { clearPending(key); return; }
+  const pending = readPending(key);
+  const base = pending ? pending.base : null;
+  pushing[key] = true;
+  try {
+    const result = await db.ref(key).transaction(remote => mergeStored(base, sent, remote), undefined, false);
+    if (!result || !result.committed) throw new Error('not committed');
+    const server = result.snapshot.val();
+    const now = currentLocal(key);
+    if (now === sent) {
+      clearPending(key);
+      lastKnownValues[key] = server;
+      if (server !== sent) deliver(key, server);
+    } else {
+      // Edited again while this was sent: lay the newer edit over what the server now holds.
+      const merged = mergeStored(sent, now, server);
+      movePending(key, server);
+      lastKnownValues[key] = merged;
+      if (merged !== now) deliver(key, merged);
+      queuePush(key);
     }
-    delete syncQueue[key];
-  }, 500);
+    console.log(`[Firebase] Synced '${key}'`);
+  } catch (error) {
+    console.warn(`[Firebase] Sync failed '${key}', will retry:`, error.message);
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(pushWaiting, RETRY_MS);
+  } finally {
+    delete pushing[key];
+  }
 }
 
 /** Scope localStorage writes and auto-sync tracked keys to Firebase. */
-Storage.prototype.setItem = function(key, value) {
+Storage.prototype.setItem = function(key, rawValue) {
   const stringKey = String(key);
   const mappedKey = this === localStorage ? scopedExerciseKey(stringKey) : stringKey;
-  try {
-    _nativeStorageSetItem.call(this, mappedKey, value);
-  } catch (error) {
-    if (this === localStorage && typeof fallbackSetItem !== 'undefined') {
-      fallbackSetItem(mappedKey, value).catch(() => {});
+  if (this !== localStorage || !SYNC_KEYS.includes(mappedKey)) {
+    try { _nativeStorageSetItem.call(this, mappedKey, rawValue); }
+    catch (error) {
+      if (this === localStorage && typeof fallbackSetItem !== 'undefined') fallbackSetItem(mappedKey, rawValue).catch(() => {});
     }
+    return;
   }
-  if (this === localStorage && SYNC_KEYS.includes(mappedKey)) {
-    syncToFirebase(mappedKey, value);
+  const value = String(rawValue);
+  const stored = currentLocal(mappedKey);
+  const base = mappedKey in seenValues ? seenValues[mappedKey] : stored;
+  if (value === base) {
+    if (stored === null) safeSetLocal(mappedKey, value);
+    return; // nothing edited: never send an unchanged, possibly older copy
+  }
+  // Something newer may have been stored since the page read it: lay the edit over that.
+  const next = stored === null || stored === base ? value : mergeStored(base, value, stored);
+  // What a page writes by itself before the first read is only for show; the read replaces it.
+  const activation = navigator.userActivation;
+  if (remoteCheckedKeys.has(mappedKey) || !activation || activation.hasBeenActive) markPending(mappedKey, stored);
+  if (mappedKey in heldValues) heldValues[mappedKey] = value;
+  seenValues[mappedKey] = value;
+  if (!store(mappedKey, next) && typeof fallbackSetItem !== 'undefined') fallbackSetItem(mappedKey, next).catch(() => {});
+  if (readPending(mappedKey) || mappedKey in unsavedValues) {
+    lastKnownValues[mappedKey] = next;
+    queuePush(mappedKey);
+  }
+  if (next !== value) {
+    // The page must show the other change too (at once, or when its text field is left).
+    setTimeout(() => { if (seenValues[mappedKey] !== currentLocal(mappedKey)) deliver(mappedKey, currentLocal(mappedKey)); }, 0);
   }
 };
+
+// Another part of the app (a page inside Home, another tab) saved something: show it here too.
+window.addEventListener('storage', event => {
+  const key = event.key;
+  if (!db || event.storageArea !== localStorage || event.newValue === null || !LIVE_KEYS.includes(key)) return;
+  if (lastKnownValues[key] === event.newValue) return;
+  // The embedded pass builder has no sync of its own, so its page sends for it at once.
+  if (isExercisePage) { flushLocalChanges(); return; }
+  lastKnownValues[key] = event.newValue;
+  if (seenValues[key] !== event.newValue) deliver(key, event.newValue);
+});
 
 /** Force reload all data from Firebase */
 async function forceSyncFromFirebase() {
   console.log('[Firebase] Forcing full sync...');
-  for (const key of SYNC_KEYS) delete lastKnownValues[key];
+  for (const key of SYNC_KEYS) if (!isBusy(key)) delete lastKnownValues[key];
   await loadAllFromFirebase();
   window.dispatchEvent(new Event('firebase-force-sync'));
 }

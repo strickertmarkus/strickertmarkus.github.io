@@ -10,9 +10,9 @@
 <script src="indexeddb-fallback.js?v=20260830-finance-clean-v1"></script>
 <script src="auth-config.js?v=20260830-finance-clean-v1"></script>
 <script src="auth-gate.js?v=20260830-budget-hub-v1"></script>
-<script src="firebase-sync.js?v=20261113-ica-1"></script>
+<script src="firebase-sync.js?v=20261225-1"></script>
 <script src="transfer-income.js?v=20261109-excel-1"></script>
-<script src="finance-ui.js?v=20261111-data-1"></script>
+<script src="finance-ui.js?v=20261225-1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -467,6 +467,9 @@ function loadData() {
             return;
         } catch(e) { /* fall through */ }
     }
+    useDefaults();
+}
+function useDefaults() {
     loanParams = { ...DEFAULT_LOAN_PARAMS };
     income = JSON.parse(JSON.stringify(DEFAULT_INCOME));
     expenses = DEFAULT_EXPENSES.map(e => ({ ...e }));
@@ -1033,8 +1036,8 @@ function handleImport(event) {
 function resetAllData() {
     if (!confirm("Vill du verkligen återställa ALL data till standardvärden? Detta kan inte ångras.")) return;
     if (!confirm("Är du helt säker? Alla dina ändringar försvinner.")) return;
-    localStorage.removeItem(STORAGE_KEY);
-    loadData();
+    // Saved over the old data (not removed first), so the reset reaches the other devices.
+    useDefaults();
     saveData();
     renderAll();
     alert("Data återställd till standardvärden.");

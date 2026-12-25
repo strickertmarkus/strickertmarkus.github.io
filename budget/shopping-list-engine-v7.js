@@ -734,6 +734,9 @@
     blurTimer = setTimeout(function () {
       blurTimer = null;
       if (!activeEditorExists()) return;
+      // The row being written still has focus: something else lost it (on a computer and Android
+      // the tapped "+" does, when the list is drawn again), so there is nothing to finish.
+      if (currentEditorContains(document.activeElement)) return;
       commitActive(true);
       state.remoteDirty = false;
     }, 0);
