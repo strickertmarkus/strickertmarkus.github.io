@@ -12,9 +12,9 @@
 <script src="indexeddb-fallback.js?v=20260830-finance-clean-v1"></script>
 <script src="auth-config.js?v=20260830-finance-clean-v1"></script>
 <script src="auth-gate.js?v=20260830-budget-hub-v1"></script>
-<script src="firebase-sync.js?v=20261113-ica-1"></script>
-<script src="budget-persistence-guard.js?v=20260830-finance-clean-v1"></script>
-<script src="finance-ui.js?v=20261111-data-1"></script>
+<script src="firebase-sync.js?v=20261225-1"></script>
+<script src="budget-persistence-guard.js?v=20261225-1"></script>
+<script src="finance-ui.js?v=20261225-1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1228,6 +1228,7 @@ const fmt = (v) => {
     const n = Math.round(v);
     return n.toLocaleString("sv-SE");
 };
+const escHtml = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pct = (spent, budget) => budget > 0 ? Math.round((spent / budget) * 100) : 0;
 const isDarkMode = () => document.documentElement.classList.contains('dark-mode');
 const hexToRgb = (hex) => {
@@ -1686,10 +1687,10 @@ function renderSections() {
         moreMenu.hidden = true;
         // "Räknas mot kvar" per post: a small switch for each post in this section.
         const countRows = isIncome ? '' : '<div class="sm-count-head">Räknas mot kvar</div>' + section.items.map((it, i) =>
-            `<label class="sm-count"><span>${it.name}</span><input type="checkbox" data-count="${i}"${it.offBudget ? '' : ' checked'}><i aria-hidden="true"></i></label>`).join('');
+            `<label class="sm-count"><span>${escHtml(it.name)}</span><input type="checkbox" data-count="${i}"${it.offBudget ? '' : ' checked'}><i aria-hidden="true"></i></label>`).join('');
         // "Få tillbaka nästa månad" per post (item.refund), e.g. an outlay paid back next month.
         const refundRows = isIncome ? '' : '<div class="sm-count-head">Få tillbaka nästa månad</div>' + section.items.map((it, i) =>
-            `<label class="sm-count sm-refund"><span>${it.name}</span><input type="checkbox" data-refund="${i}"${it.refund ? ' checked' : ''}><i aria-hidden="true"></i></label>`).join('');
+            `<label class="sm-count sm-refund"><span>${escHtml(it.name)}</span><input type="checkbox" data-refund="${i}"${it.refund ? ' checked' : ''}><i aria-hidden="true"></i></label>`).join('');
         moreMenu.innerHTML = '<button type="button" data-act="rename">Byt namn</button>' + countRows + refundRows + '<button type="button" data-act="delete" class="danger">Ta bort avsnitt</button>';
         moreMenu.onchange = (e) => {
             const box = e.target.closest("input[data-count], input[data-refund]");
@@ -1823,7 +1824,7 @@ function renderSections() {
             tableHTML += `
                 <tr class="draggable-row${item.offBudget ? ' is-off-budget' : ''}${item.refund ? ' is-refund' : ''}" data-section="${sIdx}" data-item="${iIdx}">
                     <td>
-                        <span class="editable-field" onclick="editItemName(this, ${sIdx}, ${iIdx})" title="Klicka för att redigera">${item.name}</span>
+                        <span class="editable-field" onclick="editItemName(this, ${sIdx}, ${iIdx})" title="Klicka för att redigera">${escHtml(item.name)}</span>
                         ${payArrow ? `<button type="button" class="pay-log-btn${payOpen ? ' is-open' : ''}${payCount ? '' : ' is-empty'}" onclick="togglePayLog(${sIdx}, ${iIdx})" aria-expanded="${payOpen}" title="Visa köp" aria-label="Visa köp på ${item.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : ''}
                         <button class="delete-btn" onclick="deleteItem(${sIdx}, ${iIdx})" title="Ta bort">×</button>
                     </td>
@@ -1961,7 +1962,24 @@ function onActualChange(input) {
     const val = parseFloat(input.value) || 0;
     const sections = getCurrentMonthSections();
     sections[sIdx].items[iIdx].actual = val;
-    refresh();
+    saveLocal();
+    renderKPIs();
+    updateCharts();
+    // The change event comes before the tapped field gets focus: rebuilding the rows now would
+    // take that field away. Wait until no amount is being typed.
+    setTimeout(renderSectionsWhenIdle, 0);
+}
+let sectionsWaiting = false;
+function renderSectionsWhenIdle() {
+    const el = document.activeElement;
+    if (el && el.matches('#sections-container input')) {
+        if (!sectionsWaiting) {
+            sectionsWaiting = true;
+            el.addEventListener('blur', () => { sectionsWaiting = false; setTimeout(renderSectionsWhenIdle, 0); }, { once: true });
+        }
+        return;
+    }
+    renderSections();
 }
 
 function addItem(sIdx) {
@@ -2009,9 +2027,7 @@ function addNewSection() {
 function deleteSection(sIdx) {
     if (confirm('Vill du ta bort detta avsnitt?')) {
         const sections = getCurrentMonthSections();
-        const sectionToDelete = sections[sIdx];
         sections.splice(sIdx, 1);
-        SECTIONS = SECTIONS.filter(s => s !== sectionToDelete);
         refresh();
     }
 }
@@ -2039,8 +2055,8 @@ function editSectionName(element, sIdx) {
     
     input.onblur = saveEdit;
     input.onkeydown = (e) => {
-        if (e.key === "Enter") saveEdit();
-        if (e.key === "Escape") refresh();
+        if (e.key === "Enter") input.blur();
+        if (e.key === "Escape") { input.onblur = null; refresh(); }
     };
 }
 
@@ -2065,8 +2081,8 @@ function editItemName(element, sIdx, iIdx) {
     
     input.onblur = saveEdit;
     input.onkeydown = (e) => {
-        if (e.key === "Enter") saveEdit();
-        if (e.key === "Escape") refresh();
+        if (e.key === "Enter") input.blur();
+        if (e.key === "Escape") { input.onblur = null; refresh(); }
     };
 }
 
@@ -2091,8 +2107,8 @@ function editBudget(element, sIdx, iIdx) {
     
     input.onblur = saveEdit;
     input.onkeydown = (e) => {
-        if (e.key === "Enter") saveEdit();
-        if (e.key === "Escape") refresh();
+        if (e.key === "Enter") input.blur();
+        if (e.key === "Escape") { input.onblur = null; refresh(); }
     };
 }
 
@@ -2126,7 +2142,7 @@ function togglePayLog(sIdx, iIdx) {
     renderSections();
 }
 function payLogRow(item, sIdx, iIdx) {
-    const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const esc = escHtml;
     const rows = (Array.isArray(item.payments) ? item.payments : []).slice().sort((a, b) => (b.time || 0) - (a.time || 0)).map(p => {
         const d = new Date(p.time || Date.now());
         const ica = /\bica\b/i.test(p.card || '');
@@ -2472,6 +2488,8 @@ function loadLocal() {
         
         // Handle new format with months
         if (data.monthlyData) {
+            // Months deleted on another device must not live on here and be saved again.
+            if (Object.keys(data.monthlyData).length) Object.keys(monthlyData).forEach(k => { if (!data.monthlyData[k]) delete monthlyData[k]; });
             Object.keys(data.monthlyData).forEach(monthKey => {
                 monthlyData[monthKey] = {
                     sections: data.monthlyData[monthKey].sections.map(s => {
@@ -2768,7 +2786,7 @@ function handleJSONImport(event) {
             
             // Import data
             monthlyData = data.monthlyData;
-            SECTIONS = data.sections;
+            SECTIONS.splice(0, SECTIONS.length, ...data.sections);
             saveLocal();
             
             alert(`✅ Budget importerad framgångsrikt!\n\nDatum för export: ${data.exportDate}`);

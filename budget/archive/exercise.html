@@ -18,7 +18,7 @@
     document.write('<script src="indexeddb-fallback.js"><\/script>');
     document.write('<script src="auth-config.js?v=20261120-auto-2"><\/script>');
     document.write('<script src="auth-gate.js?v=20261026-energy-loop-4"><\/script>');
-    document.write('<script src="firebase-sync.js?v=20261108-learn-1"><\/script>');
+    document.write('<script src="firebase-sync.js?v=20261225-1"><\/script>');
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3253,8 +3253,34 @@ function stopSessionMode(confirmClose){
   }
   stopSessionTimerLoop();
   sessionState=null;
+  clearPassRescue();
   closeModal('session-modal');
 }
+
+/* A pass that iOS closes in the middle (memory, a crash, a reload) must not take its logged sets
+   along: while a pass runs, the log entry it would give is kept on the device. The training page
+   offers it back when it opens (training-pass-rescue-v1.js); a saved or discarded pass clears it. */
+var passRescueKey='ex_unsaved_pass_v1_'+(new URLSearchParams(location.search).get('user')==='maja'?'maja':'markus'),passRescueOwned=false;
+function clearPassRescue(){
+  if(!passRescueOwned)return;
+  passRescueOwned=false;
+  try{localStorage.removeItem(passRescueKey);}catch(_){}
+}
+function keepPassRescue(){
+  if(!sessionState||sessionState.saving)return;
+  if(!(sessionState.logs||[]).some(function(list){return list&&list.length;}))return;
+  try{
+    var work=sessionDoneWork(),wk=sessionWorkoutRecord(work);
+    wk.id=sessionState.passStartedAt||wk.id; // the same id each time, so it can only be added once
+    wk.notes='Återställt från ett avbrutet pass';
+    PulseStrength.snapshot(wk,undefined,passRescueKey.split('_').pop(),getGoals().bodyweightKg);
+    localStorage.setItem(passRescueKey,JSON.stringify({at:Date.now(),workout:wk}));
+    passRescueOwned=true;
+  }catch(_){}
+}
+setInterval(keepPassRescue,5000);
+window.addEventListener('pagehide',keepPassRescue);
+document.addEventListener('visibilitychange',function(){if(document.hidden)keepPassRescue();});
 
 function openSessionEndChoice(loggedSets){
   var box=document.getElementById('session-end-choice');
@@ -3310,17 +3336,15 @@ function sessionDoneWork(){
   return {totalSec:totalSec,exercises:exercises,exerciseTimings:exerciseTimings};
 }
 
-function saveSessionWorkout(){
-  if(!sessionState||sessionState.saving)return;
-  var work=sessionDoneWork(),totalSec=work.totalSec,exercises=work.exercises,exerciseTimings=work.exerciseTimings;
-  if(!exercises.length){showToast('Inga set loggade ännu.');return;}
-  sessionState.saving=true; // a double tap must not create a second log entry
+/* The log entry for the running pass. */
+function sessionWorkoutRecord(work){
+  var totalSec=work.totalSec,exercises=work.exercises,exerciseTimings=work.exerciseTimings;
   var hrAvg=parseInt(document.getElementById('session-hr').value,10)||null;
   var vo2=parseFloat(document.getElementById('session-vo2').value);
   vo2=isNaN(vo2)?null:vo2;
   var sessionType=canonicalWorkoutType(sessionState.type,sessionState.exercises);
   var sessionRunMetrics=workoutRunMetrics({type:sessionType,exercises:exercises});
-  var wk={
+  return {
     id:Date.now(),
     date:sessionState.date,
     type:sessionType,
@@ -3338,6 +3362,14 @@ function saveSessionWorkout(){
     notes:'Skapad i passläge',
     exerciseTimings:exerciseTimings
   };
+}
+
+function saveSessionWorkout(){
+  if(!sessionState||sessionState.saving)return;
+  var work=sessionDoneWork(),exercises=work.exercises;
+  if(!exercises.length){showToast('Inga set loggade ännu.');return;}
+  sessionState.saving=true; // a double tap must not create a second log entry
+  var wk=sessionWorkoutRecord(work),vo2=wk.vo2;
   var wks=getWorkouts();
   wks.push(wk);
   saveWorkouts(wks);

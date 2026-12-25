@@ -3969,7 +3969,6 @@ document.addEventListener('click',function(event){
   return;
  }
  if(b.dataset.copyExercise!=null){copyDraftExercise(Number(b.dataset.copyExercise));return;}
- if(b.dataset.done){var at=b.dataset.done.split(':');toggleCompletedSet(Number(at[0]),Number(at[1]));return;}
  if(b.dataset.action){
   switch(b.dataset.action){
    case 'undo-delete':undoDelete();break;

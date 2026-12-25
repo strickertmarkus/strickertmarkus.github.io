@@ -286,7 +286,10 @@
     var selected = '';
     try { selected = localStorage.getItem('selectedBudgetMonth') || ''; } catch (_) {}
     if (selected && keys.indexOf(selected) !== -1) return selected;
-    return keys.length ? keys[keys.length - 1] : '';
+    // No month chosen yet: the current one, or the latest that has begun (next month exists from the 25th).
+    var now = new Date(), current = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+    var begun = keys.filter(function (key) { return key <= current; });
+    return begun.length ? begun[begun.length - 1] : keys[0] || '';
   }
 
   function updateMonthArrows() {

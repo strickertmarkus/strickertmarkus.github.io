@@ -11,6 +11,10 @@
   var snapshotKey = 'budget-navigation-snapshot-v1';
 
   function refreshCurrentBudget() {
+    // Never rebuild the page under a name or amount that is being typed, or an open menu.
+    var el = document.activeElement;
+    if (el && el.matches('#sections-container input')) return;
+    if (document.querySelector('.section-more-menu:not([hidden])')) return;
     try { if (typeof window.loadLocal === 'function') window.loadLocal(); } catch (_) {}
     try { if (typeof window.updateMonthDisplay === 'function') window.updateMonthDisplay(); } catch (_) {}
     try { if (typeof window.renderSections === 'function') window.renderSections(); } catch (_) {}

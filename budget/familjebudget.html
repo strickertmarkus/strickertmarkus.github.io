@@ -10,9 +10,9 @@
 <script src="indexeddb-fallback.js?v=20260830-finance-clean-v1"></script>
 <script src="auth-config.js?v=20260830-finance-clean-v1"></script>
 <script src="auth-gate.js?v=20260830-budget-hub-v1"></script>
-<script src="firebase-sync.js?v=20261113-ica-1"></script>
+<script src="firebase-sync.js?v=20261225-1"></script>
 <script src="transfer-income.js?v=20261109-excel-1"></script>
-<script src="finance-ui.js?v=20261111-data-1"></script>
+<script src="finance-ui.js?v=20261225-1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -735,7 +735,7 @@ husBody.addEventListener("change", e => {
     const v = Math.max(0, Math.round(parseFloat(input.value) || 0));
     if (v === (Number(item.amount) || 0)) delete m[item.name]; else m[item.name] = v;
     try { localStorage.setItem(ICA_KEY, JSON.stringify(d)); } catch (_) {}
-    renderSections();
+    whenIdle(renderSections);
 });
 // Changing the fixed amount changes Husutgifter in the transfers too, same as in Data & Formler.
 function husEditBudget(span) {
@@ -781,9 +781,18 @@ function icaRead() {
     if (!d.months || typeof d.months !== "object") d.months = {};
     return d;
 }
+// A change event comes before the next tapped amount gets focus; rebuilding the rows then would
+// take that field away, so the rows wait until no amount is being typed.
+function whenIdle(render) {
+    setTimeout(() => {
+        const el = document.activeElement;
+        if (el && el.matches("input.item-input")) el.addEventListener("blur", () => whenIdle(render), { once: true });
+        else render();
+    }, 0);
+}
 function icaWrite(d) {
     try { localStorage.setItem(ICA_KEY, JSON.stringify(d)); } catch (_) {}
-    renderIca();
+    whenIdle(renderIca);
     window.dispatchEvent(new CustomEvent("family-ica:change"));
 }
 function icaBudget(key) { const r = rowFor(key); if (!r) return null; return Number(r.ica) || (Number(r.icaMarkus) || 0) + (Number(r.icaMaja) || 0); }

@@ -32,6 +32,14 @@
   function pageAllowsReload() { var page = window.AppRefreshPage; return !page || !page.canReload || page.canReload(); }
   window.AppRefresh = { reload: reloadFresh };
 
+  // A dialog is open or a text field has focus, here or in a view inside Home.
+  function editing(doc) {
+    var el = doc.activeElement;
+    if (el && el.tagName === 'IFRAME') { try { return editing(el.contentDocument); } catch (_) { return false; } }
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return true;
+    return Array.prototype.some.call(doc.querySelectorAll('dialog[open],.modal-overlay.show,.modal-overlay.active'), function (m) { return m.getClientRects().length > 0; });
+  }
+
   var checking = false, lastCheck = 0;
   function check() {
     if (checking || Date.now() - lastCheck < 20000 || document.hidden) return;
@@ -44,11 +52,12 @@
         if (!html) return;
         var latest = isNewer(html);
         if (!latest) return;
+        // Not while something is open or being written; the next check tries again.
+        if (window.TrainingOverlay && window.TrainingOverlay.isLocked && window.TrainingOverlay.isLocked()) return;
+        if (!pageAllowsReload() || editing(document)) return;
         // Avoid a loop if the server still hands out the old page.
         var key = 'appRefreshTried:' + location.pathname;
         try { if (sessionStorage.getItem(key) === latest) return; sessionStorage.setItem(key, latest); } catch (_) {}
-        if (window.TrainingOverlay && window.TrainingOverlay.isLocked && window.TrainingOverlay.isLocked()) return;
-        if (!pageAllowsReload()) return;
         reloadFresh();
       })
       .catch(function () {})

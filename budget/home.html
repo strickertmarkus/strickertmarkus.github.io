@@ -13,7 +13,7 @@
   <script src="indexeddb-fallback.js"></script>
 <script src="auth-config.js"></script>
 <script src="auth-gate.js?v=20261016-svg-shell-1"></script>
-  <script src="firebase-sync.js?v=20261113-ica-1"></script>
+  <script src="firebase-sync.js?v=20261225-1"></script>
 <script src="transfer-income.js?v=20261109-excel-1"></script>
   <script defer src="family-todos-v1.js?v=20261015-clear-done-v1"></script>
   <script defer src="family-todos-ui-v1.js?v=20261112-links-1"></script>
@@ -1023,7 +1023,7 @@
 <script src="swedish-holidays-v1.js?v=20261112-always-1"></script>
 <link rel="stylesheet" href="home-sections.css?v=20261115-nolinks-1">
 <link rel="stylesheet" href="home-morph-router.css?v=20261111-nav7">
-<script defer src="home-morph-router.js?v=20261125-b16"></script>
+<script defer src="home-morph-router.js?v=20261225-1"></script>
 <script src="home-calendar-theme-v12.js?v=20261112-monthrow-1" data-home-calendar-theme-v12="true"></script>
 <script src="nav-menu-motion.js?v=20261111-keepicon-1"></script>
 <script src="pulse-bottom-nav-v1.js?v=20261123-sheet-1"></script>
@@ -1033,7 +1033,7 @@
 <link rel="stylesheet" href="pulse-motion.css?v=20261029-home-1">
 <link rel="stylesheet" href="home-listor-v1.css?v=20261130-weekline-1">
 <script defer src="pulse-motion.js?v=20261029-home-1" data-surfaces=".modal-overlay,#home-day-popover,#day-panel,.fp-floating-menu"></script>
-  <script defer src="app-refresh.js?v=20261119-1"></script>
+  <script defer src="app-refresh.js?v=20261225-1"></script>
 </head>
 <body class="home-calendar-polish-v5 calendar-ui-v2" data-home-calendar-view="month" data-home-section="overview">
 <div class="app-wrap">
@@ -2515,48 +2515,35 @@ function renderHomeEconomySnapshot() {
     + '</div>';
 }
 
-// Mortgage figures use the same equations as Familjebudget (Lån Översikt).
+// Mortgage figures come from the shared Huskalkyl model (transfer-income.js), so they always
+// agree with Familjebudget and Data & Formler for the same month.
 function homeLoanFigures(data, current) {
-  var defaults = { huspris:5000000, huslan:3750000, listranta:3.067, driftkostnad:47025, fastighetsavgift:9525, renovering:1, ammortering:2 };
-  var lp = Object.assign({}, defaults, data && data.loanParams || {});
-  var num = function(v) { var n = Number(v); return Number.isFinite(n) ? n : 0; };
-  var transfers = data && Array.isArray(data.transfers) ? data.transfers : [];
-  var idx = transfers.findIndex(function(t) { return t && t.month === current.month && Number(t.year) === current.year; });
-  if (idx < 0) idx = Math.max(0, transfers.length - 1);
-  var threshold = num(lp.huspris) * 0.7;
-  var amortAt = function(loan) {
-    var rate = loan > threshold ? num(lp.ammortering) : num(lp.ammortering) / 2;
-    return Math.round(num(lp.huslan) * (rate / 100) / 12);
-  };
-  var loan = num(lp.huslan);
-  for (var m = 1; m < idx + 1; m++) { loan -= amortAt(loan); if (loan < 0) loan = 0; }
-  // Months until the loan reaches 70 % of the house price and amortisation halves.
+  var params = data && data.loanParams || {};
+  var n = Math.max(1, TransferIncome.sheetMonth(current.key));
+  var now = TransferIncome.houseMonth(n, params), first = TransferIncome.houseMonth(1, params);
+  // Months until the amortisation steps down.
   var untilHalf = null;
-  if (loan > threshold && amortAt(loan) > 0) {
-    var sim = loan; untilHalf = 0;
-    while (sim > threshold && untilHalf < 600) { sim -= amortAt(sim); untilHalf++; }
+  if (now.amort > 0 && now.amort === first.amort) {
+    for (var m = 1; m <= 600 && untilHalf === null; m++) {
+      if (TransferIncome.houseMonth(n + m, params).amort < now.amort) untilHalf = m;
+    }
   }
-  var interest = Math.round(loan * (num(lp.listranta) / 100) / 12);
-  var amort = loan > 0 ? Math.min(loan, amortAt(loan)) : 0;
-  var drift = Math.round((num(lp.driftkostnad) + num(lp.fastighetsavgift)) / 12);
-  var reno = Math.round(num(lp.huspris) * (num(lp.renovering) / 100) / 12);
-  return { start:num(lp.huslan), loan:loan, paid:num(lp.huslan) - loan, rate:num(lp.listranta),
-    interest:interest, amort:amort, drift:drift, reno:reno, untilHalf:untilHalf, halved:loan > 0 && loan <= threshold };
+  return { start:first.loan, loan:now.loan, paid:first.loan - now.loan,
+    interest:now.interest, amort:now.amort, housing:now.total, untilHalf:untilHalf, halved:now.amort < first.amort };
 }
 function renderHomeLoanCard(data, current) {
   var f = homeLoanFigures(data, current);
   if (!f.start) return '';
   var paidPct = Math.max(0, Math.min(100, f.paid / f.start * 100));
-  var housing = f.interest + f.amort + f.drift + f.reno;
   var pctText = paidPct.toLocaleString('sv-SE', { maximumFractionDigits:1 });
   var ring = 2 * Math.PI * 42;
   var milestone = '';
   if (f.untilHalf) {
     var d = new Date(current.year, TRANSFER_MONTH_NAMES.indexOf(current.month) + f.untilHalf, 1);
     var span = f.untilHalf < 24 ? f.untilHalf + ' mån' : (Math.round(f.untilHalf / 12 * 10) / 10).toLocaleString('sv-SE') + ' år';
-    milestone = 'Amorteringen halveras vid 70 % belåning, <b>om ca ' + escHtml(span) + '</b> (' + escHtml(TRANSFER_MONTH_NAMES[d.getMonth()].toLowerCase() + ' ' + d.getFullYear()) + ')';
+    milestone = 'Amorteringen halveras <b>om ca ' + escHtml(span) + '</b> (' + escHtml(TRANSFER_MONTH_NAMES[d.getMonth()].toLowerCase() + ' ' + d.getFullYear()) + ')';
   } else if (f.halved) {
-    milestone = 'Belåningen är under 70 %, så amorteringen är <b>halverad</b>';
+    milestone = f.amort ? 'Amorteringen är <b>halverad</b>' : 'Amorteringen är <b>klar</b>';
   }
   return '<section class="home-loan" aria-label="Huslånet">'
     + '<div class="home-loan-head"><span>Huslånet</span><a href="familjebudget.html">Lån Översikt</a></div>'
@@ -2569,7 +2556,7 @@ function renderHomeLoanCard(data, current) {
     + '<div class="home-loan-tiles">'
     + '<div class="home-loan-tile is-interest"><span>Ränta/mån</span><strong>' + escHtml(fmtKr(f.interest)) + '</strong></div>'
     + '<div class="home-loan-tile is-amort"><span>Amortering/mån</span><strong>' + escHtml(fmtKr(f.amort)) + '</strong></div>'
-    + '<div class="home-loan-tile is-total"><span>Boende/mån</span><strong>' + escHtml(fmtKr(housing)) + '</strong></div>'
+    + '<div class="home-loan-tile is-total"><span>Boende/mån</span><strong>' + escHtml(fmtKr(f.housing)) + '</strong></div>'
     + '</div>'
     + (milestone ? '<p class="home-loan-milestone">' + milestone + '</p>' : '')
     + '</section>';

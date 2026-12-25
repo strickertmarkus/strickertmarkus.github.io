@@ -33,6 +33,9 @@
 | Behaviour | Owner |
 | --- | --- |
 | Firebase sync, polling, which keys a page listens to | `budget/firebase-sync.js` (`LIVE_KEYS`, `scheduleRemotePoll`, `onPageHidden`/`onPageShown`) |
+| Household edits are never lost or overwritten: the value an unsent edit started from is kept on the device (`fb_pending_v1:<key>`) until the server confirms; every push is a three-way merge in a transaction (`mergeValues`: records by id, key, year+month or unique name; an edit beats a deletion; purchases added on both phones add up); a page's save counts as a change from what that page last read (`seenValues`), so write the whole value with `localStorage.setItem` and never `removeItem` a synced key first; server values that arrive while a text field has focus wait until it is left (`heldValues`); what a page writes by itself before the first read is not sent; every value that differs after the first read fires `firebase-sync` | `budget/firebase-sync.js` (`pushKey`, `deliver`, `Storage.prototype.setItem`), check with `node budget/tests/firebase-sync-merge.cjs` |
+| Interrupted pass: the running pass keeps its log entry in `ex_unsaved_pass_v1_<user>` every 5 s and when hidden (`keepPassRescue`, cleared in `stopSessionMode`); the training page offers it with Spara / Kasta when it opens | `budget/archive/exercise.html`, `budget/training-pass-rescue-v1.js` |
+| Loan figures on Home (same Huskalkyl model as Familjebudget) | `budget/transfer-income.js` (`houseMonth`), shown by `homeLoanFigures` in `budget/home.html` |
 | Zen data (sessions, own routines, cloud) | `budget/zen-store.js` — other pages read `ZenStore`, never their own Firebase listener |
 | Zen session clock and step time | `budget/zen-model.js` |
 | Zen session view and its 200 ms tick | `budget/zen.js` (`tick`) |
