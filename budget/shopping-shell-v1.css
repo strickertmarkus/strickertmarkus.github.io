@@ -108,8 +108,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .shopping-mode-switch button:hover:not([aria-pressed="true"]){color:var(--accent);background:rgba(var(--accent-rgb),.035)}
 .shopping-mode-switch svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .shopping-mode-switch button:active{background:var(--accent-dim)}
-@media(max-width:680px){.shopping-mode-switch button{flex:1;padding:10px 7px;gap:6px}}
-@media(max-width:360px){.shopping-mode-switch button{font-size:12px;gap:4px;padding:10px 4px}.shopping-mode-switch svg{width:16px;height:16px;flex-basis:16px}}
+@media(max-width:680px){.shopping-mode-switch{gap:2px}.shopping-mode-switch button{flex:1 1 auto;padding:10px 6px;gap:6px}}
+@media(max-width:360px){.shopping-mode-switch button{font-size:12px;padding:10px 4px}.shopping-mode-switch svg{display:none}}
 html:not([data-list-mode="shopping"]) .shopping-recipe-tool,html:not([data-list-mode="shopping"]) .shopping-recipes-panel{display:none}
 @media(prefers-reduced-motion:reduce){.shopping-mode-switch button{transition:none}}
 

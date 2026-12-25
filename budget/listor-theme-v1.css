@@ -262,6 +262,7 @@ html[data-finance-view]:not(#lt) .chart-switch{display:none}
 
 /* Spacing: "+ Nytt avsnitt" gets room, the income header has no bar row */
 html[data-finance-view]:not(#lt) .new-section-row{margin:30px 0 22px!important}
+html[data-finance-view]:not(#lt) .new-section-row .new-section-btn{min-height:44px;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--lt-a)!important;font:600 14px Inter,sans-serif!important;cursor:pointer}
 html[data-finance-view]:not(#lt) .section-card[data-section-key="income"] .section-header{grid-template-areas:"t s m"!important;row-gap:0!important;padding-bottom:12px!important;border-bottom:1px solid var(--lt-line-soft)!important}
 
 /* ── Apple Pay inbox (budget-pay-inbox-v1.js): purchases waiting to be sorted ── */
