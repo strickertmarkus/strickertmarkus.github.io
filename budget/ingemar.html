@@ -1246,6 +1246,17 @@ function unlockBuilderBackground(){
 }
 function weekTemplates(){if(!Array.isArray(state.weekTemplates))state.weekTemplates=[];return state.weekTemplates;}
 function weekPlanClone(planValue){if(!planValue)return null;return {type:planValue.type,name:planValue.name,templateId:planValue.templateId||'',exercises:deep(planValue.exercises||[]),betweenExercises:normalizeBetweenOption(planValue.betweenExercises),preTimerEnabled:planValue.preTimerEnabled!==false};}
+// Byter ett pass form följer namnet med: "Push · Fokus" blir "Ben · Fokus". Ett pass från en mall får ett nytt namn,
+// så att det inte längre räknas som mallen. Egna namn utan träningsform behålls.
+function nameForType(workout,type){
+ var name=String(workout.name||'').trim(),standard=type+' · Fokus';
+ if(!name||workout.type===type)return workout.name;
+ if(linkedTemplate(workout))return standard;
+ var match=name.match(/^(\p{L}+)(?=$|[^\p{L}])/u),word=match&&TYPES.find(function(item){return item.toLocaleLowerCase('sv-SE')===match[1].toLocaleLowerCase('sv-SE');});
+ if(!word)return workout.name;
+ var next=(type+name.slice(match[1].length)).slice(0,70);
+ return linkedTemplate({name:next})?standard:next;
+}
 function standardWeekPlan(type){return {type:type,name:type+' · Fokus',exercises:template(type)};}
 // Veckoutkastet har 14 platser: 0–6 är dagarnas första pass, 7–13 samma dagars andra pass.
 function weekKey(index,monday){return dayKey(offset(monday||weekPlannerMonday,index%7),index>=7?1:0);}
@@ -1272,14 +1283,12 @@ function setWeekDayType(index,type){
  else if(TYPES.indexOf(type)>=0){
   if(!weekDraft[index])weekDraft[index]=standardWeekPlan(type);
   else {
-   if(weekDraft[index].type!==type&&weekDraft[index].templateId){
-    weekDraft[index].name=type+' · Fokus';
-    weekDraft[index].templateId='';
-   }
+   weekDraft[index].name=nameForType(weekDraft[index],type);
+   if(weekDraft[index].type!==type)weekDraft[index].templateId='';
    weekDraft[index].type=type;
   }
   // A previously closed builder must not silently restore the old category.
-  if(state.builderDrafts[date])state.builderDrafts[date].type=type;
+  if(state.builderDrafts[date]){state.builderDrafts[date].name=nameForType(state.builderDrafts[date],type);state.builderDrafts[date].type=type;}
  }
  weekDraftDirty=true;weekExpandedDay=index;weekCopyFrom=-1;renderWeekPlanner();
 }
@@ -1303,8 +1312,15 @@ function applyWeekDayTemplate(index,id){
  weekDraftDirty=true;weekExpandedDay=index;weekCopyFrom=-1;renderWeekPlanner();
 }
 function weekPlannerSummaryText(){var sessions=weekDraft.filter(Boolean),exercises=sessions.reduce(function(n,item){return n+(item.exercises||[]).length;},0),sets=sessions.reduce(function(n,item){return n+(item.exercises||[]).reduce(function(sum,ex){return sum+(ex.sets||[]).length;},0);},0);return {main:sessions.length+' pass',sub:sessions.length?' · '+exercises+' övningar · '+sets+' set':' planerade'};}
-function mergeEditedPlan(date,base,edited){var merged=window.IngemarMerge({plans:{[date]:base||undefined}},{plans:{[date]:edited}},{plans:{[date]:state.plans[date]}});if(merged.templates)merged.templates.forEach(function(t){if(!state.templates.some(function(x){return x.id===t.id;}))state.templates.push(t);});return merged.plans[date];}
-function preserveReplacedPlan(date,next){var old=state.plans[date];if(old&&next&&old.name!==next.name){state.templates.push({id:uid(),name:old.name,type:old.type,exercises:deep(old.exercises),betweenExercises:normalizeBetweenOption(old.betweenExercises),preTimerEnabled:old.preTimerEnabled!==false});}}
+// Alla tre versionerna jämförs i samma form. Annars ser en vanlig ändring ut som en krock mellan två enheter och lämnar en extra "sparad version" bland mallarna.
+function mergeEditedPlan(date,base,edited){
+ var current=state.plans[date];
+ function days(value){return {plans:{[date]:weekPlanClone(value)||undefined}};}
+ var merged=window.IngemarMerge(days(base),days(edited),days(current));
+ (merged.templates||[]).forEach(function(t){if(!state.templates.some(function(x){return x.id===t.id;}))state.templates.push(t);});
+ return Object.assign({},current,merged.plans[date]);
+}
+function preserveReplacedPlan(date,next){var old=state.plans[date];if(old&&next&&old.name!==next.name&&exerciseSignature(old.exercises)!==exerciseSignature(next.exercises)){state.templates.push({id:uid(),name:old.name,type:old.type,exercises:deep(old.exercises),betweenExercises:normalizeBetweenOption(old.betweenExercises),preTimerEnabled:old.preTimerEnabled!==false});}}
 function commitWeekDraft(){
  if(!weekDraft||!weekDraftDirty)return true;
  weekDraft.forEach(function(_,i){if(JSON.stringify(weekDraft[i])===JSON.stringify(weekBase[i]))return;var date=weekKey(i);if(weekDraft[i]){preserveReplacedPlan(date,weekDraft[i]);state.plans[date]=mergeEditedPlan(date,weekBase[i],weekPlanClone(weekDraft[i]));}else delete state.plans[date];});
@@ -3338,6 +3354,7 @@ document.addEventListener('click',function(event){
  if(b.dataset.kindEditTemplate!=null){var t=builderTemplates().find(function(x){return String(x.id)===String(b.dataset.kindEditTemplate);});if(t)openTrainingKindBuilder(t.type,t.id);else toast('Mallpasset finns inte längre.');return;}
  if(b.dataset.kindLog!=null){openTrainingKindLog(b.dataset.kindLog);return;}
  if(b.dataset.logType!=null&&historyEditDraft&&$('history-editor').open){
+  if(!historyLogTemplateId&&!linkedTemplate(historyEditDraft))historyEditDraft.name=nameForType(historyEditDraft,b.dataset.logType);
   historyEditDraft.type=b.dataset.logType;fitEmptyExercises(b.dataset.logType,historyEditDraft.exercises);
   renderHistoryEditor();return;
  }
@@ -3371,7 +3388,7 @@ document.addEventListener('click',function(event){
  }
  if(b.dataset.builderPreTimer!=null){draft.preTimerEnabled=draft.preTimerEnabled===false;refreshBuilderSessionOptions();keepBuilderDraft();return;}
  if(b.dataset.betweenToggle!=null){updateDraftFromBuilderInputs();toggleBuilderBetween(b.dataset.betweenToggle);return;}
- if(b.dataset.type){var t=b.dataset.type;updateDraftFromBuilderInputs();if(draft.type!==t&&builderMode==='day'){draft.templateId='';builderTemplateId='';}draft.type=t;fitEmptyExercises(t,draft.exercises);builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();return;}
+ if(b.dataset.type){var t=b.dataset.type;updateDraftFromBuilderInputs();if(builderMode==='day'||builderTemplateCreating)draft.name=nameForType(draft,t);if(draft.type!==t&&builderMode==='day'){draft.templateId='';builderTemplateId='';}draft.type=t;fitEmptyExercises(t,draft.exercises);builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();return;}
  if(b.dataset.mode){updateDraftFromBuilderInputs();var a=b.dataset.mode.split(':'),e=draft.exercises[Number(a[0])];e.mode=a[1];builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();return;}
  if(b.dataset.addSet!=null){updateDraftFromBuilderInputs();var e=draft.exercises[Number(b.dataset.addSet)];if(e.sets.length>=15){toast('Högst 15 set per övning.');return;}var last=e.sets[e.sets.length-1];e.sets.push(freshSet(last.weight,last.reps,last.minutes));renderBuilder();return;}
  if(b.dataset.removeSet){updateDraftFromBuilderInputs();var a=b.dataset.removeSet.split(':'),e=draft.exercises[Number(a[0])];if(e.sets.length>1)e.sets.splice(Number(a[1]),1);renderBuilder();return;}
