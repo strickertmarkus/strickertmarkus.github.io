@@ -171,7 +171,9 @@ summary:not(:where([data-classic],[data-classic] *)){list-style:none;cursor:poin
 .zen-style-bar-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:92px}
 .zen-style-bar-fill{width:16px;min-height:3px;border-radius:4px;background:var(--bar);transform-origin:bottom;animation:barRise .5s cubic-bezier(.16,1,.3,1) both}
 .zen-style-bar-fill.is-empty{background:#ffffff24}
-.zen-style-bar-cell[aria-pressed=true]{color:var(--text);font-weight:700}
+.zen-style-bar-fill.has-parts{display:flex;flex-direction:column-reverse;gap:2px;overflow:hidden;background:none}
+.zen-style-bar-fill i{display:grid;flex:1 1 0;place-items:center;min-height:0;background:var(--bar);color:#0b1019;font-size:9px;font-style:normal;font-weight:600;line-height:1}
+.zen-style-bar-cell:is([aria-pressed=true],[data-current]){color:var(--text);font-weight:700}
 @keyframes barRise{from{transform:scaleY(.2)}}
 
 /* Rekord */

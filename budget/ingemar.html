@@ -130,7 +130,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 <link rel="stylesheet" href="ingemar-quick-timer.css?v=20261230-lines-1">
 <link rel="stylesheet" href="ui-motion.css?v=20261020-surfaces-3">
 <script defer src="ui-motion.js?v=20261108-rest-1"></script>
-<link rel="stylesheet" href="ingemar-ui.css?v=20261230-double-1">
+<link rel="stylesheet" href="ingemar-ui.css?v=20261230-barcount-1">
 <link rel="stylesheet" href="ingemar-forms.css?v=20261230-classic-1">
 </head>
 <body>
@@ -175,12 +175,12 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
   <div class="kind-cards" id="training-kind-cards"></div>
   <div class="section-head"><h2>Framsteg</h2></div>
   <div class="stats"><div class="stat"><div class="stat-label" id="stat-week-label">Pass denna vecka</div><strong><span id="stat-week">0</span><small>/<span id="stat-week-goal">4</span></small></strong><div class="sub stat-goal-tools"><button type="button" data-goal-adjust="-1" aria-label="Minska veckomål">−</button><span>mål</span><button type="button" data-goal-adjust="1" aria-label="Öka veckomål">＋</button></div></div><div class="stat"><div class="stat-label" id="stat-time-label">Tid</div><strong id="stat-minutes">0<small>min</small></strong><div class="sub">denna vecka</div></div><div class="stat"><div class="stat-label">Totalt</div><strong id="stat-total">0</strong><div class="sub">pass</div></div><div class="stat"><div class="stat-label">Senaste</div><strong id="stat-last">–</strong><div class="sub" id="stat-last-kind">Inget registrerat</div></div></div>
-  <div class="chart-block"><h3>Pass per vecka</h3><div class="pr-legend" data-kind-legend="all" aria-hidden="true"></div><div class="pulse-bar-shell"><div class="bars" id="bars" aria-label="Träningspass per vecka"></div><div class="chart-inspect bar-inspect" id="bars-inspect" role="status" aria-live="polite"></div></div></div>
+  <div class="chart-block"><h3>Pass per vecka</h3><div class="pr-legend" data-kind-legend="all" aria-hidden="true"></div><div class="pulse-bar-shell"><div class="bars" id="bars" aria-label="Träningspass per vecka"></div></div></div>
   <section class="pp-analytics" aria-label="Belastning per träningsform">
     <div class="chart-block">
       <div class="pp-panel-head"><h3>Lyfta kilo</h3><div class="pp-legend" id="pp-legend" aria-label="Diagramförklaring"></div></div>
-      <div class="pp-chart-inspect-row" id="pp-volume-chart-inspect" role="status" aria-live="polite"></div><div class="pp-chart-shell"><div class="pp-chart" id="pp-volume-chart" aria-label="Lyfta kilo per träningsform de senaste åtta veckorna"></div></div>
-      <div class="pp-split" id="pp-split"></div>
+      <div class="pp-chart-shell"><div class="pp-chart" id="pp-volume-chart" aria-label="Lyfta kilo per träningsform de senaste åtta veckorna"></div></div>
+      <div class="pp-split" id="pp-split" aria-live="polite"></div>
       <div class="pp-balance-track" id="pp-balance-track" aria-hidden="true"></div>
       <span class="pp-balance-caption" id="pp-balance-caption"></span>
     </div>
@@ -622,7 +622,8 @@ function pulseChartSummary(id){
 function inspectChartPoint(id,index,animate){
  var record=chartDetails[id];if(!record||index<0||index>=record.labels.length)return;
  $(id).querySelectorAll('[data-chart-point]').forEach(function(point){point.setAttribute('aria-pressed',String(Number(point.dataset.chartPoint)===index));});
- $(id+'-inspect').textContent=record.labels[index]+' · '+record.series.map(function(series){return series.label+': '+metricDisplay(series.values[index],record.unit);}).join(' · ');
+ // Kilodiagrammet har ingen textrad; dess värden står i rutorna under.
+ var inspect=$(id+'-inspect');if(inspect)inspect.textContent=record.labels[index]+' · '+record.series.map(function(series){return series.label+': '+metricDisplay(series.values[index],record.unit);}).join(' · ');
  updateChartSummary(id,index,record);
  if(animate)pulseChartSummary(id);
 }
@@ -761,18 +762,25 @@ function deleteCalendarDayPlan(date){
 function fallbackType(date){return ['Push','Pull','Kondition','Push','Pull','Kondition','Vila'][(dayFrom(date).getDay()+6)%7];}
 function nextType(){var p=dayPlan(selected);return p?p.type:fallbackType(selected);}
 function historyNewestFirst(a,b){var byDate=String(b.date||'').localeCompare(String(a.date||''));if(byDate)return byDate;if(!!a.demo!==!!b.demo)return a.demo?1:-1;return 0;}
-// Staplar delade efter träningsform, nerifrån och upp i samma ordning som TYPES.
-function glowBarParts(point){
- if(!point.parts||!point.parts.length)return '';
- var at=0,stops=[],top='';
- point.parts.forEach(function(part,i){var from=at/point.value*100,to=(at+part.count)/point.value*100,color=TONE_COLORS[KIND_TONES[part.type]||'other'];stops.push(color+' calc('+from+'% + '+(i?1:0)+'px)',color+' calc('+to+'% - '+(i<point.parts.length-1?1:0)+'px)');if(i<point.parts.length-1)stops.push('#0b1019 calc('+to+'% - 1px)','#0b1019 calc('+to+'% + 1px)');at+=part.count;top=color;});
- return ';background:linear-gradient(0deg,'+stops.join(',')+');--bar:'+top;
+// Staplar delade efter träningsform, nerifrån och upp i samma ordning som TYPES, med antalet i varje del.
+var BAR_TRACK_HEIGHT=92,BAR_NUMBER_MIN=10;
+function glowBarParts(point,height){
+ return (point.parts||[]).map(function(part){
+  var room=BAR_TRACK_HEIGHT*height/100*part.count/point.value;
+  return '<i style="flex-grow:'+part.count+';--bar:'+TONE_COLORS[KIND_TONES[part.type]||'other']+'">'+(room>=BAR_NUMBER_MIN?part.count:'')+'</i>';
+ }).join('');
 }
 function glowBarsMarkup(points,kind){
+ var training=kind==='training',tag=training?'span':'button';
  var max=Math.max.apply(null,points.map(function(point){return point.value;}).concat([1]));
- return points.map(function(point,i){var height=point.value?Math.max(7,Math.round(point.value/max*100)):3;return '<button type="button" class="zen-style-bar-cell" data-chart-bar="'+kind+'" data-bar-index="'+i+'" data-bar-label="'+clean(point.label)+'" data-bar-value="'+point.value+'"'+(point.parts?' data-bar-parts="'+clean(point.parts.map(function(part){return part.type+' '+part.count;}).join(' · '))+'"':'')+' aria-label="'+clean(point.label)+': '+point.value+' '+(kind==='training'?'pass':'stunder')+'" aria-pressed="false"><span class="zen-style-bar-value">'+(point.value||'0')+'</span><span class="zen-style-bar-track"><span class="zen-style-bar-fill'+(point.value?'':' is-empty')+'" style="height:'+height+'%'+glowBarParts(point)+'"></span></span><span class="zen-style-bar-label">'+clean(point.label)+'</span></button>';}).join('');
+ return points.map(function(point,i){
+  var height=point.value?Math.max(7,Math.round(point.value/max*100)):3,label=clean(point.label);
+  var spoken=label+': '+point.value+' '+(training?'pass':'stunder')+(point.parts||[]).map(function(part){return ', '+clean(part.type)+' '+part.count;}).join('');
+  var attrs=training?' role="img"'+(i===points.length-1?' data-current':''):' type="button" data-chart-bar="'+kind+'" data-bar-index="'+i+'" data-bar-label="'+label+'" data-bar-value="'+point.value+'" aria-pressed="false"';
+  return '<'+tag+' class="zen-style-bar-cell"'+attrs+' aria-label="'+spoken+'"><span class="zen-style-bar-value">'+(point.value||'0')+'</span><span class="zen-style-bar-track"><span class="zen-style-bar-fill'+(point.value?'':' is-empty')+(point.parts&&point.parts.length?' has-parts':'')+'" style="height:'+height+'%">'+glowBarParts(point,height)+'</span></span><span class="zen-style-bar-label">'+label+'</span></'+tag+'>';
+ }).join('');
 }
-function selectGlowBar(button){if(!button)return;var kind=button.dataset.chartBar,holder=kind==='training'?'bars':'zen-bars';$(holder).querySelectorAll('[data-chart-bar]').forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});$(holder+'-inspect').textContent=button.dataset.barLabel+' · '+button.dataset.barValue+' '+(kind==='training'?'pass':'stunder')+(button.dataset.barParts?' · '+button.dataset.barParts:'');}
+function selectGlowBar(button){if(!button)return;$('zen-bars').querySelectorAll('[data-chart-bar]').forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});$('zen-bars-inspect').textContent=button.dataset.barLabel+' · '+button.dataset.barValue+' stunder';}
 var recordGroup='Push',recordGroupChosen=false,openMuscleGroups=new Set(),openRecordKey='',recordMetric='weight';
 var MUSCLE_GROUPS=[
  ['Bröst',/bänk|bröst|flyes?\b|fly\b|dips|armhävning|chest|pec|incline|cable ?cross/],
@@ -1006,7 +1014,7 @@ function render(){
   var parts=TYPES.concat('Övrigt').map(function(type){return {type:type,count:sessions.filter(function(h){return (KIND_TONES[h.type]?h.type:'Övrigt')===type;}).length};}).filter(function(part){return part.count;});
   return {label:'v'+isoWeekNumber(first),value:sessions.length,parts:parts};
  });
- $('bars').innerHTML=glowBarsMarkup(trainingBars,'training');selectGlowBar($('bars').querySelector('[data-bar-index="'+(trainingBars.length-1)+'"]'));
+ $('bars').innerHTML=glowBarsMarkup(trainingBars,'training');
  renderHistoryLog();
  renderPushPullAnalytics();
 }
