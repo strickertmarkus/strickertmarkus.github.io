@@ -16,127 +16,16 @@ dialog button,dialog input,dialog select,dialog textarea{box-sizing:border-box}
 .session-progress{height:5px;background:#ffffff12;border-radius:4px;overflow:hidden;margin:15px 0}.session-progress div{height:100%;background:linear-gradient(90deg,#a03b52,#be788c);transition:width .2s}.session-title{font-size:25px;font-weight:400;letter-spacing:-.04em;margin:0}.session-timer{font-size:46px;font-variant-numeric:tabular-nums;font-weight:400;margin:15px 0;color:#d39baa}.session-set{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 44px}.done-button{height:40px;border:1px solid #ffffff3c;border-radius:11px;color:#b9b4c0;background:#ffffff05}.done-button[aria-pressed=true]{background:#61bd8e29;color:#acffcb;border-color:#83e8ae8c}.zen-view{max-width:800px;margin:auto}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 17px;border:1px solid #b45b7777;background:#1e1b29f5;border-radius:12px;font-size:12px;z-index:100;box-shadow:0 10px 40px #0009;max-width:calc(100vw - 28px);text-align:center}
 @media(max-width:740px){header .inner{padding:10px 13px;flex-wrap:wrap}header .brand{font-size:13px}header .demo{font-size:11px}main{padding:21px 13px 58px}.modal-body{padding:14px}}
 /* Ingemar week planner: visible choices first, detailed builder second. */
-#week-planner{width:min(780px,calc(100dvw - 20px));max-width:calc(100dvw - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
-#week-planner::backdrop{background:#020409ed;backdrop-filter:none;-webkit-backdrop-filter:none}
-#week-planner .modal-body{min-width:0;max-width:100%}
-#week-planner input,#week-planner button,#week-planner select{min-width:0;max-width:100%}.week-planner-drag-ghost{position:fixed!important;top:0;left:0;width:min(250px,66vw);padding:13px 15px;border-radius:13px;z-index:2147482600!important;pointer-events:none!important;margin:0!important;opacity:.98;background:#121a26!important;border:1px solid #94e8eb78!important;box-shadow:0 18px 45px #000c,0 0 28px #58d8df20!important;will-change:transform}.week-planner-drag-ghost strong,.week-planner-drag-ghost small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.week-planner-drag-ghost strong{font-size:12px;color:#daf9fa}.week-planner-drag-ghost small{margin-top:4px;font-size:11px;color:#a1acb8}
-@media(max-width:600px){#week-planner .modal-body{padding:14px 10px 18px}}
 /* Ingemar passbyggare: one vertical scroll surface, no horizontal scrollbar. */
-#builder{width:min(660px,calc(100dvw - 20px));max-width:calc(100dvw - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
-#builder::backdrop{background:#020409ed;backdrop-filter:none;-webkit-backdrop-filter:none}
-#builder .modal-body,#builder .field,#builder #exercise-list{min-width:0;max-width:100%}
-#builder input,#builder button,#builder select{min-width:0;max-width:100%}
 /* Native iOS date widgets can paint outside their own CSS box. The visible
    field uses regular layout; the real input still opens the native picker. */
-#builder .builder-date-control{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;max-width:100%;height:44px;overflow:hidden;background:#0f1520;border:1px solid #ffffff27;border-radius:12px}
-#builder .builder-date-text{min-width:0;max-width:100%;padding:0 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-variant-numeric:tabular-nums;pointer-events:none}
-#builder #build-date{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;max-width:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer}
-#builder #build-date:focus-visible{outline:none}
-#builder .builder-date-control:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
-#builder .builder-exercise-name-control{position:relative;min-width:0}
-#builder .builder-exercise-name-input{min-height:36px;height:36px;padding:5px 38px 5px 10px;font-size:14px;cursor:pointer;touch-action:manipulation}
-#builder .builder-exercise-name-input[data-exercise-name-free="1"]{font-size:16px;cursor:text}
-#builder .builder-exercise-name-chevron{position:absolute;right:4px;top:4px;width:29px;height:calc(100% - 8px);min-height:0;border:0;border-left:1px solid #ffffff16;border-radius:8px;background:#ffffff05;color:#d8c3cc;font-size:16px}
-#builder .builder-exercise-name-menu{position:absolute;z-index:8;left:0;right:0;top:calc(100% + 6px);max-height:min(260px,42dvh);overflow-y:auto;overflow-x:hidden;border:1px solid #a34b664d;border-radius:13px;background:#101621;box-shadow:0 18px 48px #000b,0 0 22px #90344f16;padding:7px;overscroll-behavior:contain}
-#builder .builder-exercise-name-menu[hidden]{display:none!important}
-#builder .builder-exercise-name-menu-head{display:flex;justify-content:space-between;gap:8px;padding:5px 7px 8px;color:#d5c0c7;font-size:11px;font-weight:700;letter-spacing:.05em}
-#builder .builder-exercise-name-menu-head small{color:#8f93a3;font-size:11px;font-weight:600;letter-spacing:0}
-#builder .builder-exercise-name-option{display:block;width:100%;min-width:0;border:0;border-radius:9px;background:transparent;color:#eee5e9;text-align:left;padding:8px 9px;font-size:12px;overflow-wrap:anywhere}
-#builder .builder-exercise-name-option:hover,#builder .builder-exercise-name-option.is-current{background:#ad415914;color:#ce93a1}
-#builder .builder-exercise-option-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:3px;border-radius:9px;min-width:0}
-#builder .builder-exercise-option-row .builder-exercise-name-option{min-width:0;min-height:37px;padding:7px 9px}
-#builder .builder-exercise-option-remove{display:grid;place-items:center;width:36px;min-width:36px;min-height:37px;padding:0;border:0;border-radius:8px;background:transparent;color:#ac8291;font-size:20px;line-height:1;touch-action:manipulation}
-#builder .builder-exercise-option-remove:hover,#builder .builder-exercise-option-remove:focus-visible{background:#bd5c7022;color:#f5becf}
-#builder .builder-exercise-option-remove:focus-visible{outline:2px solid #c87e92;outline-offset:-2px}
-#builder .builder-exercise-new-row{position:sticky;top:0;z-index:2;margin:3px 0 6px;padding:5px;border-bottom:1px solid #ffffff12;background:#101621}
-#builder .builder-exercise-new-input{display:block;width:100%;max-width:100%;min-height:42px;height:42px;margin:0;padding:9px 11px;border:1px solid #b7657b70;border-radius:9px;background:#241822;color:#f4e8ee;font-size:16px;line-height:20px;cursor:text;touch-action:manipulation;outline:none}
-#builder .builder-exercise-new-input::placeholder{color:#d590a6;opacity:1}
-#builder .builder-exercise-new-input:focus{border-color:#e19aaf;box-shadow:0 0 0 2px #ba617936}
-#builder .builder-template-tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px;align-items:center}
-#builder .builder-template-tools .builder-template-select-wrap{position:relative;min-width:0;max-width:100%;height:40px;border:1px solid #ffffff27;border-radius:12px;background:#0f1520;overflow:hidden}
-#builder .builder-template-select-wrap .builder-template-selected{display:block;min-width:0;width:100%;padding:10px 28px 10px 10px;color:#e9dfe5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:18px;pointer-events:none}
-#builder .builder-template-select-wrap:after{content:"⌄";position:absolute;right:10px;top:7px;color:#9ba0ad;font-size:17px;pointer-events:none}
-#builder .builder-template-select-wrap select{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;max-width:100%;margin:0;padding:0;opacity:0;font-size:16px!important;cursor:pointer}
-#builder .builder-template-select-wrap:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
-#builder .builder-template-select-wrap.is-creating:after,#builder .builder-template-select-wrap.is-creating select,#builder .builder-template-select-wrap.is-creating .builder-template-selected{display:none}
-#builder .builder-template-select-wrap .builder-template-name-input{display:block;position:absolute;inset:0;width:100%;height:100%;min-width:0;margin:0;padding:5px 10px;border:0;background:transparent;color:#f4e8ee;font-size:16px;outline:none}
-#builder .builder-template-select-wrap .builder-template-name-input[hidden]{display:none!important}
-#builder .builder-template-tools button{min-width:0;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 8px}
-#builder .builder-template-hint{display:block;margin-top:5px;color:#7f8796;font-size:11px;line-height:1.4}
-#builder .field{margin-bottom:11px}
-html.ingemar-builder-drag-active,html.ingemar-builder-drag-active *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
-.builder-drag-ghost{position:fixed!important;z-index:2147482500!important;pointer-events:none!important;margin:0!important;opacity:.96;transform-origin:center center;background:#121a26!important;border:1px solid #94e8eb77!important;box-shadow:0 20px 46px #000c,0 0 25px #58d7df18!important;will-change:transform}
 
 /* Ingemars Observatory Black: enhetlig, kompakt passbyggare. */
-#builder{position:fixed!important;inset:0!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;background:radial-gradient(ellipse at 50% -20%,#ad415910,transparent 55%),#070a10}
-#builder .modal-body{width:min(100%,940px);max-width:940px;margin:auto;padding:11px 14px calc(20px + env(safe-area-inset-bottom))}
-#builder .builder-setup{display:grid;gap:7px;margin:0 0 11px}
-#builder .field{margin:0;min-width:0}
-#builder .field>label{flex:0 0 73px;margin:0;font-size:11px;color:#a9a1ae}
-#builder .builder-date-field,#builder .builder-name-field{display:flex;align-items:center;gap:7px}
-#builder .builder-date-control{flex:0 1 210px;width:min(210px,100%);height:35px;border-radius:9px;background:#0b1019}
-#builder .builder-date-text{font-size:13px}
-#builder .builder-name-field input{flex:1;max-width:460px;min-height:36px;height:36px;padding:6px 10px;font-size:16px}
-#builder .builder-template-field{display:grid;grid-template-columns:73px minmax(0,1fr);gap:0 7px;align-items:center}
-#builder .builder-template-tools{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-#builder .builder-template-tools .builder-template-select-wrap{flex:1 1 100%;height:36px;border-radius:9px;background:#0b1019}
-#builder .builder-template-select-wrap .builder-template-selected{padding:9px 28px 8px 10px;font-size:12px;line-height:18px}
-#builder .builder-template-select-wrap:after{top:5px}
-#builder .builder-template-hint{display:none}
-#builder .builder-template-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
-#builder .builder-template-actions button{width:100%;min-height:33px;height:33px;padding:5px;border-radius:9px;font-size:11px}
-#builder .builder-template-actions .builder-template-save{background:#4fb98e18;color:#9ce2bb;border:1px solid #4fb98e70}
-#builder .builder-template-actions .builder-template-delete{background:#d35e7216;color:#f3a4b0;border:1px solid #d35e726b}
-#builder[data-builder-mode=day] .builder-template-actions{display:none}
-#builder[data-builder-mode=template] .builder-date-field,#builder[data-builder-mode=template] .builder-main-actions{display:none}
-#builder .builder-template-field .builder-rename-tools{grid-column:2}
-#builder .builder-day-create{justify-self:end;width:auto;min-height:31px;margin:0;padding:5px 11px;border:1px solid #b7657b55;border-radius:9px;background:#ad415910;color:#e8b3c4;font-size:11px}
-#builder .builder-name-field[hidden],#builder .builder-template-field[hidden],#builder .builder-day-create[hidden],#builder #exercise-list[hidden],#builder .builder-main-actions[hidden]{display:none!important}
-#builder #exercise-list{display:grid;gap:8px}
-#builder .builder-exercise-name-input{min-height:36px;height:36px;padding:5px 32px 5px 9px;border-radius:9px;background:#0a1019;font-size:16px;text-overflow:ellipsis}
-#builder .builder-exercise-name-chevron{top:3px;right:3px;height:calc(100% - 6px);width:27px}
-@media(max-width:600px){#builder .modal-body{padding:10px 10px calc(20px + env(safe-area-inset-bottom))}#builder .field>label{flex-basis:65px}#builder .builder-template-field{grid-template-columns:65px minmax(0,1fr)}}
-@media(max-width:350px){#builder .field>label{flex-basis:55px}#builder .builder-template-field{grid-template-columns:55px minmax(0,1fr)}}
 /* Ingemars Observatory-startyta: en låg statusrad + tre diskreta snabbval. */
 #training-view .hero-pass-menu{position:absolute;z-index:30;left:0;top:calc(100% + 9px);width:min(356px,calc(100vw - 28px));max-height:min(490px,62dvh);padding:10px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border:1px solid #b867845d;border-radius:16px;background:linear-gradient(155deg,#221e2c,#141923 75%);box-shadow:0 22px 48px #000b,0 0 25px #a1406120;animation:heroPassReveal .18s cubic-bezier(.19,1,.3,1) both}
 @keyframes heroPassReveal{from{opacity:0;transform:translateY(-5px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){#training-view .hero-pass-menu{animation:none}}
-#builder .builder-template-tools .builder-template-select-wrap{flex:1 1 180px;min-width:0;order:0}
-#builder .builder-template-tools .builder-rename-tools{order:1}
-#builder .builder-template-tools .builder-template-actions{order:2}
-#builder .builder-rename-tools{display:flex;align-items:center;min-width:0;margin:0}
-#builder .builder-rename-tools[hidden],#builder .builder-template-rename[hidden],#builder .builder-rename-editor[hidden]{display:none!important}
-#builder .builder-template-rename{display:grid;place-items:center;width:36px;min-width:36px;min-height:36px;padding:0;border:1px solid #b7a1ad38;border-radius:9px;background:#ffffff06;color:#dba4b7;font-size:17px}
-#builder .builder-template-field.is-renaming .builder-template-select-wrap{display:none}
-#builder .builder-template-field.is-renaming .builder-rename-tools{flex:1 1 100%}
-#builder .builder-rename-editor{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px;gap:5px;align-items:center;width:100%;min-width:0}
-#builder .builder-rename-editor input{min-width:0;width:100%;height:36px;min-height:36px;padding:5px 9px;border:1px solid #b7657b7b;border-radius:9px;background:#0b1019;color:#f4e8ee;font-size:16px}
-#builder .builder-rename-editor button{display:grid;place-items:center;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:9px;font-size:17px}
-#builder .builder-rename-confirm{border:1px solid #53bb8a70;background:#53bb8a16;color:#a9ecca}
-#builder .builder-rename-cancel{border:1px solid #ffffff25;background:#ffffff07;color:#cbb7c1}
-#builder .builder-pass-inline{display:flex;align-items:center;gap:7px;margin-top:5px;min-width:0;max-width:min(80vw,680px);font-size:12px;color:#d9a2b5;line-height:1.3}
-#builder .builder-pass-inline[hidden],#builder .builder-day-rename-editor[hidden],#builder .builder-inline-pencil[hidden]{display:none!important}
-#builder .builder-pass-name{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
-#builder .builder-inline-pencil{flex:0 0 30px;display:grid;place-items:center;width:30px;height:30px;min-height:30px;border-radius:9px;border:1px solid #b7a1ad38;background:#ffffff06;color:#e1a9bb;font-size:16px;padding:0}
-#builder .builder-inline-editor{display:flex;align-items:center;gap:5px;width:min(100%,370px);min-width:0}
-#builder .builder-inline-editor input{flex:1 1 0;min-width:0;width:100%;height:34px;min-height:34px;border:1px solid #b7657b7b;border-radius:9px;background:#0b1019;color:#f4e8ee;padding:5px 9px;font-size:16px}
-#builder .builder-inline-editor button{flex:0 0 32px;display:grid;place-items:center;width:32px;min-height:32px;padding:0;border-radius:8px}
-#builder .builder-inline-accept{border:1px solid #53bb8a70;background:#53bb8a16;color:#a9ecca}
-#builder .builder-inline-dismiss{border:1px solid #ffffff25;background:#ffffff07;color:#cbb7c1}
-#builder .builder-pass-inline.is-renaming .builder-pass-name,#builder .builder-pass-inline.is-renaming .builder-inline-pencil{display:none}
-#builder .builder-template-field{margin-bottom:6px}
-#builder .field{margin-bottom:9px}
-#builder .builder-template-hint{margin-top:4px}
-@media(max-width:600px){
- #builder .modal-body{padding:10px 10px calc(20px + env(safe-area-inset-bottom))}
- #builder .builder-template-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
- #builder .builder-template-actions button{min-height:37px;height:37px;width:100%;padding:7px 6px;font-size:12px}
-}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
-#builder,#history-editor{--form-rgb:192,82,99;--form-accent:#e6a0b2}
-#builder[data-tone=pull],#history-editor[data-tone=pull]{--form-rgb:103,232,249;--form-accent:#b1f1f6}
-#builder[data-tone=cardio],#history-editor[data-tone=cardio]{--form-rgb:247,160,94;--form-accent:#f7bf91}
-#builder .builder-day-create{border-color:rgba(var(--form-rgb),.37);background:rgba(var(--form-rgb),.07);color:var(--form-accent)}
 
 /* Ingång till den fristående teknikguiden; sparade pass och utkast påverkas inte. */
 .explore-import{border:1px solid #c98ca480;border-radius:17px;padding:22px;margin:20px 0;background:#1d1926;scroll-margin-top:100px}.explore-import h2{font-size:23px;letter-spacing:-.035em;margin:9px 0}.explore-import p{font-size:12px;line-height:1.7;color:#bdacbc}.explore-import-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:430px}.explore-import label{display:grid;gap:7px;font-size:11px;color:#d5c3ce}.explore-import input{max-width:100%;min-width:0}.explore-import-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
@@ -148,7 +37,7 @@ html.ingemar-builder-drag-active,html.ingemar-builder-drag-active *{-webkit-user
 <style id="ingemar-log-editor-styles">
 /* Training log controls share the existing Ingemar dialog design and field sizes. */
 #pr-editor{width:min(480px,calc(100dvw - 20px));max-height:calc(100dvh - 20px);overflow-x:hidden}
-#pr-editor .modal-body,#pr-editor .field,#history-editor .field,#zen-editor .field,#zen-day-dialog .field{min-width:0;max-width:100%}
+#pr-editor .modal-body,#pr-editor .field,#zen-editor .field,#zen-day-dialog .field{min-width:0;max-width:100%}
 /* Native iOS date content can paint outside its field. Keep the picker input over
    a normal text label, like the existing builder date control. */
 dialog .compact-date-control{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-width:0;height:46px;background:#0f1520;border:1px solid #ffffff27;border-radius:12px;overflow:hidden}
@@ -157,59 +46,11 @@ dialog .compact-date-control input[type=date]{position:absolute;inset:0;width:10
 dialog .compact-date-control:focus-within{outline:2px solid var(--cyan);outline-offset:2px}
 dialog input:not([type=checkbox]),dialog select,dialog textarea{font-size:16px!important}
 dialog .field input,dialog .field select,dialog .field textarea{max-width:100%;min-width:0;box-sizing:border-box}
-.log-section-head{flex-wrap:wrap}
-
-#plan-preview-title{overflow-wrap:anywhere}
-
-.log-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#history-editor{width:min(740px,calc(100dvw - 20px));max-width:calc(100dvw - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;overscroll-behavior:contain}
-#history-editor .modal-body{min-width:0;overflow-x:hidden}
-.log-editor-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#history-editor .log-template-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:0 0 15px;padding:12px 13px;border:1px solid #ad52664b;border-radius:13px;background:#ad41590b}
-#history-editor .log-template-picker[hidden]{display:none!important}
-#history-editor .log-template-picker label{font-size:11px;font-weight:750;color:#e1b5c3}
-#history-editor .log-template-picker select{min-width:0;width:100%;min-height:42px;border-radius:10px;padding:9px 12px;background:#0f1520;color:#f2e8ed;font-size:16px}
-#history-editor .log-template-picker small{color:#a6a0af;font-size:11px;line-height:1.45}
-#history-editor .log-template-picker select:disabled{opacity:.52}
-@media(max-width:480px){
- .log-editor-meta{grid-template-columns:1fr 1fr;gap:8px}
- .log-editor-meta .field{margin-bottom:9px}
-}
 
 /* Sammanhållen Observatory Black-design för loggning och träningslogg. */
-#history-editor{position:fixed!important;inset:0!important;width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)!important;border:0!important;border-radius:0!important;overflow-x:hidden!important;overflow-y:auto!important;background:radial-gradient(ellipse at 50% -20%,#ad415910,transparent 55%),#070a10}
 /* Live-pass: tickande timer i huvudet medan passet fylls i. */
-#history-editor .log-head-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.log-live-timer{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 11px;border:1px solid rgba(var(--form-rgb),.5);border-radius:999px;background:rgba(var(--form-rgb),.13);color:#fff4f7;font:700 15px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;box-shadow:0 0 20px rgba(var(--form-rgb),.2),inset 0 1px 0 #ffffff12;cursor:pointer}
-.log-live-timer[hidden]{display:none!important}
-.log-live-timer i{width:7px;height:7px;border-radius:50%;background:var(--form-accent);box-shadow:0 0 9px var(--form-accent);animation:logLiveDot 1.6s ease-in-out infinite}
-#history-editor[data-live=paused] .log-live-timer{border-color:#ffffff2a;background:#ffffff08;color:#b9b2bd;box-shadow:none}
-#history-editor[data-live=paused] .log-live-timer i{animation:none;border-radius:1px;width:6px;height:8px;background:none;box-shadow:none;border-inline:2px solid #b9b2bd}
-.log-live-timer small{margin-left:2px;padding-left:8px;border-left:1px solid #ffffff26;font-size:11px;font-weight:600;color:#d7c9d0}
 @keyframes logLiveDot{50%{opacity:.35;transform:scale(.75)}}
-@media(prefers-reduced-motion:reduce){.log-live-timer i{animation:none}}
-#history-editor .log-live-start{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 12px 12px 14px;border:1px solid rgba(var(--form-rgb),.34);border-radius:13px;background:linear-gradient(120deg,rgba(var(--form-rgb),.14),rgba(var(--form-rgb),.03))}
-#history-editor .log-live-start[hidden]{display:none!important}
-#history-editor .log-live-start strong{display:block;font-size:14px;color:#f3e9ee}
-#history-editor .log-live-start small{display:block;margin-top:3px;font-size:11px;line-height:1.45;color:#a9a1ae}
-#history-editor #log-edit-minutes:disabled{opacity:.7;-webkit-text-fill-color:currentColor}
-#history-editor .modal-body{width:min(100%,940px);max-width:940px;margin:auto;padding:11px 14px calc(20px + env(safe-area-inset-bottom))}
-#history-editor .log-template-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:0 0 12px;padding:0;border:0;background:transparent}
-#history-editor .log-template-picker label{font-size:11px;color:#a9a1ae}
-#history-editor .log-template-picker select{height:36px;min-height:36px;padding:5px 9px;border:1px solid #ffffff22;border-radius:9px;background:#0b1019}
-#history-editor .log-template-picker small{display:none}
 /* En tydlig helrad för träningsform; datum och tid delar en kompakt rad. */
-#history-editor .log-editor-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"type type" "date minutes" "name name";gap:10px 9px;margin:0 0 12px}
-#history-editor .log-editor-meta>.field:nth-child(1){grid-area:date}
-#history-editor .log-editor-meta>.log-editor-type-field{grid-area:type}
-#history-editor .log-editor-meta>.field:nth-child(3){grid-area:name}
-#history-editor .log-editor-meta>.field:nth-child(4){grid-area:minutes}
-#history-editor .log-editor-type-label{display:block;margin:0 0 5px;color:#a9a1ae;font-size:11px;font-weight:650}
-#history-editor .log-editor-meta .field{min-width:0;margin:0}
-#history-editor .log-editor-meta .field label{display:block;margin:0 0 4px;color:#a9a1ae;font-size:11px}
-#history-editor .log-editor-meta .field input,#history-editor .log-editor-meta .field select,#history-editor .compact-date-control{height:36px;min-height:36px;padding:5px 9px;border:1px solid #ffffff22;border-radius:9px;background:#0b1019;font-size:16px}
-#history-editor .compact-date-control{padding:0}
-#history-editor #log-edit-exercises{display:grid;gap:8px}
 
 #pass-summary{--form-rgb:192,82,99;--form-accent:#e6a0b2;width:min(520px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow-y:auto;padding:0;border:1px solid rgba(var(--form-rgb),.35);border-radius:20px;background:radial-gradient(ellipse at 50% -10%,rgba(var(--form-rgb),.2),transparent 60%),#090c13}
 #pass-summary[data-tone=pull]{--form-rgb:103,232,249;--form-accent:#b1f1f6}#pass-summary[data-tone=cardio]{--form-rgb:247,160,94;--form-accent:#f7bf91}
@@ -218,7 +59,6 @@ dialog .field input,dialog .field select,dialog .field textarea{max-width:100%;m
 #pass-summary .summary-check{display:grid;place-items:center;width:52px;height:52px;margin-bottom:4px;border-radius:50%;background:rgba(var(--form-rgb),.16);box-shadow:0 0 0 1px rgba(var(--form-rgb),.4),0 0 30px rgba(var(--form-rgb),.3)}
 #pass-summary .summary-check svg{width:26px;height:26px;fill:none;stroke:var(--form-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #pass-summary .summary-hero h2{margin:0;font-size:24px;letter-spacing:-.03em;overflow-wrap:anywhere}
-@media(max-width:600px){#history-editor .modal-body{padding:10px 10px calc(20px + env(safe-area-inset-bottom))}}
 
 /* Section dock: small floating jump bar on mobile */
 .section-dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;align-items:end;gap:2px;padding:5px max(10px,calc((100vw - 520px)/2)) calc(5px + env(safe-area-inset-bottom));border-top:1px solid #ffffff12;background:#0b1019f2;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
@@ -278,17 +118,11 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 .toast [data-action="undo-delete"]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 
 @media(max-width:740px){.account-strip{order:2;margin-left:auto}#ingemar-sync-status{max-width:125px;font-size:11px}#ingemar-account-gate .account-card{padding:23px 17px}}
-#plan-preview{width:min(660px,calc(100dvw - 24px));--preview-rgb:230,92,102;--preview-soft:#f29ba1}
-#plan-preview[data-preview-tone="pull"]{--preview-rgb:34,211,238;--preview-soft:#CFFAFE}
-#plan-preview[data-preview-tone="cardio"]{--preview-rgb:255,189,130;--preview-soft:#ffe0c2}
-#plan-preview[data-preview-tone="legs"]{--preview-rgb:134,224,160;--preview-soft:#c9f2d4}
-#plan-preview[data-preview-tone="vol"]{--preview-rgb:183,156,255;--preview-soft:#ddd0ff}
 /* Träningsformernas färger. Ben är grön och Volym lila; Push, Pull och Kondition har sina regler vid varje del. */
 :is(#builder,#history-editor,#pass-summary)[data-tone=legs]{--form-rgb:134,224,160;--form-accent:#c9f2d4}
 :is(#builder,#history-editor,#pass-summary)[data-tone=vol]{--form-rgb:183,156,255;--form-accent:#ddd0ff}
 #exercise-history{width:min(480px,calc(100dvw - 20px))}
 .ex-history-list{list-style:none;margin:8px 0 0;padding:0}.ex-history-list li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #ffffff10}.ex-history-list time{color:#a39dab;font-size:12px}
-#plan-preview-meta{margin:6px 0 0}
 </style>
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
@@ -296,7 +130,8 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 <link rel="stylesheet" href="ingemar-quick-timer.css?v=20261230-lines-1">
 <link rel="stylesheet" href="ui-motion.css?v=20261020-surfaces-3">
 <script defer src="ui-motion.js?v=20261108-rest-1"></script>
-<link rel="stylesheet" href="ingemar-ui.css?v=20261230-cards-2">
+<link rel="stylesheet" href="ingemar-ui.css?v=20261230-classic-1">
+<link rel="stylesheet" href="ingemar-forms.css?v=20261230-classic-1">
 </head>
 <body>
 <section id="ingemar-account-gate" aria-label="Ingemars träning" data-signed-in="false" data-phase="restoring">
@@ -351,7 +186,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
     </div>
   </section>
   <div class="section-head pr-section-head" id="sec-records"><h2>Personliga rekord</h2><button type="button" class="secondary" data-action="new-record">＋ Lägg till rekord</button></div><div class="pr-legend" data-kind-legend="records" aria-hidden="true"></div><div id="personal-records" aria-live="polite"></div>
-  <div class="section-head log-section-head" id="sec-log"><h2>Träningslogg</h2><div class="log-head-actions"><button type="button" class="secondary" data-action="new-history">＋ Logga pass</button></div></div><div class="history" id="history"></div>
+  <div class="section-head log-section-head" id="sec-log"><h2>Träningslogg</h2><div class="log-head-actions"><button type="button" class="secondary" data-action="new-history">＋ Logga pass</button></div></div><div class="history" id="history" data-classic></div>
 </section>
 <section id="zen-view" class="zen-view" data-kind="stretch" hidden>
   <div class="hero"><h1 id="zen-title">Stretch</h1>
@@ -401,17 +236,18 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
  <div class="modal-body"><label class="field">Datum<span class="compact-date-control"><span class="compact-date-label" data-date-label-for="zen-day-date" aria-hidden="true"></span><input type="date" id="zen-day-date"></span></label><label class="field">Pass<select id="zen-day-routine"></select></label><p class="hint">Välj pass eller vilodag. Planeringen synkas med Ingemars profil och kan ändras när som helst.</p>
  <div class="modal-actions zen-day-actions"><button type="button" class="secondary" data-zen-action="close-day">Avbryt</button><button type="button" class="secondary" data-zen-action="start-day">Starta pass</button><button type="button" class="primary" data-zen-action="save-day">Spara dagen</button></div></div>
 </dialog>
-<dialog id="week-planner" aria-labelledby="week-planner-title">
- <div class="modal-head"><div><h2 id="week-planner-title">Planera vecka</h2></div><button type="button" class="x icon-btn i-close" data-action="close-week-planner" aria-label="Stäng"></button></div>
+<dialog data-classic id="week-planner" aria-labelledby="week-planner-title">
+ <div class="modal-head"><div><span class="eyebrow">VECKOPLANERARE · INGEMAR</span><h2 id="week-planner-title">Planera vecka</h2></div><button type="button" class="x" data-action="close-week-planner" aria-label="Stäng">×</button></div>
  <div class="modal-body">
-  <div class="week-nav" aria-label="Välj vecka"><button type="button" class="icon-btn" data-week-shift="-1" aria-label="Föregående vecka"><svg class="i-chev is-back" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><div class="week-nav-label"><strong id="week-planner-label">Vecka</strong><span id="week-planner-range"></span></div><button type="button" class="icon-btn" data-week-shift="1" aria-label="Nästa vecka"><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="secondary week-nav-today" data-action="current-week">Idag</button></div>
-  <p class="hint week-planner-sum"><span id="week-planner-summary"></span>. Allt sparas automatiskt.</p>
-  <div class="week-planner-days" id="week-planner-days" aria-label="Veckans sju dagar"></div>
-  <details class="week-template-drawer"><summary>Veckomallar<svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary><div class="week-template-body"><select id="week-template-select" aria-label="Välj sparad veckomall"></select><div class="text-actions"><button type="button" class="secondary" data-action="apply-week-template">Använd mallen</button><button type="button" class="secondary" data-action="save-week-template">Spara veckan som mall</button><button type="button" class="secondary is-danger" data-action="delete-week-template">Ta bort mallen</button></div><p class="hint" id="week-template-hint"></p></div></details>
-  <div class="modal-actions"><button type="button" class="secondary is-danger" data-action="clear-week">Rensa veckan</button><button type="button" class="primary" data-action="close-week-planner">Klar</button></div>
+  <div class="week-planner-nav" aria-label="Välj vecka"><button type="button" class="week-planner-nav-btn" data-week-shift="-1" aria-label="Föregående vecka">‹</button><button type="button" class="week-planner-current" data-action="current-week"><span id="week-planner-label">Vecka</span><small id="week-planner-range">Denna vecka</small></button><button type="button" class="week-planner-nav-btn" data-week-shift="1" aria-label="Nästa vecka">›</button></div>
+  <div class="week-planner-guide" aria-label="Så planerar du veckan"><span><b>1</b><em>Välj dag</em></span><i></i><span><b>2</b><em>Välj pass &amp; övningar</em></span><i></i><span><b>3</b><em>Spara veckan</em></span></div>
+  <div class="week-planner-overview"><div><small>VECKAN JUST NU</small><strong id="week-planner-summary">0 pass planerade</strong></div><span id="week-planner-summary-sub">Tryck Snabbplanera på en dag för att börja.</span></div>
+  <details class="week-template-drawer"><summary><span>Återanvänd en hel vecka</span><small>Veckomallar</small></summary><div class="week-template-drawer-body"><div class="week-template-tools"><select id="week-template-select" aria-label="Välj sparad veckomall"></select><button type="button" class="secondary" data-action="apply-week-template">Använd</button><button type="button" class="secondary" data-action="save-week-template">Spara veckan som mall</button><button type="button" class="ghost" data-action="delete-week-template">Ta bort</button></div><small class="week-planner-hint" id="week-template-hint">Planera flera dagar och återanvänd hela veckan senare.</small></div></details>
+  <p class="hint">Ändringar sparas automatiskt. Du kan stänga eller byta vecka.</p><div class="week-planner-days" id="week-planner-days" aria-label="Veckans sju dagar"></div>
+  <div class="modal-actions week-planner-actions"><button type="button" class="ghost" data-action="close-week-planner">Stäng</button><div class="right"><button type="button" class="secondary" data-action="clear-week">Rensa veckan</button><button type="button" class="primary" data-action="save-week">Spara hela veckan ✓</button></div></div>
  </div>
 </dialog>
-<dialog id="builder" aria-labelledby="builder-title"><div class="modal-head"><div><h2 id="builder-title">Bygg pass</h2><div id="builder-pass-inline" class="builder-pass-inline" hidden><span id="builder-pass-name" class="builder-pass-name">Nytt pass</span><button type="button" class="builder-inline-pencil icon-btn i-edit" data-action="rename-day-pass" aria-label="Ändra passnamn" title="Ändra passnamn"></button><div id="builder-day-rename-editor" class="builder-inline-editor" hidden><input id="builder-day-rename-name" maxlength="70" aria-label="Nytt passnamn" autocomplete="off" placeholder="Namnge pass"><button type="button" class="builder-inline-accept" data-action="confirm-rename-day" aria-label="Spara passnamn">✓</button><button type="button" class="builder-inline-dismiss" data-action="cancel-rename-day" aria-label="Avbryt">×</button></div></div></div><button type="button" class="x icon-btn i-close" data-action="close-builder" aria-label="Stäng"></button></div><div class="modal-body"><div class="builder-setup"><div class="field builder-mode-field"><div class="builder-mode-switch" role="group" aria-label="Välj vad du bygger"><button type="button" data-builder-mode="template" aria-pressed="true">Mallpass</button><button type="button" data-builder-mode="day" aria-pressed="false">Dagens pass</button></div></div><div class="field builder-type-field"><label>Träningsform</label><div class="type-pills" id="type-pills"></div></div><div class="field builder-date-field"><label for="build-date">Datum</label><div class="builder-date-control"><span id="build-date-text" class="builder-date-text" aria-hidden="true"></span><input id="build-date" type="date"></div></div><div class="field builder-template-field"><label for="builder-template-select">Mallpass</label><div class="builder-template-tools"><div class="builder-template-select-wrap"><span id="builder-template-selected" class="builder-template-selected" aria-hidden="true">Inga mallpass ännu</span><select id="builder-template-select" aria-label="Välj sparat mallpass"></select><input id="builder-template-name" class="builder-template-name-input" type="text" maxlength="70" autocomplete="off" placeholder="Namnge mallpass" aria-label="Namn på nytt mallpass" hidden></div><div class="builder-template-actions"><button type="button" class="secondary builder-template-save" data-action="save-template">Spara mall</button><button type="button" class="secondary is-danger builder-template-delete" data-action="delete-template">Ta bort</button></div><div class="builder-rename-tools" hidden><button type="button" class="builder-template-rename icon-btn i-edit" data-action="rename-template" aria-label="Byt namn på mallpass" title="Byt namn"></button><div class="builder-rename-editor" hidden><input id="builder-rename-name" maxlength="70" placeholder="Mallnamn" autocomplete="off" aria-label="Nytt mallnamn"><button type="button" data-action="confirm-rename-template" class="secondary builder-rename-confirm" aria-label="Spara mallnamn" title="Spara namn">✓</button><button type="button" data-action="cancel-rename-template" class="secondary builder-rename-cancel" aria-label="Avbryt namnändring" title="Avbryt">×</button></div></div></div><small class="builder-template-hint" id="builder-template-hint">Mallar synkas med Ingemars profil.</small>
+<dialog data-classic id="builder" aria-labelledby="builder-title"><div class="modal-head"><div><span class="eyebrow">PASSBYGGARE · INGEMAR</span><h2 id="builder-title">Bygg pass</h2><div id="builder-pass-inline" class="builder-pass-inline" hidden><span id="builder-pass-name" class="builder-pass-name">Nytt pass</span><button type="button" class="builder-inline-pencil" data-action="rename-day-pass" aria-label="Ändra passnamn" title="Ändra passnamn">✎</button><div id="builder-day-rename-editor" class="builder-inline-editor" hidden><input id="builder-day-rename-name" maxlength="70" aria-label="Nytt passnamn" autocomplete="off" placeholder="Namnge pass"><button type="button" class="builder-inline-accept" data-action="confirm-rename-day" aria-label="Spara passnamn">✓</button><button type="button" class="builder-inline-dismiss" data-action="cancel-rename-day" aria-label="Avbryt">×</button></div></div></div><button type="button" class="x" data-action="close-builder" aria-label="Stäng">×</button></div><div class="modal-body"><div class="builder-setup"><div class="field builder-mode-field"><div class="builder-mode-switch" role="group" aria-label="Välj vad du bygger"><button type="button" data-builder-mode="template" aria-pressed="true">Mallpass</button><button type="button" data-builder-mode="day" aria-pressed="false">Dagens pass</button></div></div><div class="field builder-type-field"><label>Träningsform</label><div class="type-pills" id="type-pills"></div></div><div class="field builder-date-field"><label for="build-date">Datum</label><div class="builder-date-control"><span id="build-date-text" class="builder-date-text" aria-hidden="true"></span><input id="build-date" type="date"></div></div><div class="field builder-template-field"><label for="builder-template-select">Mallpass</label><div class="builder-template-tools"><div class="builder-template-select-wrap"><span id="builder-template-selected" class="builder-template-selected" aria-hidden="true">Inga mallpass ännu</span><select id="builder-template-select" aria-label="Välj sparat mallpass"></select><input id="builder-template-name" class="builder-template-name-input" type="text" maxlength="70" autocomplete="off" placeholder="Namnge mallpass" aria-label="Namn på nytt mallpass" hidden></div><div class="builder-template-actions"><button type="button" class="secondary builder-template-save" data-action="save-template">Spara mall</button><button type="button" class="ghost builder-template-delete" data-action="delete-template">Ta bort</button></div><div class="builder-rename-tools" hidden><button type="button" class="secondary builder-template-rename" data-action="rename-template" aria-label="Byt namn på mallpass" title="Byt namn">✎</button><div class="builder-rename-editor" hidden><input id="builder-rename-name" maxlength="70" placeholder="Mallnamn" autocomplete="off" aria-label="Nytt mallnamn"><button type="button" data-action="confirm-rename-template" class="secondary builder-rename-confirm" aria-label="Spara mallnamn" title="Spara namn">✓</button><button type="button" data-action="cancel-rename-template" class="ghost builder-rename-cancel" aria-label="Avbryt namnändring" title="Avbryt">×</button></div></div></div><small class="builder-template-hint" id="builder-template-hint">Mallar synkas med Ingemars profil.</small>
 </div><button type="button" class="secondary builder-day-create" data-action="new-day" hidden>＋ Skapa nytt dagspass</button></div>
 <div class="builder-session-settings" aria-label="Inställningar för träningspass">
  <button type="button" class="builder-mini-toggle" id="builder-pre-timer-toggle" data-builder-pre-timer aria-pressed="true" aria-label="5 s starttimer, på" title="5 sekunders nedräkning innan varje set"><span class="builder-mini-toggle-label">5 s starttimer</span><span class="builder-mini-toggle-switch" aria-hidden="true"><i></i></span></button>
@@ -421,14 +257,14 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
   <label>Tid (sek)<input type="number" inputmode="numeric" id="builder-between-seconds" min="1" max="3600" step="1" data-between-edit="global:seconds" value="60"></label>
   <label class="builder-between-name" id="builder-between-name-wrap" hidden>Övning<input id="builder-between-name" maxlength="80" data-between-edit="global:name" placeholder="Exempelvis hopprep"></label>
  </div>
-</div><div id="exercise-list"></div><button type="button" class="secondary builder-add-exercise" data-action="add-exercise">＋ Lägg till övning</button><a class="exercise-guide-inline" href="pulse-exercise-guide.html?user=ingemar" target="_blank" rel="noopener">Utforska träning</a><button type="button" class="secondary builder-new-template" data-action="new-template" hidden>＋ Skapa ny mall</button><div class="modal-actions builder-main-actions"><button type="button" class="secondary" data-action="close-builder">Tillbaka · behåll utkast</button><div class="right"><button type="button" class="secondary" id="builder-save-plan" data-action="save-plan">Spara upplägg</button><button type="button" class="primary" id="builder-start-from-builder" data-action="start-from-builder">Spara &amp; starta</button></div></div></div></dialog>
+</div><div id="exercise-list"></div><button type="button" class="secondary builder-add-exercise" data-action="add-exercise">＋ Lägg till övning</button><a class="exercise-guide-inline" href="pulse-exercise-guide.html?user=ingemar" target="_blank" rel="noopener">★ Utforska träning ↗</a><button type="button" class="secondary builder-new-template" data-action="new-template" hidden>＋ Skapa ny mall</button><div class="modal-actions builder-main-actions"><button type="button" class="ghost" data-action="close-builder">Tillbaka · behåll utkast</button><div class="right"><button type="button" class="secondary" id="builder-save-plan" data-action="save-plan">Spara upplägg</button><button type="button" class="primary" id="builder-start-from-builder" data-action="start-from-builder">Spara &amp; starta ↗</button></div></div></div></dialog>
 <dialog id="exercise-history" aria-labelledby="exercise-history-title">
  <div class="modal-head"><h2 id="exercise-history-title">Övning</h2><button type="button" class="x icon-btn i-close" data-action="close-exercise-history" aria-label="Stäng"></button></div>
  <div class="modal-body"><div class="pr-trend" id="ex-history-trend"><div class="pr-trend-tabs" id="ex-history-tabs" role="group" aria-label="Välj mätvärde"></div><div class="pp-chart-inspect-row" id="ex-history-chart-inspect" role="status" aria-live="polite"></div><div class="pp-chart-shell pr-chart-shell"><div class="pp-chart pr-chart" id="ex-history-chart"></div></div></div><ol class="ex-history-list" id="ex-history-list"></ol></div>
 </dialog>
-<dialog id="plan-preview" aria-labelledby="plan-preview-title">
- <div class="modal-head"><div><h2 id="plan-preview-title">Ditt pass</h2><p class="hint" id="plan-preview-meta"></p></div><button type="button" class="x icon-btn i-close" data-action="preview-back" aria-label="Tillbaka till passbyggaren"></button></div>
- <div class="modal-body"><div id="plan-preview-summary"></div><ol id="plan-preview-list"></ol><div class="modal-actions"><button type="button" class="secondary" data-action="preview-back">Tillbaka &amp; redigera</button><div class="right"><button type="button" class="secondary" id="preview-save" data-action="preview-save">Spara pass</button><button type="button" class="primary" id="preview-start" data-action="preview-start">Spara &amp; starta</button></div></div></div>
+<dialog data-classic id="plan-preview" aria-labelledby="plan-preview-title">
+ <div class="modal-head"><div><span class="eyebrow">PASSÖVERSIKT</span><h2 id="plan-preview-title">Ditt pass</h2><p class="hint" id="plan-preview-meta"></p></div><button type="button" class="x" data-action="preview-back" aria-label="Tillbaka till passbyggaren">×</button></div>
+ <div class="modal-body"><div id="plan-preview-summary"></div><ol id="plan-preview-list"></ol><div class="modal-actions"><button type="button" class="ghost" data-action="preview-back">Tillbaka &amp; redigera</button><div class="right"><button type="button" class="secondary" id="preview-save" data-action="preview-save">Spara pass</button><button type="button" class="primary" id="preview-start" data-action="preview-start">Spara &amp; starta ↗</button></div></div></div>
 </dialog>
 <dialog id="pass-summary" aria-labelledby="pass-summary-title"><div class="modal-body"><div class="summary-hero"><span class="summary-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg></span><h2 id="pass-summary-title">Pass</h2><p class="hint">Passet är sparat</p></div><div class="summary-stats" id="pass-summary-stats"></div><p class="summary-template" id="pass-summary-template"></p><div class="summary-sets" id="pass-summary-body"></div><div class="modal-actions"><button type="button" class="secondary" data-action="summary-open-log">Visa i loggen</button><button type="button" class="primary" data-action="summary-close">Klar</button></div></div></dialog>
 <dialog id="pr-editor" aria-labelledby="pr-editor-title">
@@ -449,15 +285,15 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
  <button type="button" data-dock="sec-records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4M12 14v3M8.5 20.5h7M10 17h4"/></svg><span>Rekord</span></button>
  <button type="button" data-dock="sec-log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1"/><circle cx="4.8" cy="12" r="1"/><circle cx="4.8" cy="17.5" r="1"/></svg><span>Logg</span></button>
 </nav>
-<dialog id="history-editor" aria-labelledby="history-editor-title">
- <div class="modal-head"><div><h2 id="history-editor-title">Redigera pass</h2></div><div class="log-head-tools"><button type="button" class="log-live-timer" id="log-live-timer" data-action="log-live-toggle" hidden aria-live="off"><i aria-hidden="true"></i><span id="log-live-time" role="timer">00:00</span><small id="log-live-sets"></small></button><button type="button" class="x icon-btn i-close" data-action="cancel-history-edit" aria-label="Stäng"></button></div></div>
+<dialog data-classic id="history-editor" aria-labelledby="history-editor-title">
+ <div class="modal-head"><div><span class="eyebrow" id="history-editor-eyebrow">TRÄNINGSLOGG · INGEMAR</span><h2 id="history-editor-title">Redigera pass</h2></div><div class="log-head-tools"><button type="button" class="log-live-timer" id="log-live-timer" data-action="log-live-toggle" hidden aria-live="off"><i aria-hidden="true"></i><span id="log-live-time" role="timer">00:00</span><small id="log-live-sets"></small></button><button type="button" class="x" data-action="cancel-history-edit" aria-label="Stäng">×</button></div></div>
  <div class="modal-body">
   <div class="log-template-picker" id="log-template-picker" hidden>
     <label for="log-template-select">Logga ett mallpass</label>
     <select id="log-template-select" aria-label="Välj mallpass att logga"><option value="">Välj mallpass</option></select>
     <small id="log-template-hint">Välj en mall så fylls övningar och set i automatiskt. Justera det du faktiskt genomfört innan du sparar.</small>
    </div>
-   <div class="log-live-start" id="log-live-start" hidden><div><strong>Kör passet nu</strong><small>Tiden räknas uppe till höger. Fyll i vikter och reps medan du tränar.</small></div><button type="button" class="primary" data-action="log-live-start">Starta pass</button></div>
+   <div class="log-live-start" id="log-live-start" hidden><div><strong>Kör passet nu</strong><small>Tiden räknas uppe till höger. Fyll i vikter och reps medan du tränar.</small></div><button type="button" class="primary" data-action="log-live-start"><span aria-hidden="true">▶</span> Starta pass</button></div>
    <div class="log-overview" id="log-overview" hidden></div>
    <div class="log-editor-meta">
    <div class="field"><label for="log-edit-date">Datum</label><div class="compact-date-control"><span class="compact-date-label" data-date-label-for="log-edit-date" aria-hidden="true"></span><input id="log-edit-date" data-log-field="date" type="date"></div></div>
@@ -466,8 +302,8 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
    <div class="field"><label for="log-edit-minutes">Längd (min)</label><input id="log-edit-minutes" data-log-field="minutes" type="number" min="1" max="1440" step="1" inputmode="numeric"></div>
   </div>
   <div id="log-edit-exercises"></div>
-  <button type="button" class="secondary log-editor-add-exercise" data-action="log-add-exercise">＋ Lägg till övning</button><a class="exercise-guide-inline" href="pulse-exercise-guide.html?user=ingemar" target="_blank" rel="noopener">Utforska träning</a>
-  <div class="modal-actions"><button type="button" class="secondary is-danger" id="log-edit-delete" data-action="log-delete">Ta bort pass</button><div class="right"><button type="button" class="secondary" id="log-edit-cancel" data-action="cancel-history-edit">Avbryt</button><button type="button" class="secondary" id="log-edit-to-template" data-action="history-to-template" hidden>Spara som mall</button><button type="button" class="primary" data-action="log-save">Spara ändringar</button></div></div>
+  <button type="button" class="secondary log-editor-add-exercise" data-action="log-add-exercise">＋ Lägg till övning</button><a class="exercise-guide-inline" href="pulse-exercise-guide.html?user=ingemar" target="_blank" rel="noopener">Utforska träning ↗</a>
+  <div class="modal-actions"><button type="button" class="ghost log-editor-danger" id="log-edit-delete" data-action="log-delete">Ta bort pass</button><div class="right"><button type="button" class="secondary" id="log-edit-cancel" data-action="cancel-history-edit">Avbryt</button><button type="button" class="secondary" id="log-edit-to-template" data-action="history-to-template" hidden>Spara som mall</button><button type="button" class="primary" data-action="log-save">Spara ändringar ✓</button></div></div>
  </div>
 </dialog>
 <iframe id="family-session-frame" class="family-session-frame" data-src="ingemar-session/exercise.html?user=ingemar&v=20261230-kinds-1" title="Träningsläge" hidden></iframe>
@@ -1175,10 +1011,10 @@ function renderHistoryLog(){
    var completed=(h.exercises||[]).reduce(function(n,e){return n+(e.sets||[]).filter(function(s){return s.done&&!s.skipped;}).length;},0);
    var tone=KIND_TONES[h.type]||'other',d=dayFrom(h.date);
    var meta=only?h.type+' · Endast tid':h.type+' · '+(h.exercises||[]).length+' övn · '+completed+' set';
-   return '<button type="button" class="log-row history-button" data-history="'+clean(h.id)+'" data-tone="'+tone+'" aria-label="Visa passet '+clean(h.name||h.type)+', '+pretty(h.date)+'"><span class="log-date"><strong>'+d.getDate()+'</strong><small>'+d.toLocaleDateString('sv-SE',{month:'short'}).replace('.','')+'</small></span><span class="log-main"><strong>'+clean(h.name||h.type)+'</strong><small>'+clean(meta)+'</small></span><span class="log-time">'+(only?formatQuickTime(sec):h.minutes+' min')+'</span></button>';
+   return '<button type="button" class="log-row history-button" data-history="'+clean(h.id)+'" data-tone="'+tone+'" aria-label="Visa passet '+clean(h.name||h.type)+', '+pretty(h.date)+'"><span class="log-date"><strong>'+d.getDate()+'</strong><small>'+d.toLocaleDateString('sv-SE',{month:'short'}).replace('.','')+'</small></span><span class="log-main"><strong>'+clean(h.name||h.type)+'</strong><small>'+clean(meta)+'</small></span><span class="log-time">'+(only?formatQuickTime(sec):h.minutes+' min')+'</span><span class="log-chev" aria-hidden="true">›</span></button>';
   }).join('')+'</div></section>';
  }).join('');
- if(hidden>0||historyShowAll&&weeks.length>HISTORY_WEEKS_SHOWN)html+='<button type="button" class="secondary log-more" data-action="history-more">'+(historyShowAll?'Visa färre veckor':'Visa äldre pass ('+weeks.slice(HISTORY_WEEKS_SHOWN).reduce(function(n,k){return n+byWeek[k].length;},0)+')')+'</button>';
+ if(hidden>0||historyShowAll&&weeks.length>HISTORY_WEEKS_SHOWN)html+='<button type="button" class="log-more" data-action="history-more">'+(historyShowAll?'Visa färre veckor':'Visa äldre pass ('+weeks.slice(HISTORY_WEEKS_SHOWN).reduce(function(n,k){return n+byWeek[k].length;},0)+')')+'</button>';
  $('history').innerHTML=html||'<p class="hint">Inga pass ännu.</p>';
 }
 function switchView(next){
@@ -1449,7 +1285,7 @@ function applyWeekDayTemplate(index,id){
  weekDraft[index]={type:item.type,name:item.name,templateId:item.id,exercises:deep(item.exercises),betweenExercises:normalizeBetweenOption(item.betweenExercises),preTimerEnabled:item.preTimerEnabled!==false};
  weekDraftDirty=true;weekExpandedDay=index;weekCopyFrom=-1;renderWeekPlanner();
 }
-function weekPlannerSummaryText(){var sessions=weekDraft.filter(Boolean).length,rest=DAYS.filter(function(_,i){return !weekDraft[i]&&!weekDraft[i+7];}).length;return sessions+' pass och '+rest+' vilodag'+(rest===1?'':'ar');}
+function weekPlannerSummaryText(){var sessions=weekDraft.filter(Boolean),rest=DAYS.filter(function(_,i){return !weekDraft[i]&&!weekDraft[i+7];}).length,exercises=sessions.reduce(function(n,item){return n+(item.exercises||[]).length;},0),sets=sessions.reduce(function(n,item){return n+(item.exercises||[]).reduce(function(sum,ex){return sum+(ex.sets||[]).length;},0);},0);return {main:sessions.length+' pass planerade',sub:exercises+' övningar · '+sets+' set · '+rest+' vilodag'+(rest===1?'':'ar')};}
 function mergeEditedPlan(date,base,edited){var merged=window.IngemarMerge({plans:{[date]:base||undefined}},{plans:{[date]:edited}},{plans:{[date]:state.plans[date]}});if(merged.templates)merged.templates.forEach(function(t){if(!state.templates.some(function(x){return x.id===t.id;}))state.templates.push(t);});return merged.plans[date];}
 function preserveReplacedPlan(date,next){var old=state.plans[date];if(old&&next&&old.name!==next.name){state.templates.push({id:uid(),name:old.name,type:old.type,exercises:deep(old.exercises),betweenExercises:normalizeBetweenOption(old.betweenExercises),preTimerEnabled:old.preTimerEnabled!==false});}}
 function commitWeekDraft(){
@@ -1459,30 +1295,29 @@ function commitWeekDraft(){
 }
 function renderWeekPlanner(){
  commitWeekDraft();
- if(!weekDraft||!weekPlannerMonday)return;$('week-planner-label').textContent='Vecka '+isoWeekNumber(weekPlannerMonday);$('week-planner-range').textContent=weekRangeText(weekPlannerMonday);renderWeekTemplates();$('week-planner-summary').textContent=weekPlannerSummaryText();
+ if(!weekDraft||!weekPlannerMonday)return;$('week-planner-label').textContent='Vecka '+isoWeekNumber(weekPlannerMonday);$('week-planner-range').textContent=weekRangeText(weekPlannerMonday);renderWeekTemplates();var summary=weekPlannerSummaryText();$('week-planner-summary').textContent=summary.main;$('week-planner-summary-sub').textContent=summary.sub;
  $('week-planner-days').innerHTML=DAYS.map(function(day,i){
   var slots=[i,i+7].filter(function(slot){return weekDraft[slot]||weekExpandedDay===slot;});if(!slots.length)slots=[i];
-  var first=weekDraft[slots[0]],free=weekDraft[i]?i+7:i,canAdd=slots.length===1&&!!first&&weekExpandedDay===slots[0];
-  return '<article class="week-planner-day" data-tone="'+(first?kindTone(first.type):'other')+'" data-week-day="'+i+'" data-week-date="'+offset(weekPlannerMonday,i)+'" data-week-plan-type="'+(first?first.type:'Vila')+'">'
+  var first=weekDraft[slots[0]],free=weekDraft[i]?i+7:i,canAdd=slots.length===1&&!!first;
+  return '<article class="week-planner-day is-'+weekTypeClass(first)+(slots.indexOf(weekCopyFrom)>=0?' is-copy-source':'')+'" data-week-day="'+i+'" data-week-date="'+offset(weekPlannerMonday,i)+'" data-week-plan-type="'+(first?first.type:'Vila')+'">'
    +slots.map(function(slot,n){return weekPassMarkup(slot,n>0,slots.length>1);}).join('')
-   +(canAdd?'<button type="button" class="secondary week-day-add" data-week-toggle-day="'+free+'">＋ Pass till samma dag</button>':'')+'</article>';
+   +(canAdd?'<button type="button" class="week-day-add" data-week-toggle-day="'+free+'">＋ Lägg till ett pass samma dag</button>':'')+'</article>';
  }).join('');
 }
+function weekTypeClass(entry){return entry?entry.type.toLocaleLowerCase('sv-SE'):'rest';}
 function weekPassMarkup(i,isSecond,shared){
  var day=DAYS[i%7],entry=weekDraft[i],expanded=weekExpandedDay===i,type=entry?entry.type:'Vila';
+ var sets=entry?(entry.exercises||[]).reduce(function(n,e){return n+(e.sets||[]).length;},0):0;
  var preview=entry&&entry.exercises.length?entry.exercises.slice(0,3).map(function(ex){return ex.name;}).join(' · ')+(entry.exercises.length>3?' +'+(entry.exercises.length-3):''):isSecond?'Välj träningsform nedan':'Ingen träning planerad';
- var loggedNames=state.history.filter(function(h){return !h.demo&&h.date===offset(weekPlannerMonday,i%7);}).map(function(h){return String(h.name||h.type).trim();}).join(', ');
- var typeButtons=TYPES.concat(shared?[]:['Vila']).map(function(option){return '<button type="button" class="pill" data-tone="'+(KIND_TONES[option]||'other')+'" data-week-type="'+i+':'+option+'" aria-pressed="'+String(type===option&&(!!entry||!isSecond))+'">'+option+'</button>';}).join('');
- var exerciseButtons=entry?weekExerciseChoices(entry).map(function(name){var chosen=entry.exercises.some(function(ex){return exerciseNameKey(ex.name)===exerciseNameKey(name);});return '<button type="button" class="pill" data-tone="'+kindTone(entry.type)+'" data-week-exercise="'+i+':'+encodeURIComponent(name)+'" aria-pressed="'+String(chosen)+'">'+clean(name)+'</button>';}).join(''):'';
- var templateButtons=builderTemplates().map(function(item){return '<button type="button" class="pill" data-tone="'+kindTone(item.type)+'" data-week-day-template="'+i+':'+clean(item.id)+'" aria-pressed="'+String(!!entry&&String(entry.templateId)===String(item.id))+'">'+clean(item.name)+'</button>';}).join('');
- var copyDest=weekCopyFrom===i?'<h4>Kopiera till</h4><div class="pill-row">'+DAYS.map(function(targetDay,targetIndex){return targetIndex===i%7?'':'<button type="button" class="pill" data-week-copy-target="'+targetIndex+'">'+targetDay+'</button>';}).join('')+'</div>':'';
- var dateCell=isSecond?'<span class="day-date"><small>Pass 2</small></span>':'<span class="day-date"><small>'+day+'</small><strong>'+dayFrom(offset(weekPlannerMonday,i%7)).getDate()+'</strong></span>';
- return '<div class="week-planner-pass" data-tone="'+(entry?kindTone(entry.type):'other')+'"><div class="week-day-top"><button type="button" class="week-day-open" data-week-toggle-day="'+i+'" aria-expanded="'+expanded+'" aria-label="'+(expanded?'Fäll ihop ':'Planera ')+day+(isSecond?', pass 2':'')+'">'+dateCell+'<span class="week-day-pass day-pass-copy">'+(entry?'<em>'+entry.type+'</em>':'')+'<strong>'+(entry?clean(entry.name):isSecond?'Välj andra passet':'Vila')+'</strong>'+(entry?'<small>'+clean(preview)+'</small>':isSecond||!loggedNames?'':'<small>Loggat: '+clean(loggedNames)+'</small>')+'</span><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>'
-  +(isSecond?'<span class="icon-btn" aria-hidden="true"></span>':'<button type="button" class="icon-btn week-planner-drag" data-week-drag="'+i%7+'" aria-label="Håll och dra '+day+'"><span class="drag-bars" aria-hidden="true"></span></button>')+'</div>'
-  +'<div class="week-day-editor" '+(expanded?'':'hidden')+'><div class="pill-row week-day-type-grid">'+typeButtons+'</div>'
-  +(templateButtons?'<h4>Mallpass</h4><div class="pill-row">'+templateButtons+'</div>':'')
-  +(entry?'<h4>Övningar</h4><div class="pill-row week-exercise-grid">'+exerciseButtons+'</div>':'')+copyDest
-  +'<div class="text-actions"><button type="button" class="secondary" data-week-edit="'+i+'">'+(entry?'Set och vikter':'Bygg eget pass')+'</button>'+(entry?'<button type="button" class="secondary" data-week-copy="'+i+'">'+(weekCopyFrom===i?'Avbryt kopiering':'Kopiera')+'</button><button type="button" class="secondary is-danger" data-week-clear="'+i+'">Ta bort</button>':'')+'</div></div></div>';
+ var typeButtons=TYPES.concat(shared?[]:['Vila']).map(function(option){return '<button type="button" data-week-type="'+i+':'+option+'" aria-pressed="'+String(type===option)+'">'+option+'</button>';}).join('');
+ var exerciseButtons=entry?weekExerciseChoices(entry).map(function(name){var chosen=entry.exercises.some(function(ex){return exerciseNameKey(ex.name)===exerciseNameKey(name);});return '<button type="button" data-week-exercise="'+i+':'+encodeURIComponent(name)+'" aria-pressed="'+String(chosen)+'">'+clean(name)+'</button>';}).join(''):'<span class="hint">Välj träningsform först.</span>';
+ var templateButtons=builderTemplates().map(function(item){return '<button type="button" data-week-day-template="'+i+':'+clean(item.id)+'">'+clean(item.name)+'</button>';}).join('');
+ var copyDest=weekCopyFrom===i?'<div class="week-copy-destinations"><span>Kopiera passet till</span>'+DAYS.map(function(targetDay,targetIndex){return targetIndex===i%7?'':'<button type="button" data-week-copy-target="'+targetIndex+'">'+targetDay+'</button>';}).join('')+'</div>':'';
+ var dateCell=isSecond?'<span class="week-day-date"><small>Pass 2</small></span>':'<span class="week-day-date"><small>'+day+'</small><strong>'+dayFrom(offset(weekPlannerMonday,i%7)).getDate()+'</strong></span>';
+ return '<div class="week-planner-pass is-'+weekTypeClass(entry)+(isSecond?' is-second':'')+'"><div class="week-day-card-top"><button type="button" class="week-day-open" data-week-edit="'+i+'" aria-label="Öppna full passbyggare för '+day+(isSecond?', pass 2':'')+'">'+dateCell+'<span class="week-day-pass"><span class="week-day-kind">'+clean(type)+'</span><strong>'+(entry?clean(entry.name):isSecond?'Andra passet':'Ingen träning')+'</strong><small>'+clean(preview)+'</small></span><span class="week-day-open-arrow">↗</span></button>'
+  +(isSecond?'':'<button type="button" class="week-planner-drag" data-week-drag="'+i%7+'" aria-label="Håll och dra '+day+'"><span class="week-planner-drag-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>')+'</div>'
+  +'<button type="button" class="week-day-quick" data-week-toggle-day="'+i+'" aria-expanded="'+expanded+'"><span><b>Snabbplanera</b> · '+(entry?(entry.exercises||[]).length+' övningar · '+sets+' set':'välj pass med ett tryck')+'</span><span aria-hidden="true">'+(expanded?'⌃':'⌄')+'</span></button>'
+  +'<div class="week-day-editor" '+(expanded?'':'hidden')+'><div class="week-planner-step"><div class="week-planner-step-head"><b>1 · VÄLJ PASS</b><span>Ett tryck räcker</span></div><div class="week-day-type-grid">'+typeButtons+'</div></div><div class="week-planner-step"><div class="week-planner-step-head"><b>2 · VÄLJ ÖVNINGAR</b><span>Tryck för på / av</span></div><div class="week-exercise-grid">'+exerciseButtons+'</div>'+(templateButtons?'<div class="week-day-template-chips">'+templateButtons+'</div>':'')+'</div><div class="week-planner-step"><div class="week-planner-step-head"><b>3 · FINJUSTERING</b><span>Valfritt</span></div><div class="week-day-builder-row"><button type="button" class="week-day-open-builder" data-week-edit="'+i+'">'+(entry?'Set, vikter & detaljer ↗':'Bygg ett eget pass ↗')+'</button><div class="week-day-tools"><button type="button" data-week-copy="'+i+'">'+(weekCopyFrom===i?'Avbryt kopiering':'Kopiera pass')+'</button><button type="button" class="week-day-clear" data-week-clear="'+i+'">'+(shared?'Ta bort passet':'Rensa dag')+'</button></div></div>'+copyDest+'</div></div></div>';
 }
 function loadWeekPlannerMonday(monday){weekPlannerMonday=monday;weekDraft=weekDraftFromMonday(monday);weekBase=deep(weekDraft);weekDraftDirty=false;weekTemplateId='';weekCopyFrom=-1;weekExpandedDay=-1;renderWeekPlanner();}
 function openWeekPlanner(){if(familySessionOpen||activeZen){toast('Avsluta det pågående passet först.');return;}loadWeekPlannerMonday(weekStart(selected));lockBuilderBackground();SurfaceMotion.showDialog($('week-planner'));}
@@ -1555,6 +1390,12 @@ function clearWeekPlanner(){
  var monday=weekPlannerMonday,before=deep(weekDraft),drafts=weekDraft.map(function(_,i){return deep(state.builderDrafts[weekKey(i,monday)]||null);});
  weekDraft=weekDraft.map(function(_,i){delete state.builderDrafts[weekKey(i,monday)];return null;});weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();
  offerUndo('Veckan rensades.',function(){undoWeekChange(monday,before,drafts);});
+}
+function saveWholeWeek(){
+ if(!weekDraft||!weekPlannerMonday)return;
+ if(!commitWeekDraft())return;
+ var savedMonday=weekPlannerMonday,today=dayISO(new Date());selected=today>=savedMonday&&today<=offset(savedMonday,6)?today:savedMonday;
+ persist();weekDraftDirty=false;render();SurfaceMotion.closeDialog($('week-planner'));weekDraft=null;toast('Hela vecka '+isoWeekNumber(savedMonday)+' sparades.');
 }
 function saveWeekTemplate(){
  if(!weekDraft)return;
@@ -2024,7 +1865,7 @@ function builderBetweenFieldsHtml(key,cfg){
  +'<label>Tid (sek)<input type="number" min="1" max="3600" step="1" inputmode="numeric" data-between-edit="'+key+':seconds" value="'+cfg.seconds+'"></label>'
  +'<label class="builder-between-name" '+(cfg.type==='custom'?'':'hidden')+'>Övning<input maxlength="80" data-between-edit="'+key+':name" value="'+clean(cfg.name)+'" placeholder="Exempelvis hopprep"></label></div>';
 }
-function builderBetweenOption(key,cfg){cfg=normalizeBetweenOption(cfg);return cfg.enabled?'<div class="builder-exercise-between"><h4>Mellan set</h4>'+builderBetweenFieldsHtml(key,cfg)+'</div>':'';}
+function builderBetweenOption(key,cfg){cfg=normalizeBetweenOption(cfg);return '<div class="builder-exercise-between"><div class="builder-session-option"><span><strong>Mellan set</strong><small>'+clean(betweenDescription(cfg))+'</small></span><button type="button" data-between-toggle="'+key+'" aria-pressed="'+cfg.enabled+'">'+(cfg.enabled?'På':'Av')+'</button></div>'+builderBetweenFieldsHtml(key,cfg)+'</div>';}
 function refreshBuilderSessionOptions(){
  if(!draft)return;
  var cfg=normalizeBetweenOption(draft.betweenExercises),timer=$('builder-pre-timer-toggle'),toggle=$('builder-between-toggle');
@@ -2056,7 +1897,7 @@ function toggleBuilderBetween(key){
  if(key!=='global'&&!ex)return;
  var cfg=normalizeBetweenOption(ex?ex.betweenSets:draft.betweenExercises);
  cfg.enabled=!cfg.enabled;cfg.type=cfg.enabled?(cfg.type==='none'?'rest':cfg.type):'none';
- if(ex){ex.betweenSets=cfg;if(cfg.enabled)focusBuilderCard(ex.id);}else draft.betweenExercises=cfg;
+ if(ex)ex.betweenSets=cfg;else draft.betweenExercises=cfg;
  renderBuilder();keepBuilderDraft();
 }
 
@@ -2087,18 +1928,18 @@ function renderBuilder(){
  refreshBuilderSessionOptions();
  renderBuilderTemplates();
  syncBuilderCardExpansion();
- $('type-pills').innerHTML=TYPES.map(function(t){return '<button type="button" class="pill'+(t===draft.type?' active':'')+'" data-tone="'+kindTone(t)+'" data-type="'+t+'" aria-pressed="'+(t===draft.type)+'">'+t+'</button>';}).join('');
+ $('type-pills').innerHTML=TYPES.map(function(t){return '<button type="button" class="pill'+(t===draft.type?' active':'')+'" data-type="'+t+'" aria-pressed="'+(t===draft.type)+'">'+t+'</button>';}).join('');
  $('build-date').value=draft.date;
  $('build-date-text').textContent=validDay(draft.date)?builderDateText(draft.date):'Välj datum';
  $('exercise-list').innerHTML=draft.exercises.length?draft.exercises.map(function(e,i){
   var timed=e.mode==='min',expanded=builderExpandedCardIds.has(String(e.id)),name=String(e.name||'').trim()||'Ny övning';
   return '<article class="exercise-card'+(expanded?'':' is-collapsed')+'" data-exercise="'+i+'"><div class="exercise-head">'
-  +'<button type="button" class="builder-card-toggle" data-toggle-exercise="'+i+'" aria-expanded="'+expanded+'" aria-controls="builder-exercise-body-'+i+'" aria-label="'+(expanded?'Fäll ihop ':'Visa set för ')+clean(name)+'"><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="builder-card-title"><strong>'+clean(name)+'</strong><span class="builder-card-summary">'+clean(builderExerciseSummary(e))+'</span></span></button>'
-  +'<div class="builder-row-tools">'+(cleanExerciseName(e.name)?'<button type="button" class="icon-btn builder-row-history" data-exercise-history="'+i+'" aria-label="Visa utvecklingen för '+clean(name)+'" title="Tidigare pass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4M12 14v3M8.5 20.5h7M10 17h4"/></svg></button>':'')+'<button type="button" class="icon-btn builder-row-drag" data-drag-exercise="'+i+'" aria-label="Dra för att flytta övning '+(i+1)+'" title="Dra för att ändra ordning"><span class="drag-bars" aria-hidden="true"></span></button>'
-  +'<details class="builder-card-menu"><summary class="icon-btn i-more" aria-label="Fler åtgärder för '+clean(name)+'"></summary><div class="builder-card-menu-content">'+(timed?'':'<button type="button" data-between-toggle="'+i+'" aria-pressed="'+normalizeBetweenOption(e.betweenSets).enabled+'">'+(normalizeBetweenOption(e.betweenSets).enabled?'Ta bort vila mellan set':'Lägg till vila mellan set')+'</button>')+'<button type="button" data-copy-exercise="'+i+'">Duplicera övning</button><button type="button" class="builder-menu-delete" data-remove-exercise="'+i+'" '+(draft.exercises.length<=1?'disabled':'')+'>Ta bort övning</button></div></details></div></div>'
-  +'<div class="builder-card-body" id="builder-exercise-body-'+i+'" '+(expanded?'':'hidden')+'><div class="exercise-fields'+(showsTimeChoice(draft.type,e)?'':' is-name-only')+'">'+builderExerciseNameMarkup(e,i)+(!showsTimeChoice(draft.type,e)?'':'<div class="metric-pills"><button type="button" class="pill'+(!timed?' active':'')+'" data-mode="'+i+':kg" aria-pressed="'+(!timed)+'">kg × reps</button><button type="button" class="pill'+(timed?' active':'')+'" data-mode="'+i+':min" aria-pressed="'+timed+'">Tid</button></div>')+'</div>'+(e.suggestedReps?'<p class="builder-suggestion">Förslag: '+clean(e.suggestedReps)+' reps per set. Anpassa reps, vikt och vila efter dig.</p>':'')+'<div class="set-header"><span>Set</span><span>'+(timed?'Minuter':'Kg')+'</span><span>'+(timed?'Mål':'Reps')+'</span><span></span></div>'+
-  e.sets.map(function(s,j){return '<div class="set-row"><span class="set-number">'+(j+1)+'</span><input type="number" inputmode="decimal" min="0" max="999" step="'+(timed?'0.5':'0.5')+'" aria-label="Set '+(j+1)+' '+(timed?'tid i minuter':'vikt i kg')+'" data-set="'+i+':'+j+':'+(timed?'minutes':'weight')+'" value="'+((timed?s.minutes:s.weight)??'')+'" placeholder="–"><input type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="Set '+(j+1)+' '+(timed?'valfria minuter eller mål':'repetitioner')+'" data-set="'+i+':'+j+':reps" value="'+(s.reps||'')+'" placeholder="–"><button type="button" class="icon-btn i-close remove-set" data-remove-set="'+i+':'+j+'" aria-label="Ta bort set '+(j+1)+'" '+(e.sets.length<=1?'disabled':'')+'></button></div>';}).join('')+
- '<div class="exercise-foot"><button type="button" class="secondary" data-add-set="'+i+'">＋ Lägg till set</button></div>'+(timed?'':builderBetweenOption(String(i),e.betweenSets))+'</div></article>';
+  +'<button type="button" class="builder-card-toggle" data-toggle-exercise="'+i+'" aria-expanded="'+expanded+'" aria-controls="builder-exercise-body-'+i+'" aria-label="'+(expanded?'Fäll ihop ':'Visa set för ')+clean(name)+'"><span class="builder-card-chevron" aria-hidden="true">›</span><span class="builder-card-title"><small>ÖVNING '+pad(i+1)+'</small><strong>'+clean(name)+'</strong><span class="builder-card-summary">'+clean(builderExerciseSummary(e))+'</span></span></button>'
+  +'<div class="builder-row-tools">'+(cleanExerciseName(e.name)?'<button type="button" class="builder-row-history" data-exercise-history="'+i+'" aria-label="Visa utvecklingen för '+clean(name)+'" title="Tidigare pass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4M12 14v3M8.5 20.5h7M10 17h4"/></svg></button>':'')+'<button type="button" class="builder-row-drag" data-drag-exercise="'+i+'" aria-label="Dra för att flytta övning '+(i+1)+'" title="Dra för att ändra ordning"><span class="builder-drag-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
+  +'<details class="builder-card-menu"><summary aria-label="Fler åtgärder för '+clean(name)+'">⋯</summary><div class="builder-card-menu-content"><button type="button" data-copy-exercise="'+i+'">Duplicera övning</button><button type="button" class="builder-menu-delete" data-remove-exercise="'+i+'" '+(draft.exercises.length<=1?'disabled':'')+'>Ta bort övning</button></div></details></div></div>'
+  +'<div class="builder-card-body" id="builder-exercise-body-'+i+'" '+(expanded?'':'hidden')+'><div class="exercise-fields'+(showsTimeChoice(draft.type,e)?'':' is-name-only')+'">'+builderExerciseNameMarkup(e,i)+(!showsTimeChoice(draft.type,e)?'':'<div class="metric-pills"><button type="button" class="pill'+(!timed?' active':'')+'" data-mode="'+i+':kg" aria-pressed="'+(!timed)+'">kg × reps</button><button type="button" class="pill'+(timed?' active':'')+'" data-mode="'+i+':min" aria-pressed="'+timed+'">Tid</button></div>')+'</div>'+(e.suggestedReps?'<p class="builder-suggestion">Förslag: '+clean(e.suggestedReps)+' reps per set. Anpassa reps, vikt och vila efter dig.</p>':'')+'<div class="set-header"><span>SET</span><span>'+(timed?'TID (MIN)':'VIKT (KG)')+'</span><span>'+(timed?'MÅL / VALFRITT':'REPS')+'</span><span></span></div>'+
+  e.sets.map(function(s,j){return '<div class="set-row"><span class="set-number">'+pad(j+1)+'</span><input type="number" inputmode="decimal" min="0" max="999" step="'+(timed?'0.5':'0.5')+'" aria-label="Set '+(j+1)+' '+(timed?'tid i minuter':'vikt i kg')+'" data-set="'+i+':'+j+':'+(timed?'minutes':'weight')+'" value="'+((timed?s.minutes:s.weight)??'')+'"><input type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="Set '+(j+1)+' '+(timed?'valfria minuter eller mål':'repetitioner')+'" data-set="'+i+':'+j+':reps" value="'+(s.reps||'')+'" placeholder="'+(timed?'Valfritt':'Reps')+'"><button type="button" class="remove-set" data-remove-set="'+i+':'+j+'" aria-label="Ta bort set '+(j+1)+'" '+(e.sets.length<=1?'disabled':'')+'>×</button></div>';}).join('')+
+ '<div class="exercise-foot"><button type="button" class="mini" data-add-set="'+i+'">＋ Lägg till set</button><span>'+e.sets.length+' set · '+(timed?'tid':'vikt')+'</span></div>'+(timed?'':builderBetweenOption(String(i),e.betweenSets))+'</div></article>';
  }).join(''):'<div class="builder-empty">Lägg till en övning eller välj ett mallpass.</div>';
 }
 function keepBuilderDraft(){
@@ -2141,7 +1982,7 @@ function openPlanPreview(startAfter){
  $('plan-preview-meta').textContent=pretty(draft.date)+' · '+draft.type;
  var sets=0,minutes=0;draft.exercises.forEach(function(ex){sets+=ex.sets.length;if(ex.mode==='min')ex.sets.forEach(function(set){minutes+=Number(set.minutes)||0;});});
  $('plan-preview-summary').innerHTML='<span>'+draft.exercises.length+' övningar</span><span>'+sets+' set</span>'+(minutes?'<span>'+minutes.toLocaleString('sv-SE')+' min planerad tid</span>':'')+(draft.preTimerEnabled===false?'<span>5 s timer av</span>':'<span>5 s starttimer</span>')+(normalizeBetweenOption(draft.betweenExercises).enabled?'<span'+(normalizeBetweenOption(draft.betweenExercises).type==='rest'?' class="is-rest"':'')+'>Mellan övningar: '+clean(betweenDescription(draft.betweenExercises))+'</span>':'');
- $('plan-preview-list').innerHTML=draft.exercises.map(function(ex,index){return '<li class="plan-preview-exercise" data-preview-kind="'+(ex.mode==='min'?'cardio':'strength')+'"><div><h3>'+clean(ex.name)+'</h3><div class="log-sets-line">'+setsLineHtml({mode:ex.mode,sets:ex.sets.map(function(set){return Object.assign({},set,{done:true,skipped:false});})})+'</div>'+(normalizeBetweenOption(ex.betweenSets).enabled?'<div class="plan-preview-between'+(normalizeBetweenOption(ex.betweenSets).type==='rest'?' is-rest':'')+'">Mellan set: '+clean(betweenDescription(ex.betweenSets))+'</div>':'')+'</div></li>';}).join('');
+ $('plan-preview-list').innerHTML=draft.exercises.map(function(ex,index){return '<li class="plan-preview-exercise" data-preview-kind="'+(ex.mode==='min'?'cardio':'strength')+'"><span class="plan-preview-number">'+pad(index+1)+'</span><div><h3>'+clean(ex.name)+'</h3><div class="plan-preview-sets">'+ex.sets.map(function(set,i){return '<span><small>'+pad(i+1)+'</small>'+(ex.mode==='min'?(set.minutes==null?'–':Number(set.minutes).toLocaleString('sv-SE'))+' min':(set.weight==null?'–':Number(set.weight).toLocaleString('sv-SE'))+' kg × '+(set.reps||'–'))+'</span>';}).join('')+'</div>'+(normalizeBetweenOption(ex.betweenSets).enabled?'<div class="plan-preview-between'+(normalizeBetweenOption(ex.betweenSets).type==='rest'?' is-rest':'')+'">Mellan set: '+clean(betweenDescription(ex.betweenSets))+'</div>':'')+'</div></li>';}).join('');
  $('preview-save').textContent=builderWeekIndex>=0?'Spara i veckoplanen':'Spara pass';
  $('preview-start').hidden=builderWeekIndex>=0;
  $('preview-save').className=startAfter?'secondary':'primary';$('preview-start').className=startAfter?'primary':'secondary';
@@ -2613,28 +2454,28 @@ function renderHistoryEditor(){
  var canTemplate=!!saved&&(saved.exercises||[]).length>0&&!hasTemplateNamed(saved.name);
  $('log-edit-to-template').hidden=!canTemplate;$('log-edit-cancel').hidden=canTemplate;
  $('log-edit-date').value=w.date;syncDateDisplay('log-edit-date');
- $('log-type-pills').innerHTML=(w.type==='Övrigt'?TYPES.concat('Övrigt'):TYPES).map(function(t){return '<button type="button" class="pill'+(w.type===t?' active':'')+'" data-tone="'+(KIND_TONES[t]||'other')+'" data-log-type="'+t+'" aria-pressed="'+(w.type===t)+'">'+t+'</button>';}).join('');
+ $('log-type-pills').innerHTML=(w.type==='Övrigt'?TYPES.concat('Övrigt'):TYPES).map(function(t){return '<button type="button" class="pill'+(w.type===t?' active':'')+'" data-log-type="'+t+'" aria-pressed="'+(w.type===t)+'">'+t+'</button>';}).join('');
  $('log-edit-name').value=w.name||'';
  $('log-edit-minutes').value=w.minutes;
  $('log-edit-delete').hidden=!historyEditId;
- $('history-editor').querySelector('[data-action="log-save"]').textContent=historyEditId?'Spara ändringar':'Spara pass';
+ $('history-editor').querySelector('[data-action="log-save"]').textContent=historyEditId?'Spara ändringar ✓':'Spara pass ✓';
  $('log-edit-exercises').innerHTML=w.exercises.map(function(ex,i){
   var timed=ex.mode==='min',expanded=historyExpandedCardIds.has(String(ex.id)),name=String(ex.name||'').trim()||'Ny övning';
   var doneSets=ex.sets.filter(function(set){return set.done&&!set.skipped;}).length,pr=isWorkoutPr(ex,historyEditId);
   return '<article class="exercise-card log-editor-exercise'+(expanded?'':' is-collapsed')+'" data-log-exercise="'+i+'">'+
-   '<div class="exercise-head"><button type="button" class="builder-card-toggle" data-log-toggle="'+i+'" aria-expanded="'+expanded+'" aria-controls="log-card-body-'+i+'"><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span class="builder-card-title"><strong>'+clean(name)+(pr?' <span class="log-pr">Rekord</span>':'')+'</strong><small>'+doneSets+' av '+ex.sets.length+' set</small><span class="builder-card-summary log-sets-line">'+setsLineHtml(ex)+'</span></span></button><div class="log-editor-tools">'+
-   '<button type="button" class="icon-btn i-up" data-log-move="'+i+':-1" '+(i===0?'disabled':'')+' aria-label="Flytta övning upp"></button>'+
-   '<button type="button" class="icon-btn i-down" data-log-move="'+i+':1" '+(i===w.exercises.length-1?'disabled':'')+' aria-label="Flytta övning ned"></button>'+
-   '<details class="builder-card-menu"><summary class="icon-btn i-more" aria-label="Fler åtgärder för '+clean(name)+'"></summary><div class="builder-card-menu-content"><button type="button" data-log-remove-ex="'+i+'">Ta bort övning</button></div></details></div></div>'+
+   '<div class="exercise-head"><button type="button" class="builder-card-toggle" data-log-toggle="'+i+'" aria-expanded="'+expanded+'" aria-controls="log-card-body-'+i+'"><span class="builder-card-chevron" aria-hidden="true">›</span><span class="builder-card-title"><small>ÖVNING '+pad(i+1)+' · '+doneSets+'/'+ex.sets.length+' SET'+(pr?' <span class="log-pr">PR</span>':'')+'</small><strong>'+clean(name)+'</strong><span class="builder-card-summary log-sets-line">'+setsLineHtml(ex)+'</span></span></button><div class="log-editor-tools">'+
+   '<button type="button" class="mini" data-log-move="'+i+':-1" '+(i===0?'disabled':'')+' aria-label="Flytta övning upp">↑</button>'+
+   '<button type="button" class="mini" data-log-move="'+i+':1" '+(i===w.exercises.length-1?'disabled':'')+' aria-label="Flytta övning ned">↓</button>'+
+   '<details class="builder-card-menu"><summary aria-label="Fler åtgärder för '+clean(name)+'">⋯</summary><div class="builder-card-menu-content"><button type="button" data-log-remove-ex="'+i+'">Ta bort övning</button></div></details></div></div>'+
    '<div class="builder-card-body" id="log-card-body-'+i+'" '+(expanded?'':'hidden')+'><div class="exercise-fields'+(showsTimeChoice(w.type,ex)?'':' is-name-only')+'"><label class="field"><span class="set-label">Övning</span><input data-log-name="'+i+'" maxlength="90" placeholder="Övningsnamn" aria-label="Övning '+(i+1)+'" value="'+clean(ex.name)+'"></label>'+
    (!showsTimeChoice(w.type,ex)?'':'<label class="field"><span class="set-label">Mätning</span><select data-log-mode="'+i+'" aria-label="Mätning övning '+(i+1)+'"><option value="kg" '+(!timed?'selected':'')+'>kg × reps</option><option value="min" '+(timed?'selected':'')+'>Minuter</option></select></label>')+'</div>'+
-   '<div class="log-editor-set-head"><span>Set</span><span>'+(timed?'Minuter':'Kg')+'</span><span>Reps</span><span>Klart</span><span></span></div>'+
+   '<div class="log-editor-set-head"><span>#</span><span>'+(timed?'TID (MIN)':'VIKT (KG)')+'</span><span>'+(timed?'REPS (VALFRITT)':'REPS')+'</span><span>KLART</span><span></span></div>'+
    ex.sets.map(function(set,j){return '<div class="log-editor-set-row" data-log-set-row="'+i+':'+j+'"><span class="set-number">'+(j+1)+'</span>'+
     '<input type="number" min="0" max="9999" step="0.5" inputmode="decimal" data-log-set="'+i+':'+j+':'+(timed?'minutes':'weight')+'" value="'+((timed?set.minutes:set.weight)??'')+'" aria-label="'+(timed?'Minuter':'Vikt')+' set '+(j+1)+'">'+
     '<input type="number" min="0" max="9999" step="1" inputmode="numeric" data-log-set="'+i+':'+j+':reps" value="'+(set.reps??'')+'" aria-label="Reps set '+(j+1)+'">'+
     '<input type="checkbox" data-log-done="'+i+':'+j+'" '+(set.done&&!set.skipped?'checked':'')+' aria-label="Set '+(j+1)+' genomfört">'+
-    '<button type="button" class="icon-btn i-close" data-log-remove-set="'+i+':'+j+'" aria-label="Ta bort set '+(j+1)+'"></button></div>';}).join('')+
-   '<button type="button" class="secondary log-editor-add-set" data-log-add-set="'+i+'">＋ Lägg till set</button></div></article>';
+    '<button type="button" class="mini" data-log-remove-set="'+i+':'+j+'" aria-label="Ta bort set '+(j+1)+'">×</button></div>';}).join('')+
+   '<button type="button" class="mini log-editor-add-set" data-log-add-set="'+i+'">＋ Lägg till set</button></div></article>';
  }).join('')||'<p class="log-editor-empty">'+(w.timeOnly?'Endast tid loggad. Lägg till övningar om du vill.':'Lägg till minst en övning.')+'</p>';
  renderLiveLog();storeLiveLog();
 }
@@ -2735,10 +2576,11 @@ function renderLiveLog(){
   paintLiveLog();
  }else delete editor.dataset.live;
  $('log-edit-minutes').disabled=!!liveLog;
- if(isNew)editor.querySelector('[data-action="log-save"]').textContent=liveLog?'Avsluta pass':'Spara pass';
+ if(isNew)editor.querySelector('[data-action="log-save"]').textContent=liveLog?'Avsluta pass ✓':'Spara pass ✓';
  if(liveLog&&historyEditDraft){var total=0,done=0;historyEditDraft.exercises.forEach(function(ex){ex.sets.forEach(function(set){total++;if(set.done&&!set.skipped&&setHasValue(ex,set))done++;});});$('log-live-sets').textContent=done+'/'+total+' set';}
  var saved=historyEditId?state.history.find(function(h){return String(h.id)===String(historyEditId);}):null;
- $('history-editor-title').textContent=saved?(String(saved.name||'').trim()||saved.type):liveLog?(liveLog.running?'Passet pågår':'Passet är pausat'):'Logga nytt pass';
+ $('history-editor-eyebrow').textContent=liveLog?(liveLog.running?'● LIVE · PASSET PÅGÅR':'PAUSAT PASS · TRYCK PÅ TIDEN FÖR ATT FORTSÄTTA'):saved?'TRÄNINGSLOGG · '+pretty(saved.date).toUpperCase():'TRÄNINGSLOGG · INGEMAR';
+ $('history-editor-title').textContent=saved?(String(saved.name||'').trim()||saved.type):liveLog?'Pågående pass':'Logga nytt pass';
  scheduleLiveLogPaint();
 }
 function startLiveLog(){
@@ -3493,6 +3335,7 @@ document.addEventListener('click',function(event){
    case 'plan-week':openWeekPlanner();break;
    case 'close-week-planner':closeWeekPlanner();break;
    case 'current-week':currentWeekPlanner();break;
+   case 'save-week':saveWholeWeek();break;
    case 'clear-week':clearWeekPlanner();break;
    case 'save-week-template':saveWeekTemplate();break;
    case 'apply-week-template':applyWeekTemplate();break;
