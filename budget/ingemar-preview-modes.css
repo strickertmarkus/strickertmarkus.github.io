@@ -11,18 +11,18 @@ body[data-mode-open="true"]{overflow:hidden;touch-action:pan-y}
 .mode-topbar .back{border:1px solid #ffffff24;background:#ffffff08;color:#e9dce5;padding:11px 14px;border-radius:13px;font-size:12px;font-weight:700;min-height:43px;flex:none}
 .mode-topbar .back:hover{border-color:var(--mode-accent)}
 .mode-topbar .mode-identity{display:flex;flex-direction:column;text-align:center;flex:1;gap:5px}
-.mode-identity small{font-size:9px;font-weight:800;letter-spacing:.18em;color:var(--mode-accent)}
+.mode-identity small{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--mode-accent)}
 .mode-identity strong{font-size:14px;letter-spacing:.015em;font-weight:650}
-.mode-topbar .mode-status{font-size:10px;letter-spacing:.08em;color:#b7a4b1;text-transform:uppercase;min-width:72px;text-align:right}
+.mode-topbar .mode-status{font-size:11px;letter-spacing:.08em;color:#b7a4b1;text-transform:uppercase;min-width:72px;text-align:right}
 .mode-progress{height:4px;border-radius:100px;background:#ffffff16;overflow:hidden}
 .mode-progress >div{height:100%;width:0;background:linear-gradient(90deg,var(--mode-accent),#f9f0f1);transition:width .25s}
 .mode-exercise-card{border:1px solid #ffffff1b;border-radius:17px;background:linear-gradient(145deg,#ffffff09,#ffffff02);padding:13px;box-shadow:0 12px 38px #0002}
 .mode-exercise-card.is-current{border-color:var(--mode-border);background:linear-gradient(155deg,var(--mode-accent-soft),#ffffff04)}
 .mode-exercise-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:11px}
 .mode-exercise-head strong{font-size:13px;font-weight:650;overflow-wrap:anywhere}
-.mode-exercise-head small{font-size:10px;color:#afa0a8;white-space:nowrap}
+.mode-exercise-head small{font-size:11px;color:#afa0a8;white-space:nowrap}
 .mode-set-header,.mode-set-row{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 43px;gap:7px;align-items:center}
-.mode-set-header{font-size:9px;letter-spacing:.05em;color:#bda3af;text-align:center;margin-bottom:7px}
+.mode-set-header{font-size:11px;letter-spacing:.05em;color:#bda3af;text-align:center;margin-bottom:7px}
 .mode-set-row{padding:4px 0;border-radius:10px}
 .mode-set-row.is-current{background:var(--mode-accent-soft);box-shadow:inset 0 0 0 1px var(--mode-border)}
 .mode-set-row.is-complete{opacity:.8}
@@ -83,7 +83,7 @@ body[data-mode-open="true"]{overflow:hidden;touch-action:pan-y}
 .zen-focus-card:before,.zen-journey-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 83% 8%,rgba(var(--mode-accent-rgb),.09),transparent 33%)}
 .zen-focus-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,235px);gap:18px;align-items:center;padding:22px 22px 18px;text-align:left}
 .zen-focus-copy{position:relative;z-index:2;align-self:center}
-.zen-workout .zen-overline{color:var(--mode-accent);letter-spacing:.17em;font-size:9px;font-weight:800}
+.zen-workout .zen-overline{color:var(--mode-accent);letter-spacing:.17em;font-size:11px;font-weight:800}
 .zen-workout h1{margin:9px 0 7px;font-size:clamp(29px,4.3vw,43px);line-height:1.02;letter-spacing:-.055em;font-weight:430;color:#f4fbf5;text-shadow:0 0 28px rgba(var(--mode-accent-rgb),.12)}
 .zen-workout[data-kind="meditation"] h1{color:#fff9e9}
 .zen-workout .zen-description{margin:0;max-width:430px;font-size:12px;line-height:1.65;color:#b8cab9}
@@ -108,41 +108,41 @@ body[data-mode-open="true"]{overflow:hidden;touch-action:pan-y}
 .zen-workout .zen-step-marker{fill:#fffdf0;stroke:var(--mode-accent);stroke-width:.8;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px var(--mode-accent));transition:opacity .1s;will-change:transform}
 .zen-workout .zen-clock-wrap .zen-clock-inner{position:relative;z-index:3;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;width:72%;max-width:72%;text-align:center;line-height:1.04}
 .zen-workout .zen-clock-wrap strong{max-width:100%;font-size:clamp(33px,6vw,50px);font-weight:350;letter-spacing:-.065em;line-height:.96;font-variant-numeric:tabular-nums;white-space:nowrap}
-.zen-workout .zen-clock-wrap small{display:block;max-width:100%;font-size:clamp(7px,1.4vw,9px);line-height:1.22;letter-spacing:.08em;color:var(--mode-accent);font-weight:750;text-align:center;white-space:normal;overflow-wrap:anywhere}
+.zen-workout .zen-clock-wrap small{display:block;max-width:100%;font-size:clamp(11px,1.4vw,11px);line-height:1.22;letter-spacing:.08em;color:var(--mode-accent);font-weight:750;text-align:center;white-space:normal;overflow-wrap:anywhere}
 .zen-workout .zen-clock-wrap.is-paused .zen-clock-aura:before,.zen-workout .zen-clock-wrap.is-paused .zen-clock-aura:after{animation-play-state:paused}
-.zen-workout .zen-clock-wrap #zen-step-total{font-size:clamp(7px,1.4vw,8px);letter-spacing:.055em;color:#d5e5cd;opacity:.72}.zen-workout[data-kind="meditation"] .zen-clock-wrap #zen-step-total{color:#efe5ca}
-.zen-workout .zen-clock-wrap #zen-breath{margin-top:3px;font-size:clamp(7px,1.55vw,9px);text-shadow:0 0 12px rgba(var(--mode-accent-rgb),.35)}
+.zen-workout .zen-clock-wrap #zen-step-total{font-size:clamp(11px,1.4vw,11px);letter-spacing:.055em;color:#d5e5cd;opacity:.72}.zen-workout[data-kind="meditation"] .zen-clock-wrap #zen-step-total{color:#efe5ca}
+.zen-workout .zen-clock-wrap #zen-breath{margin-top:3px;font-size:clamp(11px,1.55vw,11px);text-shadow:0 0 12px rgba(var(--mode-accent-rgb),.35)}
 .zen-live-flow{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(80px,32%) 1fr;gap:7px;align-items:center;margin-top:-4px}
 .zen-live-flow span{height:1px;background:linear-gradient(90deg,transparent,rgba(var(--mode-accent-rgb),.22))}.zen-live-flow span:last-child{background:linear-gradient(90deg,rgba(var(--mode-accent-rgb),.22),transparent)}
 .zen-live-flow i{height:2px;border-radius:99px;background:var(--mode-accent);box-shadow:0 0 7px var(--mode-accent),0 0 18px rgba(var(--mode-accent-rgb),.35);transform-origin:center;will-change:transform,opacity}
 .zen-journey-card{padding:19px;text-align:left;display:flex;flex-direction:column}
 .zen-next-block{position:relative;padding:0 0 16px;border-bottom:1px solid rgba(var(--mode-accent-rgb),.13)}
-.zen-next-block small{display:block;color:var(--mode-accent);font-size:8px;font-weight:800;letter-spacing:.16em}.zen-next-block strong{display:block;margin:7px 0 5px;color:#edf4ec;font-size:16px;font-weight:560;letter-spacing:-.02em}.zen-workout[data-kind="meditation"] .zen-next-block strong{color:#fff5d9}.zen-next-block span{color:#7f9184;font-size:9px}.zen-workout[data-kind="meditation"] .zen-next-block span{color:#a9a087}
-.zen-workout .zen-stage{color:var(--mode-accent);font-size:8px;font-weight:750;letter-spacing:.11em;margin:14px 0 7px}
-.zen-workout .zen-total-time{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 5px;color:#a8b8a7;font-size:10px;font-variant-numeric:tabular-nums;letter-spacing:.045em}.zen-workout[data-kind="meditation"] .zen-total-time{color:#c8bea3}.zen-workout .zen-total-time #zen-total-percent{color:var(--mode-accent);font-weight:750}
+.zen-next-block small{display:block;color:var(--mode-accent);font-size:11px;font-weight:800;letter-spacing:.16em}.zen-next-block strong{display:block;margin:7px 0 5px;color:#edf4ec;font-size:16px;font-weight:560;letter-spacing:-.02em}.zen-workout[data-kind="meditation"] .zen-next-block strong{color:#fff5d9}.zen-next-block span{color:#7f9184;font-size:11px}.zen-workout[data-kind="meditation"] .zen-next-block span{color:#a9a087}
+.zen-workout .zen-stage{color:var(--mode-accent);font-size:11px;font-weight:750;letter-spacing:.11em;margin:14px 0 7px}
+.zen-workout .zen-total-time{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 5px;color:#a8b8a7;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.045em}.zen-workout[data-kind="meditation"] .zen-total-time{color:#c8bea3}.zen-workout .zen-total-time #zen-total-percent{color:var(--mode-accent);font-weight:750}
 .zen-workout .zen-progress{height:4px;margin:0 0 13px;background:#ffffff0d;box-shadow:0 0 13px rgba(var(--mode-accent-rgb),.08)}.zen-workout .zen-progress>div{background:linear-gradient(90deg,rgba(var(--mode-accent-rgb),.6),var(--mode-accent));box-shadow:0 0 8px var(--mode-glow);transition:none;will-change:width}
 .zen-workout .zen-stage-list{display:grid;gap:5px;margin:auto 0 0}
 .zen-workout .zen-stage-list button{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:34px;padding:6px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:#829087;text-align:left}
-.zen-workout .zen-stage-list button>span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid rgba(var(--mode-accent-rgb),.2);font-size:8px;color:#7d8c81}.zen-workout .zen-stage-list button>b{font-size:9px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zen-workout .zen-stage-list button>small{font-size:8px;color:#647068;font-variant-numeric:tabular-nums}
+.zen-workout .zen-stage-list button>span{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid rgba(var(--mode-accent-rgb),.2);font-size:11px;color:#7d8c81}.zen-workout .zen-stage-list button>b{font-size:11px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zen-workout .zen-stage-list button>small{font-size:11px;color:#647068;font-variant-numeric:tabular-nums}
 .zen-workout .zen-stage-list button[aria-current="step"]{border-color:rgba(var(--mode-accent-rgb),.28);background:rgba(var(--mode-accent-rgb),.07);color:#f0f7ef;box-shadow:inset 0 0 18px rgba(var(--mode-accent-rgb),.035)}.zen-workout[data-kind="meditation"] .zen-stage-list button[aria-current="step"]{color:#fff7e4}
 .zen-workout .zen-stage-list button[aria-current="step"]>span{border-color:rgba(var(--mode-accent-rgb),.58);color:var(--mode-accent);box-shadow:0 0 10px rgba(var(--mode-accent-rgb),.15)}.zen-workout .zen-stage-list button.is-done{opacity:.72}.zen-workout .zen-stage-list button.is-done>span{background:rgba(var(--mode-accent-rgb),.09);color:var(--mode-accent)}
 .zen-workout .zen-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;max-width:570px;margin:13px auto 0}.zen-workout .zen-controls button{min-height:48px;border-radius:14px}.zen-workout .zen-controls .primary{border:1px solid rgba(var(--mode-accent-rgb),.48);background:linear-gradient(115deg,var(--mode-accent),#eaf1c8);color:#15231a;box-shadow:0 9px 28px rgba(var(--mode-accent-rgb),.12),0 0 24px rgba(var(--mode-accent-rgb),.08),inset 0 1px 0 #ffffff50}.zen-workout[data-kind="meditation"] .zen-controls .primary{background:linear-gradient(115deg,#f0d17e,#fff0b6);color:#261f0d}.zen-workout .zen-controls .secondary{border-color:rgba(var(--mode-accent-rgb),.24);background:rgba(var(--mode-accent-rgb),.035);color:#c5d2c5}
-.zen-workout .zen-exit{display:block;margin:9px auto 0;font-size:10px;color:#839087}
+.zen-workout .zen-exit{display:block;margin:9px auto 0;font-size:11px;color:#839087}
 @media(max-width:900px){
- .mode-topbar{padding:11px 10px;gap:6px}.mode-topbar .back{padding:10px;font-size:11px;min-height:40px}.mode-topbar .mode-status{font-size:9px;min-width:58px}.mode-identity strong{font-size:12px}
+ .mode-topbar{padding:11px 10px;gap:6px}.mode-topbar .back{padding:10px;font-size:11px;min-height:40px}.mode-topbar .mode-status{font-size:11px;min-width:58px}.mode-identity strong{font-size:12px}
  .zen-layout{padding:8px 10px 20px}.zen-scenery{height:clamp(112px,19dvh,165px);border-radius:18px;margin-top:5px}
- .zen-workout .zen-workspace{margin-top:-28px}.zen-focus-grid{grid-template-columns:1fr;gap:8px}.zen-focus-card{grid-template-columns:minmax(0,1fr) minmax(142px,180px);gap:10px;padding:15px 13px 12px;border-radius:18px}.zen-workout h1{font-size:clamp(25px,8vw,34px);margin-top:7px}.zen-workout .zen-description{font-size:10px;line-height:1.5}
+ .zen-workout .zen-workspace{margin-top:-28px}.zen-focus-grid{grid-template-columns:1fr;gap:8px}.zen-focus-card{grid-template-columns:minmax(0,1fr) minmax(142px,180px);gap:10px;padding:15px 13px 12px;border-radius:18px}.zen-workout h1{font-size:clamp(25px,8vw,34px);margin-top:7px}.zen-workout .zen-description{font-size:11px;line-height:1.5}
  .zen-workout .zen-clock-wrap{--clock-size:clamp(142px,21dvh,176px)}.zen-workout .zen-clock-wrap strong{font-size:clamp(31px,9vw,40px)}.zen-live-flow{margin-top:-2px}
- .zen-journey-card{padding:12px 13px;border-radius:16px}.zen-next-block{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center;padding-bottom:9px}.zen-next-block small{font-size:7px}.zen-next-block strong{margin:0;font-size:12px}.zen-next-block span{font-size:8px;white-space:nowrap}
- .zen-workout .zen-stage{margin:10px 0 5px}.zen-workout .zen-progress{margin-bottom:8px}.zen-workout .zen-stage-list{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:4px}.zen-workout .zen-stage-list button{grid-template-columns:20px minmax(0,1fr);min-height:31px;padding:5px 6px}.zen-workout .zen-stage-list button>span{width:20px;height:20px}.zen-workout .zen-stage-list button>small{display:none}.zen-workout .zen-stage-list button>b{font-size:8px}
+ .zen-journey-card{padding:12px 13px;border-radius:16px}.zen-next-block{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center;padding-bottom:9px}.zen-next-block small{font-size:11px}.zen-next-block strong{margin:0;font-size:12px}.zen-next-block span{font-size:11px;white-space:nowrap}
+ .zen-workout .zen-stage{margin:10px 0 5px}.zen-workout .zen-progress{margin-bottom:8px}.zen-workout .zen-stage-list{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:4px}.zen-workout .zen-stage-list button{grid-template-columns:20px minmax(0,1fr);min-height:31px;padding:5px 6px}.zen-workout .zen-stage-list button>span{width:20px;height:20px}.zen-workout .zen-stage-list button>small{display:none}.zen-workout .zen-stage-list button>b{font-size:11px}
  .zen-workout .zen-controls{margin-top:9px}.zen-workout .zen-controls button{padding:10px 6px;font-size:11px;min-height:44px}
 }
 @media(max-width:430px){
- .zen-focus-card{grid-template-columns:minmax(0,1fr) 145px}.zen-workout .zen-clock-wrap{--clock-size:142px}.zen-workout h1{font-size:25px}.zen-workout .zen-description{font-size:9px}.zen-live-flow{grid-template-columns:1fr 76px 1fr}
+ .zen-focus-card{grid-template-columns:minmax(0,1fr) 145px}.zen-workout .zen-clock-wrap{--clock-size:142px}.zen-workout h1{font-size:25px}.zen-workout .zen-description{font-size:11px}.zen-live-flow{grid-template-columns:1fr 76px 1fr}
  .zen-workout .zen-stage-list{grid-template-columns:1fr 1fr}.zen-next-block strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media(max-width:360px){
- .mode-topbar .mode-status{min-width:43px;font-size:8px}.mode-identity small{font-size:8px}.zen-focus-card{grid-template-columns:1fr 128px;padding:12px 10px}.zen-workout .zen-clock-wrap{--clock-size:126px}.zen-workout .zen-clock-wrap strong{font-size:32px}.zen-workout .zen-clock-wrap small{font-size:7px}.zen-workout .zen-description{font-size:8px}.zen-workout .zen-controls{gap:6px}.mode-set-row,.mode-set-header{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 37px;gap:4px}
+ .mode-topbar .mode-status{min-width:43px;font-size:11px}.mode-identity small{font-size:11px}.zen-focus-card{grid-template-columns:1fr 128px;padding:12px 10px}.zen-workout .zen-clock-wrap{--clock-size:126px}.zen-workout .zen-clock-wrap strong{font-size:32px}.zen-workout .zen-clock-wrap small{font-size:11px}.zen-workout .zen-description{font-size:11px}.zen-workout .zen-controls{gap:6px}.mode-set-row,.mode-set-header{grid-template-columns:20px minmax(0,1fr) minmax(0,1fr) 37px;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){.mode-screen *,.mode-screen *::before,.mode-screen *::after{animation:none!important;transition:none!important}}
 @keyframes zenGlimmer{0%,100%{transform:translateX(-7%);opacity:.25}50%{transform:translateX(11%);opacity:.58}}
@@ -150,7 +150,6 @@ body[data-mode-open="true"]{overflow:hidden;touch-action:pan-y}
 @keyframes zenLeafFloat{0%,100%{transform:translate3d(0,0,0) rotate(24deg);opacity:.18}50%{transform:translate3d(16px,-24px,0) rotate(52deg);opacity:.48}}
 @keyframes zenWaterRipple{0%{transform:scale(.64);opacity:0}20%{opacity:.35}100%{transform:scale(1.18);opacity:0}}
 @keyframes zenOrbitRotate{to{transform:rotate(360deg)}}
-
 
 /* INGEMAR ZEN OBSERVATORY DASHBOARD
    Stretch and Meditation use the same information hierarchy as Training,
@@ -178,209 +177,8 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
   --zen-ink:#fff3ca;
 }
 .zen-view:not([hidden]){animation:zenOverviewEnter .46s cubic-bezier(.22,1,.36,1) both}
-.zen-view .eyebrow{color:var(--zen-accent)}
-.zen-view .section-head{border-bottom:1px solid rgba(var(--zen-accent-rgb),.11);padding-bottom:10px}
-.zen-view .section-head h2{color:#f2f5f1}
 .zen-view .hint{color:#9fa9a2}
-
-.zen-dashboard-hero{
-  min-height:380px;
-  display:grid;
-  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  align-items:center;
-  gap:28px;
-  position:relative;
-}
-.zen-dashboard-copy{position:relative;z-index:2}
-.zen-dashboard-copy h1{
-  margin:18px 0 15px;
-  max-width:560px;
-  font-size:clamp(38px,5.2vw,64px);
-  line-height:1.02;
-  letter-spacing:-.065em;
-  font-weight:390;
-}
-.zen-dashboard-copy h1 em{font-style:normal;color:var(--zen-accent);text-shadow:0 0 28px rgba(var(--zen-accent-rgb),.13)}
-.zen-dashboard-copy>p{max-width:480px;line-height:1.7;font-size:13px}
-.zen-dashboard-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:24px}
-.zen-theme-primary{
-  min-height:45px;
-  border:1px solid rgba(var(--zen-accent-rgb),.52);
-  border-radius:14px;
-  padding:12px 18px;
-  background:linear-gradient(120deg,rgba(var(--zen-accent-rgb),.95),rgba(var(--zen-accent-rgb),.67));
-  color:#09130d;
-  font-weight:800;
-  font-size:12px;
-  box-shadow:0 10px 34px rgba(var(--zen-accent-rgb),.13),inset 0 1px 0 #ffffff45;
-  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,filter .2s ease;
-}
-.zen-view[data-kind="meditation"] .zen-theme-primary{color:#211b0d}
-.zen-theme-primary:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 15px 40px rgba(var(--zen-accent-rgb),.19),inset 0 1px 0 #ffffff55}
-.zen-dashboard-note{color:#8e9992;font-size:10px;letter-spacing:.045em}
-
-.training-flow-visual{
-  --zen-accent:#cc4354;
-  --zen-accent-rgb:188,48,74;
-  --zen-soft:#d59ba8;
-  --zen-faint:#bc304a24;
-  --zen-border:#bc304a46;
-  --zen-ink:#ffe7ec;
-}
-.training-flow-visual .zen-flow-core strong{color:#fff2f5;text-shadow:0 0 25px rgba(188,48,74,.16)}
-.training-flow-visual .zen-flow-core span{color:#b7a0a7}
-
-.zen-flow-visual{
-  position:relative;
-  height:354px;
-  overflow:hidden;
-  isolation:isolate;
-  color:var(--zen-accent);
-  background:
-    radial-gradient(circle at 52% 49%,rgba(var(--zen-accent-rgb),.13),transparent 34%),
-    radial-gradient(ellipse at 52% 51%,rgba(var(--zen-accent-rgb),.08),transparent 68%);
-}
-.zen-flow-visual::before{
-  content:"";
-  position:absolute;
-  width:255px;height:255px;border-radius:50%;
-  left:50%;top:50%;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(var(--zen-accent-rgb),.12),transparent 69%);
-  filter:blur(3px);
-  animation:zenFlowBreath 7.5s ease-in-out infinite;
-}
-.zen-flow-visual::after{
-  content:"";
-  position:absolute;
-  inset:8% 3%;
-  background:linear-gradient(100deg,transparent 15%,rgba(var(--zen-accent-rgb),.035) 48%,transparent 74%);
-  transform:skewX(-11deg);
-  animation:zenFlowSheen 9s ease-in-out infinite;
-}
-.zen-flow-visual svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.zen-flow-axis,.zen-flow-ghost,.zen-flow-trace,.zen-flow-orbit{fill:none;vector-effect:non-scaling-stroke}
-.zen-flow-axis{stroke:rgba(var(--zen-accent-rgb),.11);stroke-width:1}
-.zen-flow-ghost{stroke:rgba(var(--zen-accent-rgb),.2);stroke-width:1.2}
-.zen-flow-trace{
-  stroke-width:2.1;
-  stroke-linecap:round;
-  stroke-dasharray:110 450;
-  animation:zenFlowSweep 5.8s linear infinite;
-}
-.zen-flow-orbit{stroke:rgba(var(--zen-accent-rgb),.2);stroke-width:1}
-.zen-flow-orbit-a{stroke-dasharray:2 9;animation:zenOrbitDash 25s linear infinite}
-.zen-flow-orbit-b{stroke-dasharray:1 11;animation:zenOrbitDash 35s linear infinite reverse}
-.zen-flow-core{
-  position:absolute;
-  z-index:3;
-  left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  width:min(270px,65%);
-  text-align:center;
-  padding:24px 20px 21px;
-}
-.zen-flow-core::before,.zen-flow-core::after{
-  content:"";
-  position:absolute;
-  left:15%;right:15%;
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(var(--zen-accent-rgb),.52),transparent);
-}
-.zen-flow-core::before{top:0}.zen-flow-core::after{bottom:0}
-.zen-flow-core small{display:block;font-size:9px;letter-spacing:.19em;color:var(--zen-accent);font-weight:800}
-.zen-flow-core strong{display:block;margin:12px 0 7px;font-size:clamp(25px,3.3vw,35px);letter-spacing:-.045em;font-weight:430;color:#f4f8f5;text-shadow:0 0 25px rgba(var(--zen-accent-rgb),.13)}
-.zen-flow-core span{font-size:10px;color:#a9b2ac}
-.zen-flow-particle{
-  position:absolute;z-index:4;width:5px;height:5px;border-radius:50%;
-  background:var(--zen-soft);
-  box-shadow:0 0 5px var(--zen-soft),0 0 16px rgba(var(--zen-accent-rgb),.72);
-}
-.zen-flow-particle.p1{left:18%;top:44%;animation:zenParticleA 8s ease-in-out infinite}
-.zen-flow-particle.p2{right:17%;top:34%;width:3px;height:3px;animation:zenParticleB 10s ease-in-out infinite}
-.zen-flow-particle.p3{right:29%;bottom:23%;width:4px;height:4px;animation:zenParticleA 12s ease-in-out infinite reverse}
-
-.zen-stats{margin-top:2px;margin-bottom:42px}
-.zen-stats .panel{
-  position:relative;
-  overflow:hidden;
-  border-color:rgba(var(--zen-accent-rgb),.12);
-  background:linear-gradient(155deg,rgba(var(--zen-accent-rgb),.042),rgba(255,255,255,.018));
-}
-.zen-stats .panel::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(var(--zen-accent-rgb),.5),transparent);
-  opacity:.65;
-}
-.zen-stats .stat strong{color:var(--zen-ink)}
-.zen-stats .stat strong small{color:var(--zen-accent)}
-.zen-stats .stat-label{color:#9da59f}
-
-.zen-choices .zen-choice{
-  min-height:142px;
-  border-color:rgba(var(--zen-accent-rgb),.18);
-  background:
-    radial-gradient(circle at 91% 8%,rgba(var(--zen-accent-rgb),.10),transparent 46%),
-    rgba(255,255,255,.025);
-}
-.zen-choices .zen-choice:hover{
-  border-color:rgba(var(--zen-accent-rgb),.55);
-  background:
-    radial-gradient(circle at 91% 8%,rgba(var(--zen-accent-rgb),.17),transparent 52%),
-    rgba(var(--zen-accent-rgb),.04);
-  box-shadow:0 15px 40px rgba(var(--zen-accent-rgb),.07);
-}
-.zen-choices .zen-choice .glyph{color:var(--zen-accent);text-shadow:0 0 14px rgba(var(--zen-accent-rgb),.36)}
-.zen-choices .zen-choice b{color:#f0f5f1}
-.zen-choice-flow{
-  position:absolute;left:13px;right:13px;bottom:10px;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(var(--zen-accent-rgb),.5),transparent);
-  transform:scaleX(.38);opacity:.35;
-  transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s ease;
-}
-.zen-choice:hover .zen-choice-flow{transform:scaleX(1);opacity:.8}
-
-.zen-week .zen-day{
-  border-color:rgba(var(--zen-accent-rgb),.10);
-  background:rgba(255,255,255,.022);
-  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease,box-shadow .2s ease;
-}
-.zen-week .zen-day.is-planned{
-  border-color:rgba(var(--zen-accent-rgb),.34);
-  background:linear-gradient(160deg,rgba(var(--zen-accent-rgb),.085),rgba(255,255,255,.018));
-}
-.zen-week .zen-day.is-planned:hover{transform:translateY(-2px);border-color:rgba(var(--zen-accent-rgb),.62);box-shadow:0 8px 25px rgba(var(--zen-accent-rgb),.08)}
-.zen-week .zen-day.today{box-shadow:inset 0 0 0 1px rgba(var(--zen-accent-rgb),.55),0 0 22px rgba(var(--zen-accent-rgb),.07)}
-.zen-week .zen-day span{color:var(--zen-accent)}
-.zen-week .zen-day:disabled span{color:#68716c}
-.zen-week .zen-day:disabled{opacity:.58;cursor:default}
-
-.zen-chart-panel{
-  position:relative;
-  overflow:hidden;
-  border-color:rgba(var(--zen-accent-rgb),.16);
-  background:
-    radial-gradient(ellipse at 50% 110%,rgba(var(--zen-accent-rgb),.09),transparent 62%),
-    linear-gradient(165deg,rgba(var(--zen-accent-rgb),.035),rgba(255,255,255,.015));
-}
-.zen-chart-panel::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(14.285% - 1px),rgba(var(--zen-accent-rgb),.035) 14.285%);
-  mask-image:linear-gradient(to bottom,transparent 10%,#000 45%,#000 90%,transparent);
-}
-.zen-chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;position:relative;z-index:1}
-.zen-chart-head strong{display:block;margin-top:8px;font-size:27px;font-weight:430;letter-spacing:-.04em;color:var(--zen-ink)}
-.zen-chart-head>span{font-size:10px;color:#8d9891}
 .zen-bars{position:relative;z-index:1;margin-top:10px;border-bottom:1px solid rgba(var(--zen-accent-rgb),.12)}
-
-.zen-history .zen-history-row{
-  position:relative;
-  border-color:rgba(var(--zen-accent-rgb),.11);
-  background:linear-gradient(140deg,rgba(var(--zen-accent-rgb),.035),rgba(255,255,255,.018));
-}
-.zen-history .zen-history-row::before{
-  content:"";position:absolute;left:0;top:25%;bottom:25%;width:1px;background:var(--zen-accent);box-shadow:0 0 10px rgba(var(--zen-accent-rgb),.45)
-}
-.zen-history .metric{color:var(--zen-accent)}
 
 .zen-workout .secondary,
 .zen-workout .ghost{
@@ -402,123 +200,26 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-workout .zen-exit{color:color-mix(in srgb,var(--mode-accent) 55%,#aab4ad)}
 
 @media(max-width:740px){
-  .zen-dashboard-hero{grid-template-columns:1fr;min-height:0;gap:2px}
-  .zen-dashboard-copy{padding-top:16px}
-  .zen-dashboard-copy h1{font-size:42px;margin:15px 0 11px}
-  .zen-dashboard-actions{margin-top:17px}
-  .zen-flow-visual{height:245px;margin:4px -5px 0}
-  .training-flow-visual{max-width:100%;margin:4px 0 0}
-  .zen-flow-core{width:68%;padding:19px 12px 17px}
-  .zen-flow-core strong{font-size:25px}
-  .zen-stats{grid-template-columns:1fr 1fr;margin-top:5px;margin-bottom:33px}
-  .zen-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-  .zen-choices .zen-choice{min-height:124px;padding:12px}
-  .zen-choices .zen-choice b{font-size:15px}
-  .zen-choices .zen-choice small{font-size:9px;line-height:1.35}
-  .zen-chart-head{align-items:flex-start;flex-direction:column;gap:4px}
   .zen-bars{height:150px}
 }
-@media(max-width:390px){
-  .zen-dashboard-copy h1{font-size:38px}
-  .zen-dashboard-note{width:100%}
-  .zen-flow-visual{height:225px}
-  .training-flow-visual{max-width:100%;margin-left:0;margin-right:0}
-  .zen-flow-core{width:75%}
-  .zen-week{gap:3px}
-  .zen-week .zen-day{padding:8px 2px}
-  .zen-week .zen-day span{font-size:8px}
-}
 @media(prefers-reduced-motion:reduce){
-  .zen-view:not([hidden]),.zen-flow-visual::before,.zen-flow-visual::after,.zen-flow-trace,.zen-flow-orbit,.zen-flow-particle{animation:none!important}
+  .zen-view:not([hidden]){animation:none!important}
 }
 
 @keyframes zenOverviewEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes zenFlowBreath{50%{transform:translate(-50%,-50%) scale(1.1);opacity:.68}}
-@keyframes zenFlowSheen{0%,100%{transform:translateX(-10%) skewX(-11deg);opacity:.2}50%{transform:translateX(12%) skewX(-11deg);opacity:.7}}
-@keyframes zenFlowSweep{to{stroke-dashoffset:-560}}
-@keyframes zenOrbitDash{to{stroke-dashoffset:-90}}
-@keyframes zenParticleA{0%,100%{transform:translate(0,0);opacity:.25}50%{transform:translate(24px,-14px);opacity:1}}
-@keyframes zenParticleB{0%,100%{transform:translate(0,0);opacity:.35}50%{transform:translate(-30px,17px);opacity:.9}}
-
-
-/* INGEMAR PUSH PULL ANALYTICS
-   Pulse Observatory telemetry: depth, soft areas, glowing nodes and a persistent selected-week readout. */
-.pp-section-head{align-items:flex-end}
-.pp-section-head>div .eyebrow{margin-bottom:7px}
-.pp-analytics{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;margin-bottom:40px}
-.pp-analytics .panel{min-width:0;border-color:#ffffff18;background:radial-gradient(circle at 84% -8%,#ad41590d,transparent 36%),linear-gradient(158deg,#171b278f,#10151e94);box-shadow:inset 0 1px 0 #ffffff07}
-.pp-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:7px}
-.pp-panel-head h3{margin:5px 0 0;font-size:24px;font-weight:520;letter-spacing:-.045em}
-.pp-kicker{font-size:9px;letter-spacing:.17em;font-weight:800;color:#9ba8b8}
-.pp-legend{display:flex;align-items:center;gap:13px;padding-top:5px;color:#9ea7b2;font-size:10px}
-.pp-legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}.pp-legend i{width:17px;height:2px;border-radius:99px;display:inline-block}
-.pp-legend .push i{background:#c05263;box-shadow:0 0 10px #a8324777}.pp-legend .pull i{background:#94e8eb;box-shadow:0 0 10px #70dfe477}.pp-legend .legs i{background:#86e0a0;box-shadow:0 0 10px #86e0a077}.pp-legend .vol i{background:#b79cff;box-shadow:0 0 10px #b79cff77}
-.pp-chart-shell{position:relative;isolation:isolate;margin:5px 0 2px;border-top:1px solid #ffffff0b;border-bottom:1px solid #ffffff0b;background:radial-gradient(ellipse at 82% 12%,#ad41590d,transparent 35%),linear-gradient(180deg,#0a1017a8,#0e141da6);overflow:hidden}
-.pp-chart-shell:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),#ffffff045 12.5%);mask-image:linear-gradient(to bottom,transparent 3%,#000 25%,#000 88%,transparent)}
-.pp-chart-shell:after{content:"";position:absolute;right:-16%;top:-56%;width:55%;height:92%;z-index:0;border:1px solid #ad41590d;border-radius:50%;box-shadow:0 0 60px #ad415907;pointer-events:none}
-.pp-chart{position:relative;z-index:1;width:100%;height:220px;margin:0;overflow:hidden}.pp-chart-canvas-glow{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;user-select:none}.pp-chart svg{position:relative;z-index:2;display:block;width:100%;height:100%;overflow:visible}
-.pp-chart-point{cursor:pointer;outline:none}.pp-chart-point .pp-guide{stroke:#d1d9e24a;stroke-width:1;stroke-dasharray:3 5;vector-effect:non-scaling-stroke;opacity:0;pointer-events:none}.pp-chart-point .pp-selector-halo,.pp-chart-point .pp-selector-core{opacity:0;pointer-events:none}.pp-chart-point .pp-selector-halo{fill:#d95b651c;stroke:#d95b655c;stroke-width:1;filter:drop-shadow(0 0 6px #d95b6580)}.pp-chart-point .pp-selector-halo.pull,.pp-chart-point.pull .pp-selector-halo{fill:#94e8eb18;stroke:#94e8eb62;filter:drop-shadow(0 0 6px #78e4e980)}.pp-chart-point .pp-selector-halo.legs{fill:#86e0a018;stroke:#86e0a062;filter:drop-shadow(0 0 6px #86e0a080)}.pp-chart-point .pp-selector-halo.vol{fill:#b79cff18;stroke:#b79cff62;filter:drop-shadow(0 0 6px #b79cff80)}.pp-chart-point .pp-selector-halo.cardio{fill:#f7a05e18;stroke:#f7a05e62;filter:drop-shadow(0 0 6px #f7a05e80)}.pp-chart-point .pp-selector-core{fill:#fff;filter:drop-shadow(0 0 6px #fff8)}
-.pp-chart-point[aria-pressed="true"] .pp-guide,.pp-chart-point:focus-visible .pp-guide,.pp-chart-point[aria-pressed="true"] .pp-selector-halo,.pp-chart-point[aria-pressed="true"] .pp-selector-core,.pp-chart-point:focus-visible .pp-selector-halo,.pp-chart-point:focus-visible .pp-selector-core{opacity:1}
-.pp-chart-point .pp-hit{cursor:pointer;pointer-events:all}.pp-chart-point:focus-visible .pp-hit{stroke:#94e8eb80;stroke-width:1;vector-effect:non-scaling-stroke}
-.pp-chart-inspect-row{position:relative;z-index:2;display:flex;align-items:center;min-height:26px;margin:7px 0 4px;padding:2px 0 2px 10px;border-left:2px solid #d95b6580;color:#bdc5d0;font-size:11px;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;transition:color .22s ease}.pp-chart-inspect-row:empty{display:none}
-.pp-grid-line{stroke:#ffffff0e;stroke-width:1;vector-effect:non-scaling-stroke}.pp-axis-label,.pp-y-label{fill:#667382;font:9px Inter,system-ui,sans-serif}.pp-y-label{font-size:9px}
-.pp-area{pointer-events:none;opacity:.88}.pp-area.comparison{opacity:.48}
-.pp-line{fill:none;stroke-width:2.45;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor)}.pp-line.push{stroke:#d95b65;color:#d95b65}.pp-line.pull{stroke:#94e8eb;color:#94e8eb}.pp-line.legs{stroke:#86e0a0;color:#86e0a0}.pp-line.vol{stroke:#b79cff;color:#b79cff}.pp-line.cardio{stroke:#f7a05e;color:#f7a05e}.pp-line.primary{stroke-width:2.9;opacity:1}.pp-line.comparison{stroke-width:1.9;opacity:.56;filter:drop-shadow(0 0 4px currentColor)}
-.pp-node-halo{fill:none;stroke-width:1;opacity:.12;vector-effect:non-scaling-stroke;pointer-events:none}.pp-node-halo.push{stroke:#d95b65}.pp-node-halo.pull{stroke:#94e8eb}.pp-node-halo.legs{stroke:#86e0a0}.pp-node-halo.vol{stroke:#b79cff}.pp-node-halo.cardio{stroke:#f7a05e}.pp-node-halo.comparison{opacity:.06}
-.pp-dot{stroke-width:1.35;vector-effect:non-scaling-stroke}.pp-dot.push{fill:#e47d83;stroke:#c05263;filter:drop-shadow(0 0 5px #d95b658a)}.pp-dot.pull{fill:#d5fcff;stroke:#7bdddf;filter:drop-shadow(0 0 5px #63d7dc8a)}.pp-dot.primary{opacity:1}.pp-dot.comparison{opacity:.68;filter:none}.pp-dot-core{pointer-events:none;fill:#fdfaff}.pp-dot-core.pull{fill:#f4ffff}.pp-dot.legs{fill:#d5f7df;stroke:#6fca8a;filter:drop-shadow(0 0 5px #86e0a08a)}.pp-dot.vol{fill:#e6dcff;stroke:#9f83ee;filter:drop-shadow(0 0 5px #b79cff8a)}.pp-dot.cardio{fill:#ffe0c2;stroke:#e08c4b;filter:drop-shadow(0 0 5px #f7a05e8a)}.pp-dot-core.comparison{opacity:.8}
-
-.pp-balance-track{position:relative;height:5px;margin:9px 0 5px;border-radius:9px;overflow:hidden;background:#94e8eb45}.pp-balance-track span{display:block;height:100%;background:linear-gradient(90deg,#ad4258,#c96f80);box-shadow:0 0 8px #9d344c5c;transition:width .35s cubic-bezier(.22,1,.36,1)}.pp-balance-track i{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#fff9}.pp-balance-caption{display:block!important;white-space:nowrap}
-
-
-
-
-@media(max-width:900px){.pp-analytics{grid-template-columns:1fr}}
-@media(max-width:740px){.pp-section-head{align-items:flex-start}.pp-analytics{gap:10px;margin-bottom:33px}.pp-analytics .panel{padding:14px 10px}.pp-panel-head h3{font-size:20px}.pp-chart{height:190px}.pp-chart-inspect-row{font-size:10px}.pp-balance-caption{font-size:10px!important}}
-@media(max-width:390px){.pp-panel-head{gap:8px}.pp-legend{gap:8px}.pp-chart{height:183px}.pp-axis-label{font-size:9px}.pp-y-label{font-size:9px}}
-
-@media(min-width:761px){.pp-chart-canvas-glow{display:none}}
-
-@keyframes ppSummaryFlash{0%{background-color:transparent}35%{background-color:#d95b651a}100%{background-color:transparent}}
-@keyframes ppSummaryFlashCyan{0%{background-color:transparent}35%{background-color:#94e8eb16}100%{background-color:transparent}}
-.pp-summary-pulse{animation:ppSummaryFlash .48s ease-out}.pp-split-item.pull.pp-summary-pulse{animation-name:ppSummaryFlashCyan}
-@media(max-width:760px){.pp-line{filter:none}.pp-chart-canvas-glow{display:block}}
-@media(prefers-reduced-motion:reduce){.pp-summary-pulse{animation:none}}
 
 /* Zen pass library, date-specific weekly plans, and editable training history. */
-.zen-section-head{align-items:center;gap:12px}
-.zen-section-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;min-width:0}
-.zen-inline-action,.zen-week-arrow{border:1px solid var(--zen-border,#9fe0ad46);border-radius:999px;background:rgba(var(--zen-accent-rgb,159,224,173),.055);color:var(--zen-accent,#9fe0ad);font:700 11px Inter,system-ui,sans-serif;padding:9px 13px;min-height:35px;white-space:nowrap;transition:border-color .2s,background .2s,box-shadow .2s}
-.zen-inline-action:hover,.zen-week-arrow:hover{border-color:var(--zen-accent,#9fe0ad);background:rgba(var(--zen-accent-rgb,159,224,173),.12);box-shadow:0 0 18px rgba(var(--zen-accent-rgb,159,224,173),.14)}
-.zen-week-arrow{display:grid;place-items:center;min-width:35px;padding:6px;font-size:22px;line-height:1}
-.zen-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
-.zen-library-card{display:flex;flex-direction:column;min-width:0;border:1px solid rgba(var(--zen-accent-rgb),.17);border-radius:17px;background:radial-gradient(circle at 85% 2%,rgba(var(--zen-accent-rgb),.08),transparent 55%),#ffffff03;overflow:hidden;transition:border-color .25s,box-shadow .25s}
-.zen-library-card:hover{border-color:rgba(var(--zen-accent-rgb),.4);box-shadow:0 0 27px rgba(var(--zen-accent-rgb),.07)}
-.zen-choices .zen-library-card .zen-choice{width:100%;min-height:123px;flex:1;border:none;border-radius:0;background:transparent;text-align:left}
-.zen-library-tools{display:flex;gap:4px;padding:0 9px 9px}
-.zen-library-tools button{flex:1;min-width:0;min-height:34px;border:1px solid rgba(var(--zen-accent-rgb),.22);border-radius:10px;background:rgba(var(--zen-accent-rgb),.035);color:var(--zen-ink);font-size:10px;font-weight:700}
-.zen-library-tools button:hover{border-color:var(--zen-accent);background:rgba(var(--zen-accent-rgb),.1)}
-.zen-week .zen-day{cursor:pointer}.zen-week .zen-day:not(.is-planned){opacity:.74}.zen-week .zen-day:not(.is-planned):hover{opacity:1;border-color:rgba(var(--zen-accent-rgb),.4)}
-.zen-week .zen-day span{display:block;overflow-wrap:anywhere;line-height:1.3}
-.zen-history .zen-history-row{width:100%;min-width:0;text-align:left;cursor:pointer;font:inherit}
-.zen-history .zen-history-row>div{flex:1;min-width:0}
-.zen-history .zen-history-row strong,.zen-history .zen-history-row small{overflow-wrap:anywhere}
-.zen-history .zen-history-row:hover{border-color:rgba(var(--zen-accent-rgb),.45);background:rgba(var(--zen-accent-rgb),.075)}
-.zen-history .zen-history-row:focus-visible,.zen-week .zen-day:focus-visible,.zen-library-tools button:focus-visible,.zen-choices .zen-choice:focus-visible{outline:2px solid var(--zen-accent);outline-offset:3px}
 .zen-editor-dialog{--zen-accent:#9fe0ad;--zen-accent-rgb:159,224,173;--zen-border:#9fe0ad46;--zen-ink:#dff8e5;width:min(700px,calc(100dvw - 20px));max-width:calc(100dvw - 20px);max-height:calc(100dvh - 20px);overflow-x:hidden;border-color:rgba(var(--zen-accent-rgb),.32);background:radial-gradient(circle at 90% -5%,rgba(var(--zen-accent-rgb),.075),transparent 47%),linear-gradient(145deg,#161d25,#0c141b)}
 .zen-editor-dialog[data-kind="meditation"]{--zen-accent:#f0d17e;--zen-accent-rgb:240,209,126;--zen-border:#f0d17e49;--zen-ink:#fff3ca}
 .zen-editor-dialog [hidden]{display:none!important}
-.zen-editor-dialog .modal-head{background:#111a20f5;border-bottom-color:rgba(var(--zen-accent-rgb),.14)}
-.zen-editor-dialog .modal-head .eyebrow,.zen-editor-dialog .zen-editor-steps-heading .eyebrow{color:var(--zen-accent);font-size:9px;letter-spacing:.13em}
-.zen-editor-dialog .modal-head .x{flex:0 0 38px}
-.zen-editor-dialog .modal-head>div,.zen-editor-dialog .modal-body,.zen-editor-dialog .modal-actions,.zen-editor-dialog .modal-actions .right,.zen-editor-dialog .zen-editor-steps-heading>div,.zen-editor-dialog .zen-editor-meta,.zen-editor-dialog .zen-step-editor,.zen-editor-dialog .zen-step-fields{min-width:0;max-width:100%}
+.zen-editor-dialog .modal-body,.zen-editor-dialog .zen-editor-steps-heading>div,.zen-editor-dialog .zen-editor-meta,.zen-editor-dialog .zen-step-fields{min-width:0;max-width:100%}
 .zen-editor-dialog .modal-body{overflow-x:hidden}
 .zen-editor-dialog,.zen-editor-dialog *{box-sizing:border-box}
-.zen-editor-dialog .modal-actions button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
-.zen-editor-dialog .modal-head h2,.zen-editor-dialog .zen-editor-steps-heading strong,.zen-step-editor label{overflow-wrap:anywhere}
+.zen-editor-dialog .zen-editor-steps-heading strong{overflow-wrap:anywhere}
 .zen-editor-dialog input[type="date"],.zen-editor-dialog input[type="number"]{min-height:44px}
 .zen-editor-dialog .field{display:grid;gap:5px;min-width:0;margin:0 0 9px;color:#bac5c6;font-size:11px;font-weight:680}
-.zen-editor-dialog .field input,.zen-editor-dialog .field textarea,.zen-editor-dialog .field select,.zen-editor-dialog .zen-step-editor input,.zen-editor-dialog .zen-step-editor textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid rgba(var(--zen-accent-rgb),.23);border-radius:11px;background:#ffffff06;color:#f3f7f5;padding:11px 12px;font:500 16px Inter,system-ui,sans-serif;outline:none;appearance:auto}
-.zen-editor-dialog .field textarea,.zen-editor-dialog .zen-step-editor textarea{resize:vertical;line-height:1.5}
+.zen-editor-dialog .field input,.zen-editor-dialog .field textarea,.zen-editor-dialog .field select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;border:1px solid rgba(var(--zen-accent-rgb),.23);border-radius:11px;background:#ffffff06;color:#f3f7f5;padding:11px 12px;font:500 16px Inter,system-ui,sans-serif;outline:none;appearance:auto}
+.zen-editor-dialog .field textarea{resize:vertical;line-height:1.5}
 .zen-editor-dialog input:focus-visible,.zen-editor-dialog textarea:focus-visible,.zen-editor-dialog select:focus-visible{border-color:var(--zen-accent);box-shadow:0 0 15px rgba(var(--zen-accent-rgb),.1)}
 .zen-editor-meta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(110px,.8fr);gap:6px}
 .zen-editor-meta>.field:first-child{grid-column:1/-1}
@@ -526,65 +227,24 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-editor-steps-heading strong{display:block;color:var(--zen-ink);font-size:14px;margin-top:7px;font-weight:570}
 .zen-editor-steps-heading>span{color:var(--zen-accent);font-size:11px;white-space:nowrap}
 .zen-editor-steps{display:grid;gap:7px}
-.zen-step-editor{border:1px solid rgba(var(--zen-accent-rgb),.17);background:linear-gradient(145deg,rgba(var(--zen-accent-rgb),.055),#ffffff02);border-radius:13px;padding:10px;min-width:0}
-.zen-step-editor-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:7px}
-.zen-step-editor-head>span{font-size:9px;letter-spacing:.13em;font-weight:800;color:var(--zen-accent)}
-.zen-step-editor-tools{display:flex;gap:5px}
-.zen-step-editor-tools button{min-width:31px;min-height:29px;border:1px solid rgba(var(--zen-accent-rgb),.2);border-radius:9px;background:#ffffff07;color:var(--zen-ink);font-size:17px}
-.zen-step-editor-tools button:disabled{opacity:.25;cursor:default}
 .zen-step-fields{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(100px,.7fr);gap:7px}
-.zen-step-editor label{min-width:0;display:grid;gap:4px;margin-bottom:7px;color:#aebdbc;font-size:10px;font-weight:600}
-.zen-step-editor label:last-child{margin-bottom:0}
-.zen-add-step{margin-top:8px;width:100%;border-style:dashed}
-.zen-editor-dialog .zen-edit-note{font-size:10px;line-height:1.45;margin:9px 0}
-.zen-editor-dialog .primary,.zen-editor-dialog .secondary{border:1px solid rgba(var(--zen-accent-rgb),.48);border-radius:12px;background:rgba(var(--zen-accent-rgb),.13);color:var(--zen-ink);padding:9px 12px;font-size:11px;font-weight:750}
-.zen-editor-dialog .primary{background:linear-gradient(115deg,rgba(var(--zen-accent-rgb),.93),rgba(var(--zen-accent-rgb),.66));color:#09130d}
-.zen-editor-dialog[data-kind="meditation"] .primary{color:#261e0d}
-.zen-editor-dialog .ghost{color:#aab7b8}
+.zen-editor-dialog .zen-edit-note{font-size:11px;line-height:1.45;margin:9px 0}
 .zen-editor-dialog #zen-edit-delete{border-color:#db748047;color:#eab1b6;background:#db74800b}
-.zen-editor-dialog .zen-editor-actions .right{display:flex;align-items:center;gap:7px;justify-content:flex-end}
 #zen-day-dialog{width:min(520px,calc(100dvw - 20px))}
-#zen-day-dialog .modal-head{padding:11px 13px}
 #zen-day-dialog .modal-body{padding:11px 12px 13px}
 #zen-day-dialog .field{margin-bottom:8px;gap:4px}
 #zen-day-dialog .field input,#zen-day-dialog .field select{min-height:44px;padding:9px 11px}
-#zen-day-dialog .hint{margin:2px 0 10px;font-size:10px;line-height:1.4}
-#zen-day-dialog .zen-day-actions{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:7px;margin-top:8px;align-items:stretch}
-#zen-day-dialog .zen-day-actions button{width:100%;min-width:0;min-height:42px;padding:9px 8px;justify-self:stretch}
-#zen-day-dialog .zen-day-actions>[data-zen-action="close-day"]{grid-column:1;grid-row:1}
-#zen-day-dialog .zen-day-actions>[data-zen-action="start-day"]{grid-column:2;grid-row:1}
-#zen-day-dialog .zen-day-actions>[data-zen-action="save-day"]{grid-column:1/-1;grid-row:2}
+#zen-day-dialog .hint{margin:2px 0 10px;font-size:11px;line-height:1.4}
 @media(max-width:740px){
- .zen-section-head{align-items:flex-start;flex-direction:column;gap:8px}
- .zen-section-actions{justify-content:flex-start;gap:6px}
- .zen-section-actions .hint{font-size:10px;line-height:1.35}
- .zen-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .zen-choices .zen-library-card .zen-choice{min-height:111px;padding:12px}
- .zen-library-tools{padding:0 6px 7px;gap:5px}
- .zen-library-tools button{font-size:9px}
- .zen-editor-dialog .modal-head{padding:11px 12px}
  .zen-editor-dialog .modal-body{padding:10px 9px 13px}
- .zen-editor-dialog .modal-actions{display:grid;grid-template-columns:1fr}
- .zen-editor-dialog .modal-actions>.ghost{justify-self:start}
- .zen-editor-dialog .modal-actions .right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
- .zen-editor-dialog .modal-actions .right button{min-width:0;width:100%;padding:10px 7px}
  .zen-editor-dialog #zen-edit-save-start:not([hidden]){grid-column:1/-1;order:-1}
- .zen-editor-dialog #zen-edit-delete[hidden] ~ .primary{grid-column:1/-1}
 }
 @media(max-width:560px){
  .zen-editor-meta,.zen-step-fields{grid-template-columns:minmax(0,1fr)}
  .zen-editor-meta>.field:first-child{grid-column:auto}
- .zen-step-editor{padding:8px}
- .zen-step-editor-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
  .zen-editor-steps-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end}
- .zen-editor-dialog .modal-actions .right{grid-template-columns:minmax(0,1fr)}
- #zen-day-dialog .zen-day-actions{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
- .zen-editor-dialog #zen-edit-save-start:not([hidden]),.zen-editor-dialog #zen-edit-delete[hidden] ~ .primary{grid-column:auto}
- .zen-history .zen-history-row{flex-direction:column;align-items:flex-start;gap:8px}
- .zen-history .zen-history-row .metric{align-self:flex-start;text-align:left}
+ .zen-editor-dialog #zen-edit-save-start:not([hidden]){grid-column:auto}
 }
-@media(max-width:370px){.zen-choices{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.zen-library-card,.zen-library-tools button{transition:none}}
 
 /* ================================================================
    ZEN IMMERSIVE MODES — Forest Motion / Stillwater
@@ -614,10 +274,6 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-workout[data-kind="meditation"] .zen-scenery:after{background:linear-gradient(180deg,#081821bb 0%,#101e2735 29%,transparent 45%,#07172143 77%,#07151dc4 100%),radial-gradient(ellipse 85% 60% at 50% 45%,transparent 40%,#0818205e 100%)}
 .zen-workout .zen-scenery .scene-sheen{z-index:1;animation:none;opacity:.3}
 
-
-
-
-
 .zen-forest-trunks{filter:drop-shadow(7px 1px 12px #05151033)}
 .zen-forest-distance{filter:blur(2px)}
 .zen-forest-fireflies circle{fill:#c8e9bc;opacity:.65;filter:drop-shadow(0 0 3px #d9f4cf);animation:zenFirefly 8s ease-in-out infinite alternate}
@@ -628,7 +284,6 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-forest-waypoint.is-complete .zen-forest-waypoint-core,.zen-forest-waypoint.is-current .zen-forest-waypoint-core{fill:#f2ffed;opacity:.94;filter:drop-shadow(0 0 4px #c8ffaa)}
 .zen-forest-waypoint.is-current .zen-forest-waypoint-halo{opacity:.22;filter:drop-shadow(0 0 5px #a8eeb4)}
 
-
 .zen-workout .zen-workspace{position:relative;z-index:5;display:flex;flex-direction:column;justify-content:space-between;gap:0;flex:1;min-width:0;min-height:0;width:min(1080px,100%);height:100%;max-width:100%;margin:0 auto!important;padding:clamp(9px,1.8dvh,20px) clamp(12px,3vw,32px) max(9px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;box-sizing:border-box}
 .zen-workout .zen-workspace button{pointer-events:auto}
 .zen-workout .zen-focus-grid{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:0}
@@ -636,7 +291,7 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-workout[data-kind="meditation"] .zen-focus-card{position:relative;z-index:6;flex:0 0 auto;width:min(720px,100%);min-width:0;padding:8px 12px 7px;margin:0 auto;border:0;border-radius:0;background:transparent;text-align:center;overflow:visible;backdrop-filter:none;-webkit-backdrop-filter:none}
 .zen-workout .zen-focus-card:before,.zen-workout .zen-journey-card:before{display:none}
 .zen-workout .zen-focus-copy{width:100%;min-width:0;text-align:center}
-.zen-workout .zen-overline{color:#b4efac;font-size:10px;letter-spacing:.21em;font-weight:720;text-shadow:0 1px 12px #041309}
+.zen-workout .zen-overline{color:#b4efac;font-size:11px;letter-spacing:.21em;font-weight:720;text-shadow:0 1px 12px #041309}
 .zen-workout[data-kind="meditation"] .zen-overline{color:#ffe2a1}
 .zen-workout h1{font-size:clamp(30px,4.2vw,53px);letter-spacing:-.055em;font-weight:460;margin:9px 0 8px;line-height:1.05;text-shadow:0 2px 18px #06110d,0 0 32px #a8e3af1d;overflow-wrap:anywhere}
 .zen-workout[data-kind="meditation"] h1{color:#fff9e9;text-shadow:0 2px 17px #101b22,0 0 28px #e4c88b21;font-weight:380}
@@ -647,7 +302,7 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-workout .zen-clock-wrap .zen-clock-inner{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:12px;width:auto;max-width:100%;white-space:nowrap}
 .zen-workout .zen-clock-wrap strong{font-size:clamp(24px,3vw,33px);font-weight:430;color:#f3fff0;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .zen-workout .zen-clock-wrap #zen-clock-caption,.zen-workout .zen-clock-wrap #zen-step-total{display:none}
-.zen-workout .zen-clock-wrap #zen-breath{font-size:10px;letter-spacing:.11em;color:#bee4ba;margin:0}
+.zen-workout .zen-clock-wrap #zen-breath{font-size:11px;letter-spacing:.11em;color:#bee4ba;margin:0}
 .zen-workout .zen-live-flow{display:none}
 .zen-workout[data-kind="meditation"] .zen-clock-wrap{position:absolute;width:1px;height:1px;min-height:0;min-width:0;padding:0;opacity:0;overflow:hidden;pointer-events:none}
 .zen-lake-sun-aura{transform-box:fill-box;transform-origin:center;transform:scale(calc(.86 + var(--zen-breath-level,0) * .28));opacity:calc(.50 + var(--zen-breath-level,0) * .50);filter:drop-shadow(0 0 18px #ffe8a86b);will-change:transform,opacity}
@@ -662,28 +317,28 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-lake-breath-guide{position:absolute;z-index:4;top:var(--zen-breath-y,62%);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;width:min(340px,88%);padding:0;text-align:center;pointer-events:none;text-shadow:0 2px 14px #091b24,0 0 16px #f2d89921}
 .zen-lake-breath-guide>span{color:#fff3cc;font-size:clamp(13px,2.2vw,17px);line-height:1;font-weight:700;letter-spacing:.25em;white-space:nowrap;opacity:calc(.78 + var(--zen-breath-level,0) * .22)}
 .zen-lake-time{position:absolute;z-index:4;top:var(--zen-time-y,38%);left:50%;transform:translate(-50%,-100%);font-size:clamp(27px,4vw,41px);line-height:1;font-weight:330;letter-spacing:.035em;color:#fffaf0;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 2px 16px #091b24,0 0 18px #f4d99238;pointer-events:none}
-.zen-lake-breath-guide>small{color:#f6e7c7;font-size:clamp(9px,1.7vw,11px);line-height:1.25;letter-spacing:.06em;opacity:.78}
+.zen-lake-breath-guide>small{color:#f6e7c7;font-size:clamp(11px,1.7vw,11px);line-height:1.25;letter-spacing:.06em;opacity:.78}
 .zen-workout[data-kind="meditation"] .zen-focus-card{padding-top:clamp(10px,3dvh,32px)}
 .zen-workout .zen-session-dock{position:relative;z-index:7;flex:0 0 auto;display:flex;flex-direction:column;width:min(760px,100%);max-width:100%;min-width:0;margin:0 auto;padding:6px 7px 7px;border:1px solid rgba(var(--mode-accent-rgb),.17);border-radius:17px;background:linear-gradient(180deg,#071812cf,#05120ee3);box-shadow:0 12px 34px #0006,0 0 24px rgba(var(--mode-accent-rgb),.045);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto;box-sizing:border-box}
 .zen-workout[data-kind="meditation"] .zen-session-dock{background:linear-gradient(180deg,#10232bc7,#0a1922e3);border-color:#f4dfaa22;box-shadow:0 12px 34px #0005,0 0 26px #e9d2990b}
 .zen-workout .zen-journey-card{position:relative;z-index:1;flex:0 0 auto;width:100%;min-width:0;padding:3px 5px 5px;margin:0;border:0;border-radius:0;background:transparent;text-align:left;overflow:visible;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .zen-workout[data-kind="meditation"] .zen-journey-card{background:transparent;border-color:transparent}
 .zen-workout .zen-next-block{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;padding:0 0 4px;border:0}
-.zen-workout .zen-next-block small{font-size:9px;letter-spacing:.14em;white-space:nowrap}
+.zen-workout .zen-next-block small{font-size:11px;letter-spacing:.14em;white-space:nowrap}
 .zen-workout .zen-next-block strong{display:block;margin:0;min-width:0;max-width:none;color:#e9f5e7;font-size:12px;font-weight:550;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.25}
-.zen-workout .zen-next-block span{font-size:10px;color:#b0c7b2;white-space:nowrap}
-.zen-workout .zen-stage{position:static;display:block;margin:0 0 3px;color:var(--mode-accent);font-size:8px;letter-spacing:.08em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.zen-workout .zen-total-time{display:flex;align-items:center;justify-content:space-between;font-size:9px;margin:2px 0 5px}
+.zen-workout .zen-next-block span{font-size:11px;color:#b0c7b2;white-space:nowrap}
+.zen-workout .zen-stage{position:static;display:block;margin:0 0 3px;color:var(--mode-accent);font-size:11px;letter-spacing:.08em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zen-workout .zen-total-time{display:flex;align-items:center;justify-content:space-between;font-size:11px;margin:2px 0 5px}
 .zen-workout .zen-progress{height:3px;margin:0 0 5px;border-radius:99px}
 .zen-workout .zen-stage-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));align-items:stretch;gap:4px;margin:0;min-height:28px;max-width:100%;overflow:visible;touch-action:auto}
 .zen-workout .zen-stage-list::-webkit-scrollbar{display:none}
-.zen-workout .zen-stage-list button{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;max-width:none;min-height:28px;padding:4px;border:1px solid #c5e9c620;border-radius:999px;background:#e7fce905;color:#c5d4c5;font-size:9px}
-.zen-workout .zen-stage-list button>span{flex:0 0 18px;width:18px;height:18px;font-size:9px}
+.zen-workout .zen-stage-list button{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;min-width:0;max-width:none;min-height:28px;padding:4px;border:1px solid #c5e9c620;border-radius:999px;background:#e7fce905;color:#c5d4c5;font-size:11px}
+.zen-workout .zen-stage-list button>span{flex:0 0 18px;width:18px;height:18px;font-size:11px}
 .zen-workout .zen-stage-list button>b{display:none}
 .zen-workout .zen-stage-list button>small{display:none}
 .zen-workout .zen-stage-list button[aria-current="step"]{background:rgba(var(--mode-accent-rgb),.17);border-color:rgba(var(--mode-accent-rgb),.7);box-shadow:0 0 15px rgba(var(--mode-accent-rgb),.13)}
 .zen-audio-control{display:none}
-.zen-workout[data-kind="meditation"] .zen-audio-control{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(72px,1fr) 42px;align-items:center;gap:8px;width:100%;margin:2px 0 2px;padding:2px 7px;color:#eadfbf;font-size:9px;letter-spacing:.06em}
+.zen-workout[data-kind="meditation"] .zen-audio-control{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(72px,1fr) 42px;align-items:center;gap:8px;width:100%;margin:2px 0 2px;padding:2px 7px;color:#eadfbf;font-size:11px;letter-spacing:.06em}
 .zen-audio-control label{font-weight:650;white-space:nowrap}
 .zen-audio-control input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:24px;margin:0;padding:0;background:linear-gradient(90deg,#f0d27e78,#f0d27e78) center/calc(100% - 18px) 3px no-repeat;cursor:pointer;outline:none}
 .zen-audio-control input[type="range"]::-webkit-slider-runnable-track{height:18px;background:transparent;border:0}
@@ -696,12 +351,11 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
 .zen-workout .zen-clock-toggle{display:none}
 .zen-workout[data-kind="meditation"] .zen-controls{grid-template-columns:minmax(0,.72fr) minmax(0,.72fr) minmax(0,1.28fr)}
 .zen-workout[data-kind="meditation"] .zen-clock-toggle{display:block}
-.zen-workout .zen-exit{position:relative;z-index:2;flex:0 0 auto;display:block;min-height:24px;margin:3px auto 0;padding:2px 12px;border:0;background:transparent;color:#aebcaf;font-size:9px;letter-spacing:.015em;pointer-events:auto;box-shadow:none}
+.zen-workout .zen-exit{position:relative;z-index:2;flex:0 0 auto;display:block;min-height:24px;margin:3px auto 0;padding:2px 12px;border:0;background:transparent;color:#aebcaf;font-size:11px;letter-spacing:.015em;pointer-events:auto;box-shadow:none}
 .zen-workout.zen-clock-hidden .zen-lake-time{visibility:hidden}
 .zen-workout[data-running="false"] .zen-lake-waterlines,.zen-workout[data-running="false"] .zen-lake-bamboo,.zen-workout[data-running="false"] .zen-forest-backtrees,.zen-workout[data-running="false"] .zen-forest-fronttrees,.zen-workout[data-running="false"] .zen-forest-fireflies circle{animation-play-state:paused}
 @keyframes zenSunBloom{0%{filter:drop-shadow(0 0 8px #fff1b260)}40%{filter:drop-shadow(0 0 35px #fff7b4ce)}100%{filter:drop-shadow(0 0 17px #fff1b26b)}}
 @keyframes zenForestSway{from{transform:translateX(-3px) rotate(-.16deg)}to{transform:translateX(4px) rotate(.16deg)}}
-@keyframes zenForestLight{from{opacity:.045}to{opacity:.11}}
 @keyframes zenFirefly{from{opacity:.25;transform:translateY(4px)}to{opacity:.9;transform:translateY(-7px)}}
 @keyframes zenLakeCurrent{from{transform:translateX(-9px) scaleX(.98)}to{transform:translateX(10px) scaleX(1.02)}}
 @media(max-width:740px){
@@ -717,33 +371,33 @@ body[data-overview="meditation"]{background:radial-gradient(ellipse 86% 34% at 5
  .zen-workout .zen-session-dock{padding:5px 6px 6px;border-radius:14px}
  .zen-workout .zen-journey-card{padding:2px 4px 4px;border-radius:0}
  .zen-workout .zen-next-block{gap:5px;padding-bottom:3px}
- .zen-workout .zen-next-block small{font-size:8px}
- .zen-workout .zen-next-block strong{font-size:10px;max-width:none}
- .zen-workout .zen-next-block span{font-size:8px}
- .zen-workout .zen-stage{margin:0 0 3px;font-size:8px;max-width:100%}
+ .zen-workout .zen-next-block small{font-size:11px}
+ .zen-workout .zen-next-block strong{font-size:11px;max-width:none}
+ .zen-workout .zen-next-block span{font-size:11px}
+ .zen-workout .zen-stage{margin:0 0 3px;font-size:11px;max-width:100%}
  .zen-workout .zen-stage-list{min-height:26px;gap:4px}
  .zen-workout .zen-stage-list button{min-height:26px;max-width:none;padding:3px}
- .zen-workout[data-kind="meditation"] .zen-audio-control{grid-template-columns:auto minmax(64px,1fr) 40px;gap:6px;padding:1px 4px;font-size:8.5px}
+ .zen-workout[data-kind="meditation"] .zen-audio-control{grid-template-columns:auto minmax(64px,1fr) 40px;gap:6px;padding:1px 4px;font-size:11px}
  .zen-workout .zen-controls{margin-top:3px;gap:5px}
- .zen-workout .zen-controls button{min-height:38px;padding:7px 5px;font-size:10px}
- .zen-workout .zen-exit{margin-top:2px;padding:2px 8px;font-size:8.5px}
+ .zen-workout .zen-controls button{min-height:38px;padding:7px 5px;font-size:11px}
+ .zen-workout .zen-exit{margin-top:2px;padding:2px 8px;font-size:11px}
  
 }
 @media(max-width:390px){
  .zen-workout .zen-focus-card{padding:4px 2px}
  .zen-workout h1{font-size:27px}
- .zen-workout .zen-overline{font-size:8px}
- .zen-workout .zen-description{font-size:10px}
- .zen-workout .zen-next-block span{font-size:8px}
+ .zen-workout .zen-overline{font-size:11px}
+ .zen-workout .zen-description{font-size:11px}
+ .zen-workout .zen-next-block span{font-size:11px}
  .zen-workout .zen-next-block strong{max-width:none}
- .zen-workout .zen-controls button{font-size:9px;min-height:37px}
+ .zen-workout .zen-controls button{font-size:11px;min-height:37px}
  .zen-workout[data-kind="meditation"] .zen-controls{grid-template-columns:minmax(0,.68fr) minmax(0,.72fr) minmax(0,1.28fr)}
- .zen-lake-breath-guide>small{font-size:9px}
+ .zen-lake-breath-guide>small{font-size:11px}
 }
 @media(max-height:640px){
  .zen-workout .zen-focus-card{padding:2px 6px;gap:4px}
  .zen-workout h1{font-size:clamp(22px,5vh,32px);margin:4px 0}
- .zen-workout .zen-description{font-size:10px}
+ .zen-workout .zen-description{font-size:11px}
  .zen-workout .zen-clock-wrap{min-height:30px}
  .zen-workout .zen-clock-wrap strong{font-size:22px}
  .zen-workout .zen-session-dock{padding:4px 5px 5px}
