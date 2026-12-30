@@ -130,7 +130,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 <link rel="stylesheet" href="ingemar-quick-timer.css?v=20261230-lines-1">
 <link rel="stylesheet" href="ui-motion.css?v=20261020-surfaces-3">
 <script defer src="ui-motion.js?v=20261108-rest-1"></script>
-<link rel="stylesheet" href="ingemar-ui.css?v=20261230-classic-1">
+<link rel="stylesheet" href="ingemar-ui.css?v=20261230-double-1">
 <link rel="stylesheet" href="ingemar-forms.css?v=20261230-classic-1">
 </head>
 <body>
@@ -726,8 +726,16 @@ function dayPlans(date){return [0,1].map(function(slot){return plan(dayKey(date,
 // Dagens pass: det första som inte redan är loggat den dagen.
 function dayPlan(date){
  var plans=dayPlans(date);if(plans.length<2)return plans[0]||null;
- var logged=state.history.filter(function(h){return h.date===date&&!h.demo;}).map(function(h){return h.type;});
- return plans.find(function(p){var at=logged.indexOf(p.type);if(at<0)return true;logged.splice(at,1);return false;})||plans[0];
+ var done=matchLogged(plans,state.history.filter(function(h){return h.date===date&&!h.demo;})).matched;
+ return plans.find(function(p,i){return !done[i];})||plans[0];
+}
+// Vilket loggat pass hör till vilket planerat? Samma namn först, annars samma träningsform.
+function matchLogged(plans,logged){
+ var left=logged.slice(),matched=plans.map(function(){return null;});
+ [function(p,h){return templateNameKey(p.name)&&templateNameKey(p.name)===templateNameKey(h.name);},function(p,h){return p.type===h.type;}].forEach(function(same){
+  plans.forEach(function(p,i){if(matched[i])return;var at=left.findIndex(function(h){return same(p,h);});if(at>=0)matched[i]=left.splice(at,1)[0];});
+ });
+ return {matched:matched,left:left};
 }
 function firstDayKey(date){return [0,1].map(function(slot){return dayKey(date,slot);}).find(function(key){return plan(key)||state.builderDrafts[key];})||date;}
 function deleteCalendarDayPlan(date){
@@ -968,16 +976,20 @@ function render(){
  setText('training-week-range',trainingWeekRangeText(monday));
  $('sec-week').classList.toggle('is-current',monday===weekStart(today));
  $('week').innerHTML=DAYS.map(function(name,i){
-  var date=offset(monday,i),logged=state.history.filter(function(h){return h.date===date&&!h.demo;}),left=logged.slice();
+  var date=offset(monday,i),logged=state.history.filter(function(h){return h.date===date&&!h.demo;});
   // Planerade pass först, därefter loggade pass som inte var planerade.
   var items=[0,1].map(function(slot){var key=dayKey(date,slot);return {key:key,entry:plan(key),show:state.builderDrafts[key]||plan(key)};}).filter(function(item){return item.show;});
-  items.forEach(function(item){var at=left.findIndex(function(h){return h.type===item.show.type;});item.done=at>=0;if(item.done)left.splice(at,1);});
-  left.forEach(function(h){items.push({show:h,done:true,logId:h.id});});
-  var tiles=(items.length?items:[{key:date}]).slice(0,3).map(function(item,n){
-   var label=item.show?String(item.show.name||'').trim()||item.show.type:'Vila';
-   return '<button type="button" class="week-tile'+(item.show?'':' is-rest')+(n?' is-extra':'')+'"'+(item.show?' data-tone="'+(KIND_TONES[item.show.type]||'other')+'"':'')+' '+(item.logId?'data-history="'+clean(item.logId)+'"':'data-day="'+item.key+'"')+' aria-label="'+clean(name+' '+dayFrom(date).getDate()+': '+label+(item.show?' ('+item.show.type+')':'')+(item.done?', genomfört':''))+'">'+(n?'':'<small>'+name+'</small><strong>'+dayFrom(date).getDate()+'</strong>')+'<span>'+clean(label)+'</span>'+(item.done?DONE_ICON:'')+'</button>';
-  }).join('');
-  return '<div class="week-slot'+(date===today?' is-today':'')+'">'+tiles+'</div>';
+  var match=matchLogged(items.map(function(item){return item.show;}),logged);
+  items.forEach(function(item,n){item.done=!!match.matched[n];item.type=(match.matched[n]||item.show).type;});
+  match.left.forEach(function(h){items.push({show:h,type:h.type,done:true,logId:h.id});});
+  // Två pass delar på dagens ruta: dagen och första passet överst, det andra på egen rad under.
+  function opens(item){return item.logId?'data-history="'+clean(item.logId)+'"':'data-day="'+item.key+'"';}
+  function tone(item){return item.show?' data-tone="'+(KIND_TONES[item.type]||'other')+'"':'';}
+  function spoken(item){return clean(name+' '+dayFrom(date).getDate()+': '+(item.show?(String(item.show.name||'').trim()||item.type)+' ('+item.type+')':'Vila')+(item.done?', genomfört':''));}
+  var first=items[0]||{key:date},second=items[1],head='<small>'+name+'</small><strong>'+dayFrom(date).getDate()+'</strong>',slot='<div class="week-slot'+(date===today?' is-today':'')+'">';
+  if(!second)return slot+'<button type="button" class="week-tile'+(first.show?'':' is-rest')+'"'+tone(first)+' '+opens(first)+' aria-label="'+spoken(first)+'">'+head+'<span>'+clean(first.show?String(first.show.name||'').trim().replace(/^Kondition\b.*/,'Kond.')||first.type:'Vila')+'</span>'+(first.done?DONE_ICON:'')+'</button></div>';
+  function line(item){return '<span'+tone(item)+'>'+(item.done?DONE_ICON:'')+(item.type==='Kondition'?'Kond.':clean(item.type))+'</span>';}
+  return slot+'<div class="week-tile is-double"><button type="button" '+opens(first)+' aria-label="'+spoken(first)+'">'+head+line(first)+'</button><button type="button" '+opens(second)+' aria-label="'+spoken(second)+'">'+line(second)+'</button></div></div>';
  }).join('');
  var weekAgo=monday,weekEnd=offset(weekAgo,7);
  var weekHistory=state.history.filter(function(h){return h.date>=weekAgo&&h.date<weekEnd;});
