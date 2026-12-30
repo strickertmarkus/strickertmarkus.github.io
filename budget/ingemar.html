@@ -296,7 +296,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 <link rel="stylesheet" href="ingemar-quick-timer.css?v=20261230-lines-1">
 <link rel="stylesheet" href="ui-motion.css?v=20261020-surfaces-3">
 <script defer src="ui-motion.js?v=20261108-rest-1"></script>
-<link rel="stylesheet" href="ingemar-ui.css?v=20261230-lines-1">
+<link rel="stylesheet" href="ingemar-ui.css?v=20261230-cards-2">
 </head>
 <body>
 <section id="ingemar-account-gate" aria-label="Ingemars träning" data-signed-in="false" data-phase="restoring">
@@ -326,18 +326,18 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 </nav></div></div></div></header>
 <main id="ingemar-main">
 <section id="training-view">
-  <div class="hero"><svg class="hero-wave" viewBox="0 0 560 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C70 34 103 69 157 49S249 21 303 48 393 80 445 48 520 30 560 43"/></svg><h1>Träning</h1><div class="hero-start-launcher" data-has-plan="false"><div class="hero-day-card">
-<div class="hero-day-copy"><strong class="hero-start-name" id="hero-start-name">Vila</strong><span class="hero-start-main" id="hero-start-main"></span></div>
+  <div class="hero hero-training"><h1>Träning</h1><div class="hero-start-launcher" data-has-plan="false"><div class="hero-day-card">
+<div class="hero-day-copy"><span class="hero-start-main" id="hero-start-main">Dagens pass</span><strong class="hero-start-name" id="hero-start-name">Vila</strong></div>
 <button type="button" class="primary" id="hero-start-pass" data-action="start" aria-label="Dagens pass: Vila. Välj pass" aria-controls="hero-pass-menu" aria-expanded="false"><span id="hero-start-cta">Välj</span></button>
 </div><div class="hero-start-switch" role="group" aria-label="Snabbval för träning">
 <button type="button" class="secondary" id="hero-choose-pass" data-action="pick-other-pass" aria-label="Välj ett pass att starta" aria-expanded="false" aria-controls="hero-pass-menu">Välj pass</button>
 <button type="button" class="secondary hero-build-pass" data-action="build">Bygg pass</button>
 <button type="button" class="secondary hero-log-pass" data-action="new-history">Logga pass</button>
-</div><div class="hero-pass-menu" id="hero-pass-menu" hidden aria-label="Välj pass att starta"><div class="hero-pass-menu-title"><strong>Välj pass att starta</strong></div><div id="hero-pass-options"></div></div></div></div>
+</div><div class="hero-pass-menu" id="hero-pass-menu" hidden aria-label="Välj pass att starta"><div class="hero-pass-menu-title"><strong>Välj pass att starta</strong></div><div id="hero-pass-options"></div></div></div><div class="flow-stage"><div class="flow-art" aria-hidden="true"><svg viewBox="0 0 560 300" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="training-flow-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".18" stop-color="currentColor" stop-opacity=".45"/><stop offset=".55" stop-color="currentColor"/><stop offset=".84" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient><filter id="training-flow-glow" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path class="flow-axis" d="M0 158 C70 142 103 177 157 157 S249 129 303 156 S393 188 445 156 S520 138 560 151"/><path class="flow-trace" d="M0 158 C70 142 103 177 157 157 S249 129 303 156 S393 188 445 156 S520 138 560 151" stroke="url(#training-flow-gradient)" filter="url(#training-flow-glow)"/><path class="flow-orbit flow-orbit-a" d="M75 166 C111 70 435 52 490 149 C535 228 151 267 75 166Z"/><path class="flow-orbit flow-orbit-b" d="M111 133 C184 228 419 232 472 132 C513 54 191 28 111 133Z"/></svg><i class="flow-particle p1"></i><i class="flow-particle p2"></i><i class="flow-particle p3"></i></div><div class="flow-core" aria-hidden="true"><small id="orbit-kicker"></small><strong id="orbit-kind"></strong><span id="orbit-summary"></span></div></div></div>
   <section id="explore-import" class="explore-import" hidden aria-labelledby="explore-import-title"><h2 id="explore-import-title" tabindex="-1">Ditt passförslag</h2><p id="explore-import-summary"></p><div id="explore-import-controls"><div class="explore-import-fields"><label>Datum för passet<input type="date" id="explore-import-date" required></label><label>Passkategori<select id="explore-import-type"><option>Push</option><option>Pull</option><option>Ben</option><option>Volym</option><option>Kondition</option></select></label></div><p id="explore-import-note"></p><div class="explore-import-actions"><button type="button" class="primary" id="explore-import-open">Öppna &amp; anpassa</button><button type="button" class="secondary" id="explore-import-template">Öppna som nytt mallpass</button><button type="button" class="secondary" id="explore-import-cancel">Avbryt</button></div></div><a href="pulse-exercise-guide.html?user=ingemar#programs" id="explore-import-retry" hidden>← Till Utforska träning</a></section>
-  <div class="section-head" id="sec-week"><h2>Vecka</h2><div class="week-head-actions"><button type="button" class="secondary" data-action="plan-week">Planera</button></div></div><div class="week-nav" id="training-week-nav" role="group" aria-label="Välj träningsvecka"><button type="button" class="icon-btn" data-training-week-shift="-1" aria-label="Föregående vecka"><svg class="i-chev is-back" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><div class="week-nav-label" aria-live="polite" aria-atomic="true"><strong id="training-week-label">Vecka</strong><span id="training-week-range"></span></div><button type="button" class="icon-btn" data-training-week-shift="1" aria-label="Nästa vecka"><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="secondary week-nav-today" data-training-week-today="true" aria-label="Visa aktuell vecka och dagens datum">Idag</button></div><div class="day-list" id="week" aria-label="Veckans pass"></div>
-  <div class="section-head kinds-head"><h2>Träningsformer</h2><a class="secondary" href="pulse-exercise-guide.html?user=ingemar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.3 13.3 8.4 15.6 10.7 10.7Z"/></svg><span>Utforska övningar</span></a></div>
-  <div class="kind-list" id="training-kind-cards"></div>
+  <div class="week-nav" id="sec-week" role="group" aria-label="Välj träningsvecka"><button type="button" class="icon-btn" data-training-week-shift="-1" aria-label="Föregående vecka"><svg class="i-chev is-back" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><div class="week-nav-label" aria-live="polite" aria-atomic="true"><strong id="training-week-label">Vecka</strong><span id="training-week-range"></span></div><button type="button" class="icon-btn" data-training-week-shift="1" aria-label="Nästa vecka"><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="secondary week-nav-today" data-training-week-today="true" aria-label="Visa aktuell vecka och dagens datum">Idag</button><button type="button" class="secondary week-nav-plan" data-action="plan-week">Planera</button></div><div class="week-tiles" id="week" aria-label="Veckans pass"></div>
+  <div class="section-head kinds-head"><h2>Träningsformer</h2><a class="explore-link" href="pulse-exercise-guide.html?user=ingemar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.3 13.3 8.4 15.6 10.7 10.7Z"/></svg><span>Utforska övningar</span></a></div>
+  <div class="kind-cards" id="training-kind-cards"></div>
   <div class="section-head"><h2>Framsteg</h2></div>
   <div class="stats"><div class="stat"><div class="stat-label" id="stat-week-label">Pass denna vecka</div><strong><span id="stat-week">0</span><small>/<span id="stat-week-goal">4</span></small></strong><div class="sub stat-goal-tools"><button type="button" data-goal-adjust="-1" aria-label="Minska veckomål">−</button><span>mål</span><button type="button" data-goal-adjust="1" aria-label="Öka veckomål">＋</button></div></div><div class="stat"><div class="stat-label" id="stat-time-label">Tid</div><strong id="stat-minutes">0<small>min</small></strong><div class="sub">denna vecka</div></div><div class="stat"><div class="stat-label">Totalt</div><strong id="stat-total">0</strong><div class="sub">pass</div></div><div class="stat"><div class="stat-label">Senaste</div><strong id="stat-last">–</strong><div class="sub" id="stat-last-kind">Inget registrerat</div></div></div>
   <div class="chart-block"><h3>Pass per vecka</h3><div class="pr-legend" data-kind-legend="all" aria-hidden="true"></div><div class="pulse-bar-shell"><div class="bars" id="bars" aria-label="Träningspass per vecka"></div><div class="chart-inspect bar-inspect" id="bars-inspect" role="status" aria-live="polite"></div></div></div>
@@ -354,17 +354,16 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
   <div class="section-head log-section-head" id="sec-log"><h2>Träningslogg</h2><div class="log-head-actions"><button type="button" class="secondary" data-action="new-history">＋ Logga pass</button></div></div><div class="history" id="history"></div>
 </section>
 <section id="zen-view" class="zen-view" data-kind="stretch" hidden>
-  <div class="hero"><svg class="hero-wave" viewBox="0 0 560 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C70 34 103 69 157 49S249 21 303 48 393 80 445 48 520 30 560 43"/></svg><h1 id="zen-title">Stretch</h1>
-    <div class="hero-day-card"><div class="hero-day-copy"><strong class="hero-start-name" id="zen-flow-name">Helkropp</strong><span class="hero-start-main" id="zen-flow-meta"></span></div><button type="button" class="primary" id="zen-main-start" data-zen-index="0">Starta</button></div>
+  <div class="hero"><h1 id="zen-title">Stretch</h1>
+    <div class="hero-day-card"><div class="flow-art" aria-hidden="true"><svg viewBox="0 0 560 300" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="zen-flow-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset=".18" stop-color="currentColor" stop-opacity=".45"/><stop offset=".55" stop-color="currentColor"/><stop offset=".84" stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient><filter id="zen-flow-glow" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path class="flow-axis" d="M0 158 C70 142 103 177 157 157 S249 129 303 156 S393 188 445 156 S520 138 560 151"/><path class="flow-trace" d="M0 158 C70 142 103 177 157 157 S249 129 303 156 S393 188 445 156 S520 138 560 151" stroke="url(#zen-flow-gradient)" filter="url(#zen-flow-glow)"/><path class="flow-orbit flow-orbit-a" d="M75 166 C111 70 435 52 490 149 C535 228 151 267 75 166Z"/><path class="flow-orbit flow-orbit-b" d="M111 133 C184 228 419 232 472 132 C513 54 191 28 111 133Z"/></svg><i class="flow-particle p1"></i><i class="flow-particle p2"></i><i class="flow-particle p3"></i></div><div class="hero-day-copy"><strong class="hero-start-name" id="zen-flow-name">Helkropp</strong><span class="hero-start-main" id="zen-flow-meta"></span></div><button type="button" class="primary" id="zen-main-start" data-zen-index="0">Starta</button></div>
   </div>
 
 
   <div class="section-head"><h2>Dina pass</h2><button type="button" class="secondary" data-zen-action="create">＋ Bygg pass</button></div>
   <div class="kind-list" id="zen-choices"></div>
 
-  <div class="section-head"><h2>Vecka</h2></div>
   <div class="week-nav"><button type="button" class="icon-btn" data-zen-week-shift="-1" aria-label="Föregående vecka"><svg class="i-chev is-back" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><div class="week-nav-label"><strong id="zen-week-hint"></strong></div><button type="button" class="icon-btn" data-zen-week-shift="1" aria-label="Nästa vecka"><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="secondary week-nav-today" data-zen-action="current-week">Idag</button></div>
-  <div class="day-list" id="zen-week" aria-label="Veckans återhämtning"></div>
+  <div class="week-tiles" id="zen-week" aria-label="Veckans återhämtning"></div>
 
   <div class="section-head"><h2>Framsteg</h2></div>
   <div class="stats zen-stats">
@@ -1035,14 +1034,16 @@ var selectedTrainingKind='';
 function renderTrainingKinds(){
  var kinds=[['Push','Bröst · Axlar · Triceps'],['Pull','Rygg · Biceps'],['Ben','Lår · Säte · Vader'],['Volym','Många set och reps'],['Kondition','Intervaller · Distans · Tid']];
  var templates=builderTemplates(),history=state.history||[];
+ var detail='';
  $('training-kind-cards').innerHTML=kinds.map(function(k){
   var type=k[0],last=history.filter(function(h){return h.type===type;}).sort(historyNewestFirst)[0];
   var matching=templates.filter(function(t){return t.type===type;}).sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),'sv');}),active=selectedTrainingKind===type;
-  return '<div class="kind-row" data-tone="'+kindTone(type)+'"><button type="button" class="kind-main" data-choice="'+type+'" aria-expanded="'+active+'" aria-controls="training-kind-detail"><i class="tone-dot" aria-hidden="true"></i><span class="kind-copy"><strong>'+type+'</strong><small>'+k[1]+'</small></span><span class="kind-meta"><span>'+(last?'Senast '+clean(pretty(last.date)):'Inga pass')+'</span><small>'+(matching.length===1?'1 mall':(matching.length||'Inga')+' mallar')+'</small></span><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>'+(active?kindDetailHtml(type,last,matching):'')+'</div>';
- }).join('');
+  if(active)detail=kindDetailHtml(type,last,matching);
+  return '<button type="button" class="kind-card" data-tone="'+kindTone(type)+'" data-choice="'+type+'" aria-expanded="'+active+'" aria-controls="training-kind-detail"><strong>'+type+'</strong><small>'+k[1]+'</small><span>'+(last?'Senast '+clean(pretty(last.date)):'Inga pass')+'</span><span>'+(matching.length===1?'1 mall':(matching.length||'Inga')+' mallar')+'</span></button>';
+ }).join('')+detail;
 }
 function kindDetailHtml(type,last,matching){
- return '<div class="kind-detail" id="training-kind-detail">'
+ return '<div class="kind-detail" id="training-kind-detail" data-tone="'+kindTone(type)+'">'
  +(last?'<button type="button" class="kind-line" data-kind-history="'+clean(last.id)+'"><span class="kind-copy"><strong>'+clean(last.name||type)+'</strong><small>Senast '+clean(pretty(last.date))+' · '+Number(last.minutes||0)+' min</small></span><span class="kind-action">Visa</span></button>':'')
  +matching.map(function(t){return '<div class="kind-line"><span class="kind-copy"><strong>'+clean(t.name||type)+'</strong><small>Mall · '+(t.exercises||[]).length+' övningar</small></span><button type="button" class="secondary" data-kind-edit-template="'+clean(t.id)+'">Redigera</button><button type="button" class="secondary" data-kind-log-template="'+clean(t.id)+'">Logga</button></div>';}).join('')
  +'<div class="kind-actions"><button type="button" class="secondary" data-kind-build="'+type+'">＋ Bygg pass</button><button type="button" class="secondary" data-kind-log="'+type+'">＋ Logga pass</button></div></div>';
@@ -1062,12 +1063,20 @@ function openTrainingKindBuilder(type,templateId){
 }
 // Raden under dagens pass: innehållet i dag, annars nästa planerade, annars senaste genomförda.
 function planSummary(item){return item.exercises.length+' övningar · '+item.exercises.reduce(function(n,e){return n+e.sets.length;},0)+' set';}
-function heroSummary(today){
- if(today)return (selected===dayISO(new Date())?'Dagens pass':pretty(selected))+' · '+today.type+' · '+planSummary(today);
- var from=dayISO(new Date());
- for(var i=1;i<=14;i++){var date=offset(from,i),item=dayPlan(date);if(item&&Array.isArray(item.exercises)&&item.exercises.length)return 'Nästa: '+(String(item.name||item.type).trim()||item.type)+', '+dayFrom(date).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'});}
- var last=state.history.filter(function(h){return !h.demo;}).sort(historyNewestFirst)[0];
- return last?'Senast: '+(String(last.name||last.type).trim()||last.type)+', '+pretty(last.date):'Logga eller bygg ditt första pass';
+function renderHeroOrbit(today){
+ var kicker='Dagens pass',title,summary;
+ if(today){title=String(today.name||today.type).trim()||today.type;summary=today.type+' · '+planSummary(today);}
+ else{
+  var from=dayISO(new Date()),next='';
+  for(var i=1;i<=14&&!next;i++){var date=offset(from,i),item=dayPlan(date);if(item&&Array.isArray(item.exercises)&&item.exercises.length)next=date;}
+  if(next){var upcoming=dayPlan(next);kicker='Nästa pass · '+dayFrom(next).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');title=String(upcoming.name||upcoming.type).trim()||upcoming.type;summary=upcoming.type+' · '+planSummary(upcoming);}
+  else{
+   var last=state.history.filter(function(h){return !h.demo;}).sort(historyNewestFirst)[0];
+   if(last){kicker='Senaste pass';title=String(last.name||last.type).trim()||last.type;summary=pretty(last.date)+' · '+(Number(last.minutes)||0)+' min';}
+   else{kicker='Kom igång';title='Första passet';summary='Logga eller bygg ett pass';}
+  }
+ }
+ $('orbit-kicker').textContent=kicker;$('orbit-kind').textContent=title;$('orbit-summary').textContent=summary;
 }
 // Mallpass från loggen: pass som körts utan sparad mall blir återanvändbara mallar.
 function templateFromWorkout(workout){
@@ -1100,9 +1109,7 @@ function saveHistoryAsTemplate(){
  if(!persist()){state.templates=builderTemplates().filter(function(t){return t.id!==template.id;});return;}
  render();renderHistoryEditor();toast('Sparat som mallpass "'+template.name+'".');
 }
-function dayDateHtml(name,date){return '<span class="day-date"><small>'+name+'</small><strong>'+dayFrom(date).getDate()+'</strong></span>';}
-// Bock = genomfört, punkt = planerat, streck = vila.
-function dayMarkHtml(done,planned){return '<span class="day-mark'+(done?' is-done':planned?' is-planned':'')+'" aria-hidden="true">'+(done?'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':'')+'</span>';}
+var DONE_ICON='<svg class="tile-done" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 function render(){
  renderExploreTransfer();
  renderRecords();
@@ -1114,7 +1121,8 @@ function render(){
  startLauncher.dataset.hasPlan=p?'true':'false';
  $('hero-start-cta').textContent=p?'Starta':'Välj';
  startName.textContent=p?(String(p.name||p.type||'Pass').trim()||'Pass'):'Vila';
- startMain.textContent=heroSummary(p);
+ startMain.textContent=selected===dayISO(new Date())?'Dagens pass':pretty(selected);
+ renderHeroOrbit(p);
  startName.hidden=false;
  startName.title=startName.textContent;
  startButton.hidden=!p;
@@ -1122,20 +1130,18 @@ function render(){
  var today=dayISO(new Date()),monday=weekStart(selected);
  setText('training-week-label','Vecka '+isoWeekNumber(monday));
  setText('training-week-range',trainingWeekRangeText(monday));
- $('training-week-nav').classList.toggle('is-current',monday===weekStart(today));
+ $('sec-week').classList.toggle('is-current',monday===weekStart(today));
  $('week').innerHTML=DAYS.map(function(name,i){
   var date=offset(monday,i),logged=state.history.filter(function(h){return h.date===date&&!h.demo;}),left=logged.slice();
   // Planerade pass först, därefter loggade pass som inte var planerade.
   var items=[0,1].map(function(slot){var key=dayKey(date,slot);return {key:key,entry:plan(key),show:state.builderDrafts[key]||plan(key)};}).filter(function(item){return item.show;});
   items.forEach(function(item){var at=left.findIndex(function(h){return h.type===item.show.type;});item.done=at>=0;if(item.done)left.splice(at,1);});
   left.forEach(function(h){items.push({show:h,done:true,logId:h.id});});
-  var rows=items.map(function(item){
-   var label=String(item.show.name||'').trim()||item.show.type,count=(item.show.exercises||[]).length;
-   var meta=item.show.type+(item.logId&&item.show.minutes?' · '+item.show.minutes+' min':count?' · '+count+(count===1?' övning':' övningar'):'')+(item.entry||item.logId?'':' · utkast');
-   return '<div class="day-pass-row"><button type="button" class="day-pass" data-tone="'+(KIND_TONES[item.show.type]||'other')+'" '+(item.logId?'data-history="'+clean(item.logId)+'"':'data-day="'+item.key+'"')+' aria-label="'+clean(name+' '+dayFrom(date).getDate()+': '+label+' ('+item.show.type+')'+(item.done?', genomfört':''))+'">'+dayMarkHtml(item.done,true)+'<span class="day-pass-copy"><strong>'+clean(label)+'</strong><small>'+clean(meta)+'</small></span></button>'
-    +(item.entry?'<button type="button" class="icon-btn i-close" data-delete-day-plan="'+item.key+'" aria-label="Ta bort sparat passupplägg '+clean(item.entry.name||item.entry.type)+' för '+clean(name)+'"></button>':'')+'</div>';
-  }).join('')||'<button type="button" class="day-pass is-rest" data-day="'+date+'" aria-label="'+clean(name+' '+dayFrom(date).getDate())+': Vila. Bygg ett pass">'+dayMarkHtml(false,false)+'<span class="day-pass-copy"><strong>Vila</strong></span></button>';
-  return '<div class="day-row'+(date===today?' is-today':'')+'">'+dayDateHtml(name,date)+'<div class="day-passes">'+rows+'</div></div>';
+  var tiles=(items.length?items:[{key:date}]).slice(0,3).map(function(item,n){
+   var label=item.show?String(item.show.name||'').trim()||item.show.type:'Vila';
+   return '<button type="button" class="week-tile'+(item.show?'':' is-rest')+(n?' is-extra':'')+'"'+(item.show?' data-tone="'+(KIND_TONES[item.show.type]||'other')+'"':'')+' '+(item.logId?'data-history="'+clean(item.logId)+'"':'data-day="'+item.key+'"')+' aria-label="'+clean(name+' '+dayFrom(date).getDate()+': '+label+(item.show?' ('+item.show.type+')':'')+(item.done?', genomfört':''))+'">'+(n?'':'<small>'+name+'</small><strong>'+dayFrom(date).getDate()+'</strong>')+'<span>'+clean(label)+'</span>'+(item.done?DONE_ICON:'')+'</button>';
+  }).join('');
+  return '<div class="week-slot'+(date===today?' is-today':'')+'">'+tiles+'</div>';
  }).join('');
  var weekAgo=monday,weekEnd=offset(weekAgo,7);
  var weekHistory=state.history.filter(function(h){return h.date>=weekAgo&&h.date<weekEnd;});
@@ -1224,7 +1230,7 @@ function renderZen(){
  $('zen-week-hint').textContent='Vecka '+isoWeekNumber(monday);
  $('zen-week').innerHTML=DAYS.map(function(name,i){
   var date=offset(monday,i),routine=zenPlanForDate(kind,date),done=weekHistory.some(function(h){return h.date===date;});
-  return '<div class="day-row'+(date===today?' is-today':'')+'">'+dayDateHtml(name,date)+'<div class="day-passes"><button type="button" class="day-pass'+(routine?'':' is-rest')+'" data-zen-day="'+date+'" aria-label="Planera '+name+' '+pretty(date)+'">'+dayMarkHtml(done,!!routine)+'<span class="day-pass-copy"><strong>'+(routine?clean(routine.name):'Vila')+'</strong>'+(routine?'<small>'+routine.minutes+' min</small>':'')+'</span></button></div></div>';
+  return '<div class="week-slot'+(date===today?' is-today':'')+'"><button type="button" class="week-tile'+(routine?'':' is-rest')+'" data-zen-day="'+date+'" aria-label="Planera '+name+' '+pretty(date)+(done?', genomfört':'')+'"><small>'+name+'</small><strong>'+dayFrom(date).getDate()+'</strong><span>'+(routine?clean(routine.name):'Vila')+'</span>'+(done?DONE_ICON:'')+'</button></div>';
  }).join('');
  var zenBars=Array.from({length:7},function(_,i){
   var first=offset(currentMonday,-(6-i)*7),last=offset(first,7);
@@ -1457,12 +1463,11 @@ function renderWeekPlanner(){
  $('week-planner-days').innerHTML=DAYS.map(function(day,i){
   var slots=[i,i+7].filter(function(slot){return weekDraft[slot]||weekExpandedDay===slot;});if(!slots.length)slots=[i];
   var first=weekDraft[slots[0]],free=weekDraft[i]?i+7:i,canAdd=slots.length===1&&!!first&&weekExpandedDay===slots[0];
-  return '<article class="week-planner-day is-'+weekTypeClass(first)+'" data-week-day="'+i+'" data-week-date="'+offset(weekPlannerMonday,i)+'" data-week-plan-type="'+(first?first.type:'Vila')+'">'
+  return '<article class="week-planner-day" data-tone="'+(first?kindTone(first.type):'other')+'" data-week-day="'+i+'" data-week-date="'+offset(weekPlannerMonday,i)+'" data-week-plan-type="'+(first?first.type:'Vila')+'">'
    +slots.map(function(slot,n){return weekPassMarkup(slot,n>0,slots.length>1);}).join('')
    +(canAdd?'<button type="button" class="secondary week-day-add" data-week-toggle-day="'+free+'">＋ Pass till samma dag</button>':'')+'</article>';
  }).join('');
 }
-function weekTypeClass(entry){return entry?entry.type.toLocaleLowerCase('sv-SE'):'rest';}
 function weekPassMarkup(i,isSecond,shared){
  var day=DAYS[i%7],entry=weekDraft[i],expanded=weekExpandedDay===i,type=entry?entry.type:'Vila';
  var preview=entry&&entry.exercises.length?entry.exercises.slice(0,3).map(function(ex){return ex.name;}).join(' · ')+(entry.exercises.length>3?' +'+(entry.exercises.length-3):''):isSecond?'Välj träningsform nedan':'Ingen träning planerad';
@@ -1471,8 +1476,8 @@ function weekPassMarkup(i,isSecond,shared){
  var exerciseButtons=entry?weekExerciseChoices(entry).map(function(name){var chosen=entry.exercises.some(function(ex){return exerciseNameKey(ex.name)===exerciseNameKey(name);});return '<button type="button" class="pill" data-tone="'+kindTone(entry.type)+'" data-week-exercise="'+i+':'+encodeURIComponent(name)+'" aria-pressed="'+String(chosen)+'">'+clean(name)+'</button>';}).join(''):'';
  var templateButtons=builderTemplates().map(function(item){return '<button type="button" class="pill" data-tone="'+kindTone(item.type)+'" data-week-day-template="'+i+':'+clean(item.id)+'" aria-pressed="'+String(!!entry&&String(entry.templateId)===String(item.id))+'">'+clean(item.name)+'</button>';}).join('');
  var copyDest=weekCopyFrom===i?'<h4>Kopiera till</h4><div class="pill-row">'+DAYS.map(function(targetDay,targetIndex){return targetIndex===i%7?'':'<button type="button" class="pill" data-week-copy-target="'+targetIndex+'">'+targetDay+'</button>';}).join('')+'</div>':'';
- var dateCell=isSecond?'<span class="day-date"></span>':'<span class="day-date"><small>'+day+'</small><strong>'+dayFrom(offset(weekPlannerMonday,i%7)).getDate()+'</strong></span>';
- return '<div class="week-planner-pass" data-tone="'+(entry?kindTone(entry.type):'other')+'"><div class="week-day-top"><button type="button" class="week-day-open" data-week-toggle-day="'+i+'" aria-expanded="'+expanded+'" aria-label="'+(expanded?'Fäll ihop ':'Planera ')+day+(isSecond?', pass 2':'')+'">'+dateCell+dayMarkHtml(false,!!entry)+'<span class="week-day-pass day-pass-copy"><strong>'+(entry?clean(entry.name):isSecond?'Välj andra passet':'Vila')+'</strong>'+(entry?'<small>'+clean(entry.type+' · '+preview)+'</small>':isSecond||!loggedNames?'':'<small>Loggat: '+clean(loggedNames)+'</small>')+'</span><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>'
+ var dateCell=isSecond?'<span class="day-date"><small>Pass 2</small></span>':'<span class="day-date"><small>'+day+'</small><strong>'+dayFrom(offset(weekPlannerMonday,i%7)).getDate()+'</strong></span>';
+ return '<div class="week-planner-pass" data-tone="'+(entry?kindTone(entry.type):'other')+'"><div class="week-day-top"><button type="button" class="week-day-open" data-week-toggle-day="'+i+'" aria-expanded="'+expanded+'" aria-label="'+(expanded?'Fäll ihop ':'Planera ')+day+(isSecond?', pass 2':'')+'">'+dateCell+'<span class="week-day-pass day-pass-copy">'+(entry?'<em>'+entry.type+'</em>':'')+'<strong>'+(entry?clean(entry.name):isSecond?'Välj andra passet':'Vila')+'</strong>'+(entry?'<small>'+clean(preview)+'</small>':isSecond||!loggedNames?'':'<small>Loggat: '+clean(loggedNames)+'</small>')+'</span><svg class="i-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>'
   +(isSecond?'<span class="icon-btn" aria-hidden="true"></span>':'<button type="button" class="icon-btn week-planner-drag" data-week-drag="'+i%7+'" aria-label="Håll och dra '+day+'"><span class="drag-bars" aria-hidden="true"></span></button>')+'</div>'
   +'<div class="week-day-editor" '+(expanded?'':'hidden')+'><div class="pill-row week-day-type-grid">'+typeButtons+'</div>'
   +(templateButtons?'<h4>Mallpass</h4><div class="pill-row">'+templateButtons+'</div>':'')
