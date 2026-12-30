@@ -22,6 +22,22 @@
    - Ask one concise question if the target, intended result, or technical behavior is genuinely ambiguous.
    - Do not ask for confirmation when the request and desired result are already clear.
 
+## Learn after every task
+
+After each task, and whenever the user corrects something, run a short "learn" step before the final answer:
+
+1. Compare what was asked with what was changed. Anything changed that was not asked for: undo it, or name it in the answer.
+2. If the user corrected or disliked something, add one line under "Lessons" below (what went wrong → what to do instead). Update an existing line rather than adding a near-duplicate, and remove lines that no longer hold.
+3. Commit it together with the task. Read the lessons before starting the next task.
+
+### Lessons
+
+- **Keep to the request.** On Ingemar's page, do what Ingemar asked for and leave the rest as it is. Forwarded wishes from him set the scope; other ideas are suggestions only.
+- **Show before replacing a look.** For a restyle of a view someone already uses, send a screenshot of the proposal and wait for a yes before publishing, one view at a time. (2026-12-30: six suggestions were built and published at once; the start card, wave, week tiles, form cards and explore button had to be brought back.)
+- **Do not hide or move something he uses** (such as the Utforska övningar button) when simplifying.
+- **Simpler does not mean longer.** Replacing compact cards with full-width lists made the page too tall; compare page height before and after.
+- **Avoid the generic "AI look":** large tinted cards, bright pastel buttons, gradients and colour stripes on cards. Prefer black, thin neutral frames and colour only in small details.
+
 ## Tests: only on request (overrides the verification rules below)
 
 - Do **not** run test suites (node tests, WebKit/Playwright regression runs, CI polling) unless the user explicitly asks for tests. Just implement; the user tests himself.
