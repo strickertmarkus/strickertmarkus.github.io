@@ -3,10 +3,11 @@
  'use strict';
  function key(name){return String(name||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('sv-SE');}
  function group(name,hint){
-  if(['Push','Pull','Kondition'].indexOf(hint)>=0)return hint;
+  if(['Push','Pull','Ben','Kondition'].indexOf(hint)>=0)return hint;
   var nameKey=key(name);
   if(/löp|gång|cykl|cykel|roddmaskin|cardio|crosstrainer|simning|intervall/.test(nameKey))return 'Kondition';
   if(/rodd|marklyft|deadlift|curl|biceps|lats|chins|pull|rygg|face.?pull|hamstring|lårcurl/.test(nameKey))return 'Pull';
+  if(/knäböj|squat|benpress|benspark|utfall|vadpress|bulgar|leg ?press/.test(nameKey))return 'Ben';
   return 'Push';
  }
  function positive(value){return Number.isFinite(Number(value))&&Number(value)>0;}

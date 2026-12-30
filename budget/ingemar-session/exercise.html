@@ -511,6 +511,8 @@
        and completion state remain owned by the existing session runtime. */
     #session-modal[data-ingemar-tone="push"]{--ingemar-tone:#e65c66;--ingemar-tone-soft:#f29ba1;--ingemar-tone-rgb:230,92,102}
     #session-modal[data-ingemar-tone="pull"]{--ingemar-tone:#67E8F9;--ingemar-tone-soft:#CFFAFE;--ingemar-tone-rgb:34,211,238}
+    #session-modal[data-ingemar-tone="legs"]{--ingemar-tone:#86e0a0;--ingemar-tone-soft:#c9f2d4;--ingemar-tone-rgb:134,224,160}
+    #session-modal[data-ingemar-tone="vol"]{--ingemar-tone:#b79cff;--ingemar-tone-soft:#ddd0ff;--ingemar-tone-rgb:183,156,255}
     #session-modal[data-ingemar-tone="cardio"]{--ingemar-tone:#EF4444;--ingemar-tone-soft:#FCA5A5;--ingemar-tone-rgb:239,68,68}
     /* More specific than the older intro/ready/between-set theme rules,
        which intentionally use !important for the other family profiles. */
@@ -613,6 +615,12 @@
     #session-modal[data-ingemar-workout-tone="pull"]{
       --ingemar-workout-accent:#67e8f9;--ingemar-workout-soft:#cffafe;--ingemar-workout-rgb:34,211,238;
     }
+    #session-modal[data-ingemar-workout-tone="legs"]{
+      --ingemar-workout-accent:#86e0a0;--ingemar-workout-soft:#c9f2d4;--ingemar-workout-rgb:134,224,160;
+    }
+    #session-modal[data-ingemar-workout-tone="vol"]{
+      --ingemar-workout-accent:#b79cff;--ingemar-workout-soft:#ddd0ff;--ingemar-workout-rgb:183,156,255;
+    }
     #session-modal[data-ingemar-workout-tone="cardio"]{
       --ingemar-workout-accent:#ef4444;--ingemar-workout-soft:#fca5a5;--ingemar-workout-rgb:239,68,68;
     }
@@ -623,6 +631,12 @@
     }
     html.exercise-concept-pulse-home-v1[data-ingemar-workout-tone="pull"]{
       --ingemar-workout-accent:#67e8f9;--ingemar-workout-soft:#cffafe;--ingemar-workout-rgb:34,211,238;
+    }
+    html.exercise-concept-pulse-home-v1[data-ingemar-workout-tone="legs"]{
+      --ingemar-workout-accent:#86e0a0;--ingemar-workout-soft:#c9f2d4;--ingemar-workout-rgb:134,224,160;
+    }
+    html.exercise-concept-pulse-home-v1[data-ingemar-workout-tone="vol"]{
+      --ingemar-workout-accent:#b79cff;--ingemar-workout-soft:#ddd0ff;--ingemar-workout-rgb:183,156,255;
     }
     html.exercise-concept-pulse-home-v1[data-ingemar-workout-tone="cardio"]{
       --ingemar-workout-accent:#ef4444;--ingemar-workout-soft:#fca5a5;--ingemar-workout-rgb:239,68,68;
@@ -901,7 +915,7 @@ function syncIngemarSessionTone(){
  // original colour before, during and after the active set until rest starts.
  var intro=firstReady&&!resting&&!(pre&&pre.classList.contains('show'));
  var workoutTone=current&&current.kind==='cardio'?'cardio':
-    st.type==='Push'?'push':st.type==='Pull'?'pull':st.type==='Kondition'?'cardio':'';
+    ({Push:'push',Pull:'pull',Ben:'legs',Volym:'vol',Kondition:'cardio'})[st.type]||'';
  var tone=!intro&&!resting&&!transition&&current?workoutTone:'';
  if(workoutTone){
   modal.dataset.ingemarWorkoutTone=workoutTone;

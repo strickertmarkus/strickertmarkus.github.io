@@ -26,13 +26,15 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #training-view .day span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.15;max-width:100%;min-height:0;text-wrap:balance}
 @media(max-width:740px){#training-view .week .day{min-height:0;aspect-ratio:1/1.2;padding:3px 1px;gap:1px}#training-view .week .day small{font-size:8.5px}#training-view .week .day strong{margin:0;font-size:12px}#training-view .day span{font-size:8px}}
-#training-view .day[aria-pressed=true] span{color:#f29ba1}
-#training-view .week .day-slot{position:relative;min-width:0}
-#training-view .week .day-slot>.day{position:relative;width:100%;height:100%;box-sizing:border-box}
-#training-view .week .day .day-done{display:inline-block;width:6px;height:6px;margin:0 0 1px 5px;vertical-align:middle;border-radius:50%;--done:#f07a93;background:var(--done);box-shadow:0 0 6px var(--done),0 0 14px var(--done)}
-#training-view .week .day.pull .day-done{--done:#67e8f9}#training-view .week .day.cardio .day-done{--done:#f7a05e}
+#training-view .week{align-items:start}
+#training-view .week .day-slot{position:relative;min-width:0;display:grid;gap:3px}
+#training-view .week .day-slot>.day{position:relative;width:100%;box-sizing:border-box}
+#training-view .week .day-extra{min-width:0;width:100%;min-height:34px;padding:3px 2px;border:1px solid #ffffff17;border-radius:10px;background:#ffffff05;color:var(--text)}
+#training-view .week .day-extra span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:11px;line-height:1.15}
+@media(max-width:740px){#training-view .week .day-extra span{font-size:8px}}
+#training-view .week :is(.day,.day-extra)[data-tone] span{color:var(--day-soft)}
+#training-view .week .day .day-done{display:inline-block;width:6px;height:6px;margin:0 0 1px 5px;vertical-align:middle;border-radius:50%;--done:var(--day-tone);background:var(--done);box-shadow:0 0 6px var(--done),0 0 14px var(--done)}
 #training-view .week .day.is-done{border-color:#ffffff26}
-#training-view .week .day.is-done span{color:#d9cfd6}
 @media(max-width:740px){#training-view .week .day .day-done{width:5px;height:5px;margin-left:3px}}
 #training-view .week .day-slot>.day small{align-self:flex-start;margin-left:2px;white-space:nowrap}
 #training-view .week .day-delete{position:absolute;z-index:1;right:2px;top:2px;display:grid;place-items:center;width:23px;height:23px;min-width:23px;min-height:23px;padding:0;border:1px solid #bd718042;border-radius:7px;background:#191722ed;color:#dca1b2;font-size:15px;font-weight:500;line-height:1;touch-action:manipulation}
@@ -58,12 +60,12 @@ dialog .modal-actions button{min-width:0;max-width:100%;white-space:normal;overf
 .week-planner-guide{display:grid;grid-template-columns:auto 1fr auto 1fr auto;gap:8px;align-items:center;margin:2px 2px 14px}.week-planner-guide span{display:flex;align-items:center;gap:6px;color:#9b98a5;font-size:9px;font-weight:700;white-space:nowrap}.week-planner-guide b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #ad415951;background:#ad41590b;color:#c5889b;font-size:9px}.week-planner-guide em{font-style:normal}.week-planner-guide i{height:1px;background:linear-gradient(90deg,#ad41592c,#94e8eb28)}
 .week-planner-overview{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px;padding:12px 14px;border:1px solid #ffffff12;border-radius:14px;background:linear-gradient(135deg,#ad415908,#94e8eb05)}.week-planner-overview small{display:block;color:#817d8b;font-size:8px;letter-spacing:.13em}.week-planner-overview strong{display:block;margin-top:5px;font-size:17px;font-weight:620}.week-planner-overview>span{max-width:270px;color:#918d9b;font-size:10px;line-height:1.4;text-align:right}
 .week-template-drawer{margin:0 0 13px;border:1px solid #ffffff10;border-radius:12px;background:#ffffff06;overflow:hidden}.week-template-drawer summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;color:#b9b5c0;font-size:10px;font-weight:700;cursor:pointer}.week-template-drawer summary::-webkit-details-marker{display:none}.week-template-drawer summary:after{content:"⌄";color:#777f8c;font-size:13px}.week-template-drawer[open] summary:after{transform:rotate(180deg)}.week-template-drawer summary small{margin-left:auto;color:#6f7784;font-size:8px;letter-spacing:.09em;text-transform:uppercase}.week-template-drawer-body{padding:0 11px 11px;border-top:1px solid #ffffff0d}.week-template-tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px;align-items:center;padding-top:10px}.week-template-tools select{height:42px;padding:0 12px;line-height:normal}.week-template-tools button{min-height:42px;white-space:nowrap}.week-planner-hint{display:block;margin-top:7px;color:#7f8793;font-size:9px}
-.week-planner-days{display:grid;gap:9px}.week-planner-day{--day-accent:#aeb8c5;--day-rgb:174,184,197;position:relative;border:1px solid rgba(var(--day-rgb),.18);border-radius:16px;background:linear-gradient(145deg,rgba(var(--day-rgb),.045),#ffffff06 52%,transparent);overflow:hidden;transition:border-color .18s,box-shadow .18s,opacity .16s}.week-planner-day:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:2px;border-radius:9px;background:var(--day-accent);box-shadow:0 0 13px rgba(var(--day-rgb),.42);opacity:.58}.week-planner-day.is-push{--day-accent:#e65c66;--day-rgb:230,92,102}.week-planner-day.is-pull{--day-accent:#67E8F9;--day-rgb:34,211,238}.week-planner-day.is-kondition{--day-accent:#ffbd82;--day-rgb:255,189,130}.week-planner-day.is-copy-source{border-color:rgba(var(--day-rgb),.58)}.week-planner-day.is-drag-source{opacity:.22}.week-planner-day.is-drag-target{border-color:#94e8eb80;background:#94e8eb0c;box-shadow:0 0 25px #55d7df15}
+.week-planner-days{display:grid;gap:9px}.week-planner-day{--day-accent:#aeb8c5;--day-rgb:174,184,197;position:relative;border:1px solid rgba(var(--day-rgb),.18);border-radius:16px;background:linear-gradient(145deg,rgba(var(--day-rgb),.045),#ffffff06 52%,transparent);overflow:hidden;transition:border-color .18s,box-shadow .18s,opacity .16s}.week-planner-day:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:2px;border-radius:9px;background:var(--day-accent);box-shadow:0 0 13px rgba(var(--day-rgb),.42);opacity:.58}:is(.week-planner-day,.week-planner-pass).is-rest{--day-accent:#aeb8c5;--day-rgb:174,184,197}:is(.week-planner-day,.week-planner-pass).is-push{--day-accent:#e65c66;--day-rgb:230,92,102}:is(.week-planner-day,.week-planner-pass).is-pull{--day-accent:#67E8F9;--day-rgb:34,211,238}:is(.week-planner-day,.week-planner-pass).is-ben{--day-accent:#86e0a0;--day-rgb:134,224,160}:is(.week-planner-day,.week-planner-pass).is-volym{--day-accent:#b79cff;--day-rgb:183,156,255}:is(.week-planner-day,.week-planner-pass).is-kondition{--day-accent:#ffbd82;--day-rgb:255,189,130}.week-planner-pass.is-second{border-top:1px solid #ffffff12}.week-planner-pass.is-second .week-day-card-top{grid-template-columns:minmax(0,1fr)}.week-day-add{display:block;min-height:36px;margin:-4px 10px 6px;padding:4px 2px;border:0;background:none;color:#aab2bd;font-size:12px;font-weight:600;text-align:left}.week-planner-day.is-copy-source{border-color:rgba(var(--day-rgb),.58)}.week-planner-day.is-drag-source{opacity:.22}.week-planner-day.is-drag-target{border-color:#94e8eb80;background:#94e8eb0c;box-shadow:0 0 25px #55d7df15}
 .week-day-card-top{display:grid;grid-template-columns:minmax(0,1fr) 38px;gap:7px;align-items:stretch;padding:10px 10px 7px}.week-day-open{width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) 18px;gap:10px;align-items:center;padding:0;border:0;background:transparent;color:inherit;text-align:left}.week-day-date{display:flex;flex-direction:column;align-items:flex-start}.week-day-date small{color:#85818f;font-size:8px;letter-spacing:.12em;text-transform:uppercase}.week-day-date strong{margin-top:3px;color:#e9e3e8;font-size:15px;font-weight:730}.week-day-pass{min-width:0}.week-day-kind{display:inline-flex;align-items:center;gap:5px;color:var(--day-accent);font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.week-day-kind:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--day-accent);box-shadow:0 0 8px var(--day-accent)}.week-day-pass strong{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:650}.week-day-pass small{display:block;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8d8995;font-size:9px}.week-day-open-arrow{color:#676f7c;font-size:13px}
 .week-planner-drag{width:38px;height:100%;min-height:52px;padding:0;border:1px solid #ffffff14;border-radius:10px;background:#ffffff09;color:#8b929e;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;display:grid;place-items:center}.week-planner-drag:active{color:#d9fcfd;border-color:#94e8eb62}.week-planner-drag-bars{width:14px;display:grid;gap:3px;pointer-events:none}.week-planner-drag-bars i{height:2px;border-radius:99px;background:currentColor}
 .week-day-quick{width:calc(100% - 20px);margin:0 10px 9px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;padding:7px 10px;border:1px solid rgba(var(--day-rgb),.14);border-radius:10px;background:rgba(var(--day-rgb),.035);color:#aaa5b2;font-size:9px;font-weight:700}.week-day-quick>span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.25}.week-day-quick>span:last-child{flex:0 0 auto}.week-day-quick b{color:var(--day-accent);font-size:10px}
 .week-day-editor{margin:0 10px 10px;padding:12px;border:1px solid rgba(var(--day-rgb),.16);border-radius:13px;background:#080d15a8}.week-day-editor[hidden]{display:none!important}.week-planner-step+.week-planner-step{margin-top:14px;padding-top:13px;border-top:1px solid #ffffff0d}.week-planner-step-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px;margin-bottom:8px}.week-planner-step-head b{min-width:0;color:#dcd4da;font-size:10px;letter-spacing:.07em;overflow-wrap:anywhere}.week-planner-step-head span{min-width:0;color:#777f8b;font-size:9px;text-align:right;white-space:normal;overflow-wrap:anywhere}
-.week-day-type-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.week-day-type-grid button{min-width:0;max-width:100%;min-height:36px;padding:7px 5px;border:1px solid #ffffff13;border-radius:10px;background:#ffffff09;color:#8e929b;font-size:9px;font-weight:750;white-space:normal;overflow-wrap:anywhere;line-height:1.15}.week-day-type-grid button[data-week-type$=":Push"][aria-pressed=true],#builder .type-pills button[data-type="Push"][aria-pressed=true]{border-color:#e65c667a;background:#e65c661d;color:#f29ba1}.week-day-type-grid button[data-week-type$=":Pull"][aria-pressed=true],#builder .type-pills button[data-type="Pull"][aria-pressed=true]{border-color:#67E8F95e;background:#67E8F910;color:#CFFAFE}.week-day-type-grid button[data-week-type$=":Kondition"][aria-pressed=true],#builder .type-pills button[data-type="Kondition"][aria-pressed=true]{border-color:#ffbd825e;background:#ffbd8210;color:#ffe0c2}.week-day-type-grid button[data-week-type$=":Vila"][aria-pressed=true]{border-color:#ffffff2b;background:#ffffff08;color:#d4d7dc}
+.week-day-type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.week-day-type-grid button{min-width:0;max-width:100%;min-height:36px;padding:7px 5px;border:1px solid #ffffff13;border-radius:10px;background:#ffffff09;color:#8e929b;font-size:9px;font-weight:750;white-space:normal;overflow-wrap:anywhere;line-height:1.15}.week-day-type-grid button[data-week-type$=":Push"][aria-pressed=true],#builder .type-pills button[data-type="Push"][aria-pressed=true]{border-color:#e65c667a;background:#e65c661d;color:#f29ba1}.week-day-type-grid button[data-week-type$=":Pull"][aria-pressed=true],#builder .type-pills button[data-type="Pull"][aria-pressed=true]{border-color:#67E8F95e;background:#67E8F910;color:#CFFAFE}.week-day-type-grid button[data-week-type$=":Ben"][aria-pressed=true],#builder .type-pills button[data-type="Ben"][aria-pressed=true]{border-color:#86e0a05e;background:#86e0a012;color:#c9f2d4}.week-day-type-grid button[data-week-type$=":Volym"][aria-pressed=true],#builder .type-pills button[data-type="Volym"][aria-pressed=true]{border-color:#b79cff5e;background:#b79cff14;color:#ddd0ff}.week-day-type-grid button[data-week-type$=":Kondition"][aria-pressed=true],#builder .type-pills button[data-type="Kondition"][aria-pressed=true]{border-color:#ffbd825e;background:#ffbd8210;color:#ffe0c2}.week-day-type-grid button[data-week-type$=":Vila"][aria-pressed=true]{border-color:#ffffff2b;background:#ffffff08;color:#d4d7dc}
 .week-exercise-grid{display:flex;flex-wrap:wrap;gap:6px}.week-exercise-grid button{min-width:0;max-width:100%;min-height:31px;padding:6px 9px;border:1px solid #ffffff13;border-radius:999px;background:#ffffff09;color:#898f99;font-size:9px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}.week-exercise-grid button[aria-pressed=true]{border-color:rgba(var(--day-rgb),.52);background:rgba(var(--day-rgb),.1);color:var(--day-accent)}.week-exercise-grid button[aria-pressed=true]:before{content:"✓";margin-right:5px}.week-day-template-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.week-day-template-chips:empty{display:none}.week-day-template-chips button{min-width:0;max-width:100%;min-height:29px;padding:5px 8px;border:1px dashed #ffffff20;border-radius:9px;background:transparent;color:#8c929c;font-size:8px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}
 .week-day-builder-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.week-day-open-builder{width:100%;min-width:0;max-width:100%;min-height:39px;border:1px solid rgba(var(--day-rgb),.42);border-radius:10px;background:rgba(var(--day-rgb),.08);color:var(--day-accent);padding:8px 11px;font-size:10px;font-weight:750;white-space:normal;overflow-wrap:anywhere;line-height:1.2}.week-day-tools{display:flex;gap:6px;flex-wrap:wrap}.week-day-tools button{min-width:0;max-width:100%;min-height:34px;padding:6px 9px;border:1px solid #ffffff13;border-radius:9px;background:#ffffff09;color:#9298a2;font-size:9px;white-space:normal;overflow-wrap:anywhere;line-height:1.2}.week-day-tools .week-day-clear{color:#8d4c64}.week-copy-destinations{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px;padding:8px;border:1px solid #94e8eb25;border-radius:10px;background:#94e8eb06}.week-copy-destinations span{width:100%;color:#8fa9ad;font-size:8px;letter-spacing:.08em;text-transform:uppercase}.week-copy-destinations button{min-width:38px;min-height:30px;padding:5px 7px;border:1px solid #94e8eb32;border-radius:8px;background:#94e8eb08;color:#aeeaec;font-size:9px}
 .week-planner-actions{position:sticky;bottom:-1px;z-index:2;padding:13px 0 2px;background:linear-gradient(180deg,transparent,#101521 21%)}.week-planner-actions .primary{white-space:normal;overflow-wrap:anywhere;box-shadow:0 0 23px #982f4518}.week-planner-drag-ghost{position:fixed!important;top:0;left:0;width:min(250px,66vw);padding:13px 15px;border-radius:13px;z-index:2147482600!important;pointer-events:none!important;margin:0!important;opacity:.98;background:#121a26!important;border:1px solid #94e8eb78!important;box-shadow:0 18px 45px #000c,0 0 28px #58d8df20!important;will-change:transform}.week-planner-drag-ghost strong,.week-planner-drag-ghost small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.week-planner-drag-ghost strong{font-size:12px;color:#daf9fa}.week-planner-drag-ghost small{margin-top:4px;font-size:10px;color:#a1acb8}
@@ -175,10 +177,11 @@ html.ingemar-builder-drag-active,html.ingemar-builder-drag-active *{-webkit-user
 #builder .builder-mode-switch button{flex:1;min-height:34px;padding:7px;border:1px solid transparent;border-radius:9px;background:transparent;color:#a89eaa;font-size:12px}
 #builder .builder-mode-switch button[aria-pressed=true]{border-color:#b7657b65;background:#ad415917;color:#eab2c2;box-shadow:0 0 12px #ad41590b}
 #builder .builder-type-field,#builder .builder-date-field,#builder .builder-name-field{display:flex;align-items:center;gap:7px}
-#builder .type-pills{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+#builder .type-pills{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0}
 #builder .type-pills .pill{min-width:0;min-height:32px;padding:6px 4px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff04;font-size:11px}
 #builder .type-pills .pill.active{border-color:#b7657b6b;background:#ad41591b;color:#f3c9d7}
-#builder .type-pills .pill.active[data-type=Pull]{border-color:#76cfd55c;background:#76cfd510;color:#bdf3f5}
+@media(max-width:600px){#builder .builder-type-field{display:block}#builder .builder-type-field>label{margin:0 0 6px}#builder .type-pills .pill{min-height:38px}}
+@media(max-width:350px){#builder .type-pills,#history-editor .log-type-pills{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #builder .builder-date-control{flex:0 1 210px;width:min(210px,100%);height:35px;border-radius:9px;background:#0b1019}
 #builder .builder-date-text{font-size:13px}
 #builder .builder-name-field input{flex:1;max-width:460px;min-height:36px;height:36px;padding:6px 10px;font-size:16px}
@@ -213,6 +216,8 @@ html.ingemar-builder-drag-active,html.ingemar-builder-drag-active *{-webkit-user
 #builder .builder-card-summary{display:none;font-size:10px;color:#a19ba9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #builder .exercise-card.is-collapsed .builder-card-summary{display:block}
 #builder .builder-row-tools{display:flex;align-items:center;gap:5px;flex:0 0 auto;margin-left:auto}
+#builder .builder-row-history{display:grid;place-items:center;width:33px;min-width:33px;height:34px;min-height:34px;padding:0;border:0;background:none;color:var(--form-accent)}
+#builder .builder-row-history svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #builder .builder-row-drag{display:grid;place-items:center;width:33px;min-width:33px;height:34px;min-height:34px;padding:0;border:1px solid #ffffff1c;border-radius:9px;background:#ffffff05;color:#a0a0ac;touch-action:none;cursor:grab}
 #builder .builder-card-menu{position:relative;flex:0 0 33px;z-index:1}
 #builder .builder-card-menu[open]{z-index:15}
@@ -224,6 +229,7 @@ html.ingemar-builder-drag-active,html.ingemar-builder-drag-active *{-webkit-user
 #builder .builder-card-body{min-width:0;padding-top:9px;border-top:1px solid #ffffff10}
 #builder .builder-card-body[hidden]{display:none!important}
 #builder .exercise-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,auto);align-items:center;gap:6px;margin:0 0 8px}
+#builder .exercise-fields.is-name-only,#history-editor .log-editor-exercise .exercise-fields.is-name-only{grid-template-columns:minmax(0,1fr)}
 #builder .builder-exercise-name-input{min-height:36px;height:36px;padding:5px 32px 5px 9px;border-radius:9px;background:#0a1019;font-size:16px;text-overflow:ellipsis}
 #builder .builder-exercise-name-chevron{top:3px;right:3px;height:calc(100% - 6px);width:27px}
 #builder .metric-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
@@ -326,7 +332,8 @@ html.ingemar-builder-drag-active,html.ingemar-builder-drag-active *{-webkit-user
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-#training-view .training-kind-cards{gap:10px}
+#training-view .training-kind-cards{gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:740px){#training-view .training-kind-cards{gap:7px;grid-template-columns:repeat(6,minmax(0,1fr))}#training-view .training-kind-card{grid-column:span 2}#training-view .training-kind-card:nth-child(n+4){grid-column:span 3}}
 #training-view .training-kind-card{--kind-rgb:192,82,99;--kind-accent:#e6a0b2;display:flex;flex-direction:column;min-height:148px;padding:13px 14px;border-color:rgba(var(--kind-rgb),.23);background:linear-gradient(140deg,rgba(var(--kind-rgb),.055),transparent 65%),#0b0e15}
 #training-view .training-kind-card.pull{--kind-rgb:103,232,249;--kind-accent:#a6eef6}
 #training-view .training-kind-card.cardio{--kind-rgb:247,160,94;--kind-accent:#f9bd88}
@@ -389,7 +396,7 @@ html.ingemar-builder-drag-active,html.ingemar-builder-drag-active *{-webkit-user
 @media(max-width:600px){.explore-import{padding:16px}.explore-import-fields{grid-template-columns:1fr}.explore-import-actions>*{width:100%}}
 
 </style>
-<link rel="stylesheet" href="ingemar-preview-modes.css?v=20261031-menu-1"><link rel="stylesheet" href="ingemar-zen-session.css?v=20261013-zen-3">
+<link rel="stylesheet" href="ingemar-preview-modes.css?v=20261230-kinds-1"><link rel="stylesheet" href="ingemar-zen-session.css?v=20261013-zen-3">
 
 <style id="ingemar-log-editor-styles">
 /* Training log controls share the existing Ingemar dialog design and field sizes. */
@@ -430,14 +437,14 @@ dialog .field input,dialog .field select,dialog .field textarea{max-width:100%;m
 #pr-trend-change[data-trend=up]{color:#a5d4b5}#pr-trend-change[data-trend=down]{color:#d9a0a0}
 .pr-trend-edit{margin-top:9px;padding:6px 0;border:0;background:none;color:#b49aa6;font-size:11px;font-weight:600;text-decoration:underline;text-decoration-color:#ffffff30;text-underline-offset:3px}
 .pr-trend-empty{margin:10px 0 2px;font-size:12px;color:#8f8796}
-.pp-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pp-split-item{min-width:0;padding:2px 0}.pp-split-item small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a96a6}.pp-split-item strong{display:inline-block;margin:4px 8px 0 0;font-size:19px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}.pp-split-item em{font-style:normal;font-size:11px;color:#8a96a6;white-space:nowrap}.pp-split-item.push strong{color:#e3a3b0}.pp-split-item.pull strong{color:#c8f7f8}.pp-split-item.pull{padding-left:10px;border-left:1px solid #ffffff10}
-.pp-volume-panel .pp-balance-track{margin:11px 0 5px}.pp-volume-panel .pp-balance-caption{font-size:10.5px;color:#8a96a6}
+.pp-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pp-split-item{min-width:0;padding:2px 0}.pp-split-item small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8a96a6}.pp-split-item strong{display:inline-block;margin:4px 8px 0 0;font-size:19px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}.pp-split-item em{font-style:normal;font-size:11px;color:#8a96a6;white-space:nowrap}.pp-split-item strong{color:var(--day-soft)}.pp-split-item:nth-child(even){padding-left:10px;border-left:1px solid #ffffff10}
+.pp-volume-panel .pp-balance-track{display:flex;gap:2px;margin:11px 0 5px;background:#ffffff0d}.pp-volume-panel .pp-balance-caption{font-size:10.5px;color:#8a96a6}
 .pp-volume-panel .pp-chart{height:150px}
 @media(max-width:740px){.pp-volume-panel .pp-chart{height:140px}.pp-split-item strong{font-size:17px}}
 .pr-row{--tone:240,122,147;position:relative;padding-left:17px}.pr-row[data-tone=pull]{--tone:103,232,249}.pr-row[data-tone=cardio]{--tone:247,160,94}
 .pr-row::before{content:"";position:absolute;left:7px;top:11px;bottom:11px;width:3px;border-radius:3px;background:rgb(var(--tone));box-shadow:0 0 8px rgba(var(--tone),.5)}
 .pr-row .pr-value,.pr-group-top strong{color:#f3e9ee}.pr-group-top{--tone:240,122,147}.pr-group-top[data-tone=pull]{--tone:103,232,249}.pr-group-top[data-tone=cardio]{--tone:247,160,94}
-.pr-legend{display:flex;gap:14px;margin:-4px 0 10px;font-size:11px;color:#958e9b}.pr-legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+.pr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:-4px 0 10px;font-size:11px;color:#958e9b}.pr-legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
 .pr-row:hover{background:#ffffff05}.pr-name{min-width:0}.pr-name strong{display:block;font-size:13px;font-weight:600;overflow-wrap:anywhere;line-height:1.3}.pr-name small{display:block;color:#908995;font-size:10px;margin-top:2px}
 .pr-value{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;font-weight:650;color:#e4bac4}.pr-value small{display:block;font-size:10px;font-weight:500;margin-top:2px}.pr-gain{display:inline-block!important;margin-top:3px!important;padding:1px 6px;border-radius:999px;background:#a5d4b514;color:#a5d4b5;font-weight:650!important}.pr-edit-icon{width:14px;height:14px;color:#a1808e}.pr-empty{grid-column:1/-1;margin:4px 0;font-size:12px;line-height:1.6;color:#9c909d}
 @media(max-width:740px){.pr-section-head h2{font-size:20px}.pr-section-head>.secondary{font-size:11px;padding:9px 11px}}
@@ -521,8 +528,8 @@ dialog .field input,dialog .field select,dialog .field textarea{max-width:100%;m
 #history-editor .log-editor-meta>.field:nth-child(3){grid-area:name}
 #history-editor .log-editor-meta>.field:nth-child(4){grid-area:minutes}
 #history-editor .log-editor-type-label{display:block;margin:0 0 5px;color:#a9a1ae;font-size:10px;font-weight:650}
-#history-editor .log-type-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
-#history-editor .log-type-pills .pill{display:grid;place-items:center;min-width:0;width:100%;min-height:39px;padding:7px 5px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff04;color:#c3bcc7;font-size:12px;font-weight:700;line-height:1.25;white-space:normal;overflow-wrap:normal}
+#history-editor .log-type-pills{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0}
+#history-editor .log-type-pills .pill{display:grid;place-items:center;min-width:0;width:100%;min-height:39px;padding:7px 2px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff04;color:#c3bcc7;font-size:11px;font-weight:700;line-height:1.25;white-space:normal;overflow-wrap:normal}
 #history-editor .log-type-pills .pill[data-log-type="Övrigt"]{grid-column:1/-1}
 #history-editor .log-type-pills .pill.active{border-color:rgba(var(--form-rgb),.50);background:rgba(var(--form-rgb),.12);color:var(--form-accent);box-shadow:0 0 13px rgba(var(--form-rgb),.075)}
 @media(max-width:350px){#history-editor .log-type-pills{gap:5px}#history-editor .log-type-pills .pill{font-size:11px;padding-inline:3px}}
@@ -693,6 +700,27 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 #plan-preview{width:min(660px,calc(100dvw - 24px));--preview-rgb:230,92,102;--preview-soft:#f29ba1}
 #plan-preview[data-preview-tone="pull"]{--preview-rgb:34,211,238;--preview-soft:#CFFAFE}
 #plan-preview[data-preview-tone="cardio"]{--preview-rgb:255,189,130;--preview-soft:#ffe0c2}
+#plan-preview[data-preview-tone="legs"]{--preview-rgb:134,224,160;--preview-soft:#c9f2d4}
+#plan-preview[data-preview-tone="vol"]{--preview-rgb:183,156,255;--preview-soft:#ddd0ff}
+/* Träningsformernas färger. Ben är grön och Volym lila; Push, Pull och Kondition har sina regler vid varje del. */
+:is(.day,.day-extra,.day-done,.pp-split-item)[data-tone]{--day-tone:#f07a93;--day-soft:#f0aab4}
+:is(.day,.day-extra,.day-done,.pp-split-item)[data-tone=pull]{--day-tone:#67e8f9;--day-soft:#c8f7f8}
+:is(.day,.day-extra,.day-done,.pp-split-item)[data-tone=legs]{--day-tone:#86e0a0;--day-soft:#c9f2d4}
+:is(.day,.day-extra,.day-done,.pp-split-item)[data-tone=vol]{--day-tone:#b79cff;--day-soft:#ddd0ff}
+:is(.day,.day-extra,.day-done,.pp-split-item)[data-tone=cardio]{--day-tone:#f7a05e;--day-soft:#f9cda6}
+:is(.day,.day-extra,.day-done,.pp-split-item)[data-tone=other]{--day-tone:#b4a9c4;--day-soft:#d9cfd6}
+:is(#builder,#history-editor,#pass-summary)[data-tone=legs]{--form-rgb:134,224,160;--form-accent:#c9f2d4}
+:is(#builder,#history-editor,#pass-summary)[data-tone=vol]{--form-rgb:183,156,255;--form-accent:#ddd0ff}
+#training-view .training-kind-card.legs,#training-view .training-kind-detail[data-tone=legs]{--kind-rgb:134,224,160;--kind-accent:#b4ecc4}
+#training-view .training-kind-card.vol,#training-view .training-kind-detail[data-tone=vol]{--kind-rgb:183,156,255;--kind-accent:#d0c0ff}
+#training-view .hero-pass-symbol[data-kind="Ben"]{background:#86e0a014;border-color:#86e0a034;color:#a6eabb}
+#training-view .hero-pass-symbol[data-kind="Volym"]{background:#b79cff14;border-color:#b79cff34;color:#cdbcff}
+:is(.pr-row,.pr-group-top)[data-tone=legs]{--tone:134,224,160}:is(.pr-row,.pr-group-top)[data-tone=vol]{--tone:183,156,255}
+.pr-trend[data-tone=legs]{--tone-rgb:134,224,160}.pr-trend[data-tone=vol]{--tone-rgb:183,156,255}.pr-trend[data-tone=cardio]{--tone-rgb:247,160,94}
+#history .log-row[data-tone=legs]{--tone:#86e0a0}#history .log-row[data-tone=vol]{--tone:#b79cff}
+.training-chart-panel .pr-legend{margin:14px 0 6px}
+#exercise-history{width:min(480px,calc(100dvw - 20px))}#exercise-history .modal-head{align-items:center}#exercise-history .modal-head h2{margin:0;min-width:0;overflow-wrap:anywhere}#exercise-history .pr-trend{padding:0;border:0;background:none}
+.ex-history-list{list-style:none;margin:8px 0 0;padding:0}.ex-history-list li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #ffffff10}.ex-history-list li.pr-trend-empty{display:block;border:0}.ex-history-list time{color:#a39dab;font-size:12px}
 #plan-preview .modal-head .eyebrow{color:var(--preview-soft)}
 #plan-preview-meta{margin:6px 0 0}
 #plan-preview-summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;color:var(--preview-soft);font-size:11px}
@@ -723,7 +751,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/11.0.2/firebase-database-compat.js"></script>
-<link rel="stylesheet" href="ingemar-quick-timer.css?v=20261030-live-log-1">
+<link rel="stylesheet" href="ingemar-quick-timer.css?v=20261230-kinds-1">
 <link rel="stylesheet" href="ui-motion.css?v=20261020-surfaces-3">
 <script defer src="ui-motion.js?v=20261108-rest-1"></script>
 </head>
@@ -783,27 +811,24 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
       </div>
     </div>
   </div>
-  <section id="explore-import" class="explore-import" hidden aria-labelledby="explore-import-title"><div class="eyebrow">FRÅN UTFORSKA TRÄNING</div><h2 id="explore-import-title" tabindex="-1">Ditt passförslag</h2><p id="explore-import-summary"></p><div id="explore-import-controls"><div class="explore-import-fields"><label>Datum för passet<input type="date" id="explore-import-date" required></label><label>Passkategori<select id="explore-import-type"><option>Push</option><option>Pull</option><option>Kondition</option></select></label></div><p id="explore-import-note"></p><div class="explore-import-actions"><button type="button" class="primary" id="explore-import-open">Öppna &amp; anpassa</button><button type="button" class="secondary" id="explore-import-template">Öppna som nytt mallpass</button><button type="button" class="ghost" id="explore-import-cancel">Avbryt</button></div></div><a href="pulse-exercise-guide.html?user=ingemar#programs" id="explore-import-retry" hidden>← Till Utforska träning</a></section>
+  <section id="explore-import" class="explore-import" hidden aria-labelledby="explore-import-title"><div class="eyebrow">FRÅN UTFORSKA TRÄNING</div><h2 id="explore-import-title" tabindex="-1">Ditt passförslag</h2><p id="explore-import-summary"></p><div id="explore-import-controls"><div class="explore-import-fields"><label>Datum för passet<input type="date" id="explore-import-date" required></label><label>Passkategori<select id="explore-import-type"><option>Push</option><option>Pull</option><option>Ben</option><option>Volym</option><option>Kondition</option></select></label></div><p id="explore-import-note"></p><div class="explore-import-actions"><button type="button" class="primary" id="explore-import-open">Öppna &amp; anpassa</button><button type="button" class="secondary" id="explore-import-template">Öppna som nytt mallpass</button><button type="button" class="ghost" id="explore-import-cancel">Avbryt</button></div></div><a href="pulse-exercise-guide.html?user=ingemar#programs" id="explore-import-retry" hidden>← Till Utforska träning</a></section>
   <div class="section-head kinds-head"><h2>Träningsformer</h2><a class="explore-link" href="pulse-exercise-guide.html?user=ingemar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4 13.3 13.3 8.4 15.6 10.7 10.7Z"/></svg><span>Utforska övningar</span></a></div>
   <div class="choices training-kind-cards" id="training-kind-cards"></div><section class="training-kind-detail" id="training-kind-detail" hidden aria-live="polite"></section>
   <div class="stats"><div class="panel stat"><div class="stat-label" id="stat-week-label">Pass denna vecka</div><strong><span id="stat-week">0</span><small>/<span id="stat-week-goal">4</span></small></strong><div class="sub stat-goal-tools"><button type="button" data-goal-adjust="-1" aria-label="Minska veckomål">−</button><span>mål</span><button type="button" data-goal-adjust="1" aria-label="Öka veckomål">＋</button></div></div><div class="panel stat"><div class="stat-label" id="stat-time-label">Tid</div><strong id="stat-minutes">0<small>min</small></strong><div class="sub">denna vecka</div></div><div class="panel stat"><div class="stat-label">Totalt</div><strong id="stat-total">0</strong><div class="sub">pass</div></div><div class="panel stat"><div class="stat-label">Senaste</div><strong id="stat-last">–</strong><div class="sub" id="stat-last-kind">Inget registrerat</div></div></div>
   <div class="section-head" id="sec-week"><h2>Veckoplan</h2><div class="week-head-actions"><button type="button" class="ghost" data-action="edit-selected-day">Redigera vald dag</button><button type="button" class="secondary week-plan-button" data-action="plan-week">Planera vecka ↗</button></div></div><div class="training-week-nav" id="training-week-nav" role="group" aria-label="Välj träningsvecka"><button type="button" class="training-week-arrow" data-training-week-shift="-1" aria-label="Föregående vecka">‹</button><div class="training-week-period" aria-live="polite" aria-atomic="true"><strong id="training-week-label">Vecka</strong><span id="training-week-range"></span></div><button type="button" class="training-week-arrow" data-training-week-shift="1" aria-label="Nästa vecka">›</button><button type="button" class="training-week-today" data-training-week-today="true" aria-label="Visa aktuell vecka och dagens datum">Idag</button></div><div class="week" id="week" aria-label="Veckans pass"></div>
-  <p class="hint week-tap-hint">Tryck på en dag för att bygga eller redigera passet.</p>
-  <div class="section-head"><h2>Framsteg</h2><span class="hint">Historik – fram till vald vecka</span></div><div class="panel training-chart-panel"><div class="training-chart-head"><div><div class="eyebrow">GENOMFÖRDA TRÄNINGSPASS</div><strong>7 veckor i rörelse</strong></div><span>Tryck på en stapel för exakt värde</span></div><div class="pulse-bar-shell"><div class="bars" id="bars" aria-label="Träningspass per vecka"></div><div class="chart-inspect bar-inspect" id="bars-inspect" role="status" aria-live="polite"></div></div></div>
-  <div class="section-head pp-section-head"><div><div class="eyebrow">PUSH / PULL · BELASTNING</div><h2>Jämför utvecklingen</h2></div><span class="hint">Fram till vald vecka</span></div>
-  <section class="pp-analytics" aria-label="Push och Pull träningsanalys">
+  <p class="hint week-tap-hint">Tryck på en dag för att bygga eller redigera passet. Under Planera vecka kan du lägga två pass på samma dag.</p>
+  <div class="section-head"><h2>Framsteg</h2><span class="hint">Historik – fram till vald vecka</span></div><div class="panel training-chart-panel"><div class="training-chart-head"><div><div class="eyebrow">GENOMFÖRDA TRÄNINGSPASS</div><strong>7 veckor i rörelse</strong></div><span>Tryck på en stapel för exakt värde</span></div><div class="pr-legend" data-kind-legend="all" aria-hidden="true"></div><div class="pulse-bar-shell"><div class="bars" id="bars" aria-label="Träningspass per vecka"></div><div class="chart-inspect bar-inspect" id="bars-inspect" role="status" aria-live="polite"></div></div></div>
+  <div class="section-head pp-section-head"><div><h2>Jämför utvecklingen</h2></div><span class="hint">Fram till vald vecka</span></div>
+  <section class="pp-analytics" aria-label="Belastning per träningsform">
     <div class="panel pp-volume-panel">
-      <div class="pp-panel-head"><div><span class="pp-kicker">TRÄNINGSVOLYM</span><h3>Push vs Pull</h3></div><div class="pp-legend" aria-label="Diagramförklaring"><span class="push"><i></i>Push</span><span class="pull"><i></i>Pull</span></div></div>
-      <div class="pp-chart-inspect-row" id="pp-volume-chart-inspect" role="status" aria-live="polite"></div><div class="pp-chart-shell"><div class="pp-chart" id="pp-volume-chart" aria-label="Träningsvolym Push jämfört med Pull de senaste åtta veckorna"></div></div>
-      <div class="pp-split">
-        <div class="pp-split-item push"><small id="pp-push-label">Push</small><strong id="pp-push-volume">–</strong><em id="pp-push-delta">–</em></div>
-        <div class="pp-split-item pull"><small id="pp-pull-label">Pull</small><strong id="pp-pull-volume">–</strong><em id="pp-pull-delta">–</em></div>
-      </div>
-      <div class="pp-balance-track" aria-hidden="true"><span id="pp-balance-push"></span><i></i></div>
-      <span class="pp-balance-caption" id="pp-balance-caption">Push / Pull</span>
+      <div class="pp-panel-head"><h3>Lyfta kilo</h3><div class="pp-legend" id="pp-legend" aria-label="Diagramförklaring"></div></div>
+      <div class="pp-chart-inspect-row" id="pp-volume-chart-inspect" role="status" aria-live="polite"></div><div class="pp-chart-shell"><div class="pp-chart" id="pp-volume-chart" aria-label="Lyfta kilo per träningsform de senaste åtta veckorna"></div></div>
+      <div class="pp-split" id="pp-split"></div>
+      <div class="pp-balance-track" id="pp-balance-track" aria-hidden="true"></div>
+      <span class="pp-balance-caption" id="pp-balance-caption"></span>
     </div>
   </section>
-  <div class="section-head pr-section-head" id="sec-records"><h2>Personliga rekord</h2><button type="button" class="secondary" data-action="new-record">＋ Lägg till rekord</button></div><div class="pr-legend" aria-hidden="true"><span style="--c:#f07a93">Push</span><span style="--c:#67e8f9">Pull</span><span style="--c:#f7a05e">Kondition</span></div><div id="personal-records" aria-live="polite"></div>
+  <div class="section-head pr-section-head" id="sec-records"><h2>Personliga rekord</h2><button type="button" class="secondary" data-action="new-record">＋ Lägg till rekord</button></div><div class="pr-legend" data-kind-legend="records" aria-hidden="true"></div><div id="personal-records" aria-live="polite"></div>
   <div class="section-head log-section-head" id="sec-log"><h2>Träningslogg</h2><div class="log-head-actions"><button type="button" class="secondary" data-action="new-history">＋ Logga pass</button></div></div><div class="history" id="history"></div>
 </section>
 <section id="zen-view" class="zen-view" data-kind="stretch" hidden>
@@ -905,6 +930,10 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
   <label class="builder-between-name" id="builder-between-name-wrap" hidden>Övning<input id="builder-between-name" maxlength="80" data-between-edit="global:name" placeholder="Exempelvis hopprep"></label>
  </div>
 </div><div id="exercise-list"></div><button type="button" class="secondary builder-add-exercise" data-action="add-exercise">＋ Lägg till övning</button><a class="exercise-guide-inline" href="pulse-exercise-guide.html?user=ingemar" target="_blank" rel="noopener">★ Utforska träning ↗</a><button type="button" class="secondary builder-new-template" data-action="new-template" hidden>＋ Skapa ny mall</button><div class="modal-actions builder-main-actions"><button type="button" class="ghost" data-action="close-builder">Tillbaka · behåll utkast</button><div class="right"><button type="button" class="secondary" id="builder-save-plan" data-action="save-plan">Spara upplägg</button><button type="button" class="primary" id="builder-start-from-builder" data-action="start-from-builder">Spara &amp; starta ↗</button></div></div></div></dialog>
+<dialog id="exercise-history" aria-labelledby="exercise-history-title">
+ <div class="modal-head"><h2 id="exercise-history-title">Övning</h2><button type="button" class="x" data-action="close-exercise-history" aria-label="Stäng">×</button></div>
+ <div class="modal-body"><div class="pr-trend" id="ex-history-trend"><div class="pr-trend-tabs" id="ex-history-tabs" role="group" aria-label="Välj mätvärde"></div><div class="pp-chart-inspect-row" id="ex-history-chart-inspect" role="status" aria-live="polite"></div><div class="pp-chart-shell pr-chart-shell"><div class="pp-chart pr-chart" id="ex-history-chart"></div></div></div><ol class="ex-history-list" id="ex-history-list"></ol></div>
+</dialog>
 <dialog id="plan-preview" aria-labelledby="plan-preview-title">
  <div class="modal-head"><div><span class="eyebrow">PASSÖVERSIKT</span><h2 id="plan-preview-title">Ditt pass</h2><p class="hint" id="plan-preview-meta"></p></div><button type="button" class="x" data-action="preview-back" aria-label="Tillbaka till passbyggaren">×</button></div>
  <div class="modal-body"><div id="plan-preview-summary"></div><ol id="plan-preview-list"></ol><div class="modal-actions"><button type="button" class="ghost" data-action="preview-back">Tillbaka &amp; redigera</button><div class="right"><button type="button" class="secondary" id="preview-save" data-action="preview-save">Spara pass</button><button type="button" class="primary" id="preview-start" data-action="preview-start">Spara &amp; starta ↗</button></div></div></div>
@@ -915,7 +944,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
  <div class="modal-body">
   <p class="hint">Lägg till ett äldre rekord som saknas i loggen. Rekord från genomförda styrkeset uppdateras automatiskt.</p>
   <div class="field"><label for="pr-edit-name">Övning</label><input id="pr-edit-name" maxlength="90" placeholder="Exempelvis Bänkpress"></div>
-  <div class="field"><label for="pr-edit-group">Träningsform</label><select id="pr-edit-group"><option>Push</option><option>Pull</option><option>Kondition</option></select></div>
+  <div class="field"><label for="pr-edit-group">Träningsform</label><select id="pr-edit-group"><option>Push</option><option>Pull</option><option>Ben</option><option>Kondition</option></select></div>
   <div class="field"><label for="pr-edit-weight">Rekordvikt (kg)</label><input id="pr-edit-weight" type="number" inputmode="decimal" min="0.5" max="9999" step="0.5"></div>
   <div class="field"><label for="pr-edit-date">Datum (valfritt)</label><div class="compact-date-control"><span class="compact-date-label" data-date-label-for="pr-edit-date" aria-hidden="true"></span><input id="pr-edit-date" type="date"></div></div>
   <div class="modal-actions"><button type="button" class="ghost log-editor-danger" data-action="remove-record" id="pr-edit-remove" hidden>Ta bort manuellt rekord</button><div class="right"><button type="button" class="secondary" data-action="cancel-record">Avbryt</button><button type="button" class="primary" data-action="save-record">Spara rekord ✓</button></div></div>
@@ -949,7 +978,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
   <div class="modal-actions"><button type="button" class="ghost log-editor-danger" id="log-edit-delete" data-action="log-delete">Ta bort pass</button><div class="right"><button type="button" class="secondary" id="log-edit-cancel" data-action="cancel-history-edit">Avbryt</button><button type="button" class="secondary" id="log-edit-to-template" data-action="history-to-template" hidden>Spara som mall</button><button type="button" class="primary" data-action="log-save">Spara ändringar ✓</button></div></div>
  </div>
 </dialog>
-<iframe id="family-session-frame" class="family-session-frame" data-src="ingemar-session/exercise.html?user=ingemar&v=20261021-preprogress-restore-1" title="Träningsläge" hidden></iframe>
+<iframe id="family-session-frame" class="family-session-frame" data-src="ingemar-session/exercise.html?user=ingemar&v=20261230-kinds-1" title="Träningsläge" hidden></iframe>
 <section id="zen-session" class="mode-screen zen-workout" data-kind="stretch" aria-labelledby="zen-session-title" hidden>
   <div class="zen-session-ambient" aria-hidden="true">
     <span class="zen-ambient-orb orb-a"></span><span class="zen-ambient-orb orb-b"></span>
@@ -1066,7 +1095,7 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 <dialog id="zen-complete" class="zen-editor-dialog zen-complete-dialog" aria-labelledby="zen-complete-title"><div class="modal-head"><div><span class="eyebrow">DIN STUND · SAMMANFATTNING</span><h2 id="zen-complete-title">Passet avslutat.</h2></div><button type="button" class="x" data-action="zen-complete-back" aria-label="Tillbaka">×</button></div><div class="modal-body"><p id="zen-complete-summary" class="zen-complete-summary"></p><fieldset class="zen-feeling-options"><legend>Hur kändes passet?</legend><label><input type="radio" name="zen-feeling" value="lighter"> Lite lättare</label><label><input type="radio" name="zen-feeling" value="calm"> Lugnare</label><label><input type="radio" name="zen-feeling" value="present"> Mer närvarande</label></fieldset><label class="field">Anteckning (valfritt)<textarea id="zen-complete-notes" rows="3" maxlength="1200"></textarea></label><div class="modal-actions"><button type="button" class="ghost" data-action="zen-complete-back">Tillbaka</button><div class="right"><button type="button" class="secondary" data-action="zen-complete-discard">Lämna utan att spara</button><button type="button" class="primary" data-action="zen-complete-save">Spara pass ✓</button></div></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="auth-config.js"></script>
-<script src="ingemar-records.js?v=20261011-compact-pr-2"></script>
+<script src="ingemar-records.js?v=20261230-kinds-1"></script>
 <script src="ingemar-account.js?v=20261016-training-audit-1"></script>
 <script>window.PULSE_EXPLORE_PROFILE='ingemar';</script><script src="pulse-explore.js?v=20261108-dock-2"></script>
 <script>
@@ -1074,7 +1103,11 @@ html[data-ingemar-auth="locked"] body>header,html[data-ingemar-auth="locked"] bo
 'use strict';
 var ZEN_AUDIO_VOLUME_KEY='ingemar-zen-audio-volume-v2';
 var DAYS=['Mån','Tis','Ons','Tor','Fre','Lör','Sön'];
-var TYPES=['Push','Pull','Kondition'];
+var TYPES=['Push','Pull','Ben','Volym','Kondition'];
+// En färg per träningsform, samma i veckoplan, passbyggare, logg och diagram.
+var KIND_TONES={Push:'push',Pull:'pull',Ben:'legs',Volym:'vol',Kondition:'cardio'};
+var TONE_COLORS={push:'#d95b65',pull:'#94e8eb',legs:'#86e0a0',vol:'#b79cff',cardio:'#f7a05e',other:'#b4a9c4'};
+function kindTone(type){return KIND_TONES[type]||'push';}
 var ZEN_ROUTINES={
  stretch:[
   {name:'Helkropp',minutes:8,description:'Mjuk rörlighet · 8 min',steps:[
@@ -1124,7 +1157,8 @@ function fmtSeconds(seconds){seconds=Math.max(0,Math.floor(Number(seconds)||0));
 function setText(id,value){var node=$(id),text=String(value);if(node&&node.textContent!==text)node.textContent=text;}
 function dayISO(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function validDay(iso){return /^\d{4}-\d{2}-\d{2}$/.test(iso)&&dayISO(dayFrom(iso))===iso;}
-function dayFrom(iso){var n=String(iso).split('-').map(Number);return new Date(n[0],n[1]-1,n[2]);}
+// Tål även nyckeln för dagens andra pass ("2026-12-30#2").
+function dayFrom(iso){var n=String(iso).slice(0,10).split('-').map(Number);return new Date(n[0],n[1]-1,n[2]);}
 function offset(iso,n){var d=dayFrom(iso);d.setDate(d.getDate()+n);return dayISO(d);}
 function weekStart(iso){var d=dayFrom(iso);d.setDate(d.getDate()-((d.getDay()+6)%7));return dayISO(d);}
 function pretty(iso){return dayFrom(iso).toLocaleDateString('sv-SE',{day:'numeric',month:'short'});}
@@ -1137,6 +1171,8 @@ function freshSet(weight,reps,minutes){return {id:uid(),weight:weight===null?nul
 function exercise(name,mode,values){return {id:uid(),name:name,mode:mode,sets:values.map(function(v){return freshSet(v[0],v[1],v[2]);})};}
 function template(type){
  if(type==='Pull')return [exercise('Latsdrag','kg',[[48,12],[52,10],[55,8]]),exercise('Sittande rodd','kg',[[40,12],[45,10],[50,8]]),exercise('Hantelcurl','kg',[[12,12],[14,10],[14,8]])];
+ if(type==='Ben')return [exercise('Benpress','kg',[[null,12],[null,10],[null,8]]),exercise('Lårcurl','kg',[[null,12],[null,12],[null,10]]),exercise('Vadpress','kg',[[null,15],[null,15],[null,12]])];
+ if(type==='Volym')return [exercise('Bänkpress','kg',[[null,15],[null,15],[null,15],[null,15]]),exercise('Latsdrag','kg',[[null,15],[null,15],[null,15],[null,15]]),exercise('Axelpress','kg',[[null,15],[null,15],[null,15]])];
  if(type==='Kondition')return [exercise('Löpintervaller','min',[[0,0,8],[0,0,10],[0,0,12]]),exercise('Cykling','min',[[0,0,15]])];
  return [exercise('Bänkpress','kg',[[60,12],[65,10],[67.5,8]]),exercise('Axelpress','kg',[[16,12],[18,10],[20,8]]),exercise('Tricepspress','kg',[[20,12],[22.5,10],[25,8]])];
 }
@@ -1182,7 +1218,7 @@ function strengthMetric(week,type,metric){
 function metricDisplay(value,metric){
  if(metric==='volume')return Math.round(value).toLocaleString('sv-SE')+' kg';
  if(metric==='weight'||metric==='e1rm')return (Math.round(value*10)/10).toLocaleString('sv-SE')+' kg';
- return Math.round(value).toLocaleString('sv-SE');
+ return numberText(value)+(metric==='reps'?' reps':metric==='minutes'?' min':'');
 }
 function percentDelta(now,prev){
  if(!prev)return now?'Ny':'0 %';
@@ -1211,7 +1247,7 @@ function chartGeometry(seriesList,unitClass,containerId){
 }
 var chartSvgSerial=0;
 function chartAxisDisplay(value,unitClass){if(unitClass==='volume')return value>=1000?(Math.round(value/100)/10)+'k':String(Math.round(value));if(unitClass==='weight'||unitClass==='e1rm')return String(Math.round(value))+' kg';return String(Math.round(value));}
-function chartSeriesColor(className){return String(className).indexOf('pull')>=0?'#94e8eb':'#d95b65';}
+function chartSeriesColor(className){return TONE_COLORS[String(className).split(' ')[0]]||TONE_COLORS.push;}
 function comparisonChartSvg(seriesList,labels,unitClass,containerId){
  var g=chartGeometry(seriesList,unitClass,containerId),count=labels.length,grid='',defs='',layers='',serial='pulse-chart-'+(++chartSvgSerial),baseY=g.top+g.innerH;
  for(var n=0;n<=4;n++){var gy=g.top+g.innerH*n/4,axisValue=g.max-(g.max-g.min)*n/4;grid+='<line class="pp-grid-line" x1="'+g.left+'" x2="'+(g.width-g.right)+'" y1="'+gy+'" y2="'+gy+'"/><text class="pp-y-label" x="'+(g.left-8)+'" y="'+(gy+3)+'" text-anchor="end">'+chartAxisDisplay(axisValue,unitClass)+'</text>';}
@@ -1293,7 +1329,7 @@ function paintPpChartGlow(container){
  });
 }
 function removePpChartGlow(){document.querySelectorAll('canvas.pp-chart-canvas-glow').forEach(function(canvas){canvas.remove();});}
-function paintAllPpChartGlows(){ppChartGlowRaf=0;if(!ppChartGlowMq.matches){removePpChartGlow();return;}['pp-volume-chart','pr-chart'].forEach(function(id){if($(id))paintPpChartGlow($(id));});}
+function paintAllPpChartGlows(){ppChartGlowRaf=0;if(!ppChartGlowMq.matches){removePpChartGlow();return;}['pp-volume-chart','pr-chart','ex-history-chart'].forEach(function(id){if($(id))paintPpChartGlow($(id));});}
 function schedulePpChartGlow(){if(ppChartGlowRaf)cancelAnimationFrame(ppChartGlowRaf);ppChartGlowRaf=requestAnimationFrame(function(){ppChartGlowRaf=requestAnimationFrame(paintAllPpChartGlows);});clearTimeout(ppChartGlowTimer);ppChartGlowTimer=setTimeout(paintAllPpChartGlows,780);}
 
 var chartDetails={};
@@ -1301,12 +1337,17 @@ function setChartDetails(id,seriesList,labels,unitClass){chartDetails[id]={serie
 function updateChartSummary(id,index,record){
  var label=record.labels[index],series=record.series;
  if(id==='pp-volume-chart'){
-  var push=Number(series[0].values[index])||0,pull=Number(series[1].values[index])||0,total=push+pull,previous=index>0?index-1:0;
-  var pushShare=total?Math.round(push/total*100):50,pullShare=100-pushShare;
-  $('pp-push-label').textContent='Push · '+label;$('pp-pull-label').textContent='Pull · '+label;
-  $('pp-push-volume').textContent=metricDisplay(push,'volume');$('pp-push-delta').textContent=index?percentDelta(push,series[0].values[previous]):'';
-  $('pp-pull-volume').textContent=metricDisplay(pull,'volume');$('pp-pull-delta').textContent=index?percentDelta(pull,series[1].values[previous]):'';
-  $('pp-balance-push').style.width=pushShare+'%';$('pp-balance-caption').textContent='Balans · Push '+pushShare+' % / Pull '+pullShare+' %';
+  // Kondition mäts i minuter och visas därför som siffra, inte som linje i kilodiagrammet.
+  var cells=series.map(function(item){return {label:item.label,tone:item.className,unit:'volume',values:item.values};});
+  if(ppCardioMinutes.some(Boolean))cells.push({label:'Kondition',tone:'cardio',unit:'minutes',values:ppCardioMinutes});
+  $('pp-split').innerHTML=cells.map(function(cell){var value=Number(cell.values[index])||0;return '<div class="pp-split-item" data-tone="'+cell.tone+'"><small>'+cell.label+' · '+label+'</small><strong>'+metricDisplay(value,cell.unit)+'</strong><em>'+(index?percentDelta(value,cell.values[index-1]):'')+'</em></div>';}).join('');
+  var total=series.reduce(function(n,item){return n+(Number(item.values[index])||0);},0);
+  var shares=series.map(function(item){return {label:item.label,tone:item.className,part:total?(Number(item.values[index])||0)/total*100:0};}).filter(function(item){return item.part>0;});
+  $('pp-balance-track').innerHTML=shares.map(function(item){return '<span style="width:'+item.part+'%;background:'+TONE_COLORS[item.tone]+'"></span>';}).join('');
+  $('pp-balance-caption').textContent=shares.length?'Fördelning · '+shares.map(function(item){return item.label+' '+Math.round(item.part)+' %';}).join(' · '):'Ingen styrketräning loggad den veckan';
+ }else if(id==='ex-history-chart'){
+  var session=exHistory.sessions[index],top=topSet(session.sets);
+  $('ex-history-chart-inspect').textContent=pretty(session.date)+' · '+(exHistory.mode==='min'?metricDisplay(series[0].values[index],'minutes'):(top.weight?metricDisplay(top.weight,'weight')+' × ':'')+top.reps+' reps')+' · '+session.sets.length+' set';
  }else if(id==='pr-chart'){
   var values=series[0].values;
   $('pr-trend-now-label').textContent=label;$('pr-trend-now').textContent=metricDisplay(values[index]||0,record.unit);
@@ -1328,12 +1369,17 @@ function inspectChartPoint(id,index,animate){
  schedulePpChartGlow();
 }
 function installChartPointHandlers(id,root){root=root||$(id);root.addEventListener('click',function(event){var point=event.target.closest&&event.target.closest('[data-chart-point]');if(point)inspectChartPoint(id,Number(point.dataset.chartPoint),true);});root.addEventListener('keydown',function(event){var point=event.target.closest&&event.target.closest('[data-chart-point]');if(point&&(event.key==='Enter'||event.key===' ')){event.preventDefault();inspectChartPoint(id,Number(point.dataset.chartPoint),true);}});}
+var ppCardioMinutes=[];
 function renderPushPullAnalytics(){
- var weeks=strengthWeeks();
- var firstWithData=weeks.findIndex(function(w){return strengthMetric(w,'Push','volume')+strengthMetric(w,'Pull','volume')>0;});
+ var weeks=strengthWeeks(),strengthTypes=TYPES.filter(function(type){return type!=='Kondition';});
+ function weekVolume(w){return strengthTypes.reduce(function(n,type){return n+strengthMetric(w,type,'volume');},0);}
+ var firstWithData=weeks.findIndex(function(w){return weekVolume(w)>0;});
  if(firstWithData>0)weeks=weeks.slice(Math.min(firstWithData,weeks.length-2));
  var labels=weeks.map(function(w){return w.label;});
- var volumeSeries=[{label:'Push',className:'push',values:weeks.map(function(w){return strengthMetric(w,'Push','volume');})},{label:'Pull',className:'pull',values:weeks.map(function(w){return strengthMetric(w,'Pull','volume');})}];
+ // Push och Pull visas alltid, Ben och Volym när det finns loggade pass i perioden.
+ var volumeSeries=strengthTypes.map(function(type){return {label:type,className:kindTone(type),values:weeks.map(function(w){return strengthMetric(w,type,'volume');})};}).filter(function(item,i){return i<2||item.values.some(Boolean);});
+ ppCardioMinutes=weeks.map(function(w){return state.history.reduce(function(n,h){return n+(!h.demo&&h.type==='Kondition'&&h.date>=w.start&&h.date<w.end?Number(h.minutes)||0:0);},0);});
+ $('pp-legend').innerHTML=volumeSeries.map(function(item){return '<span class="'+item.className+'"><i></i>'+item.label+'</span>';}).join('');
  $('pp-volume-chart').innerHTML=comparisonChartSvg(volumeSeries,labels,'volume','pp-volume-chart');setChartDetails('pp-volume-chart',volumeSeries,labels,'volume');
  schedulePpChartGlow();
 }
@@ -1386,7 +1432,7 @@ function normalizeAccountState(value){
  }));
 }
 function load(){return emptyState();}
-var state=load(),selected=dayISO(new Date()),builderCardDraftRef=null,builderExpandedCardIds=new Set(),historyCardDraftRef=null,historyExpandedCardIds=new Set(),builderMode='day',builderDayStage='choose',builderDayDraft=null,builderTemplateDraft=null,builderTemplateDraftId='',builderTemplateCreating=false,builderTemplateDraftCreating=false,builderTemplateRenaming=false,builderDayRenaming=false,view='training',draft=null,builderBase=null,builderDraftDate='',activeZen=null,toastTimer=0,zenAnimationFrame=null,zenAnimationWatchdog=null,builderScrollY=0,builderOpenExerciseIndex=-1,builderFreeExerciseIndex=-1,builderTemplateId='',builderDrag=null,builderWeekIndex=-1,weekPlannerScrollY=0,weekExpandedDay=-1,weekPlannerMonday='',weekDraft=null,weekBase=[],weekDraftDirty=false,weekTemplateId='',weekCopyFrom=-1,weekDrag=null,zenWeekMonday=weekStart(dayISO(new Date())),zenEditMode='',zenEditKind='',zenEditId='',zenEditDraft=null,zenDayKind='',zenDayDate='';
+var state=load(),selected=dayISO(new Date()),builderCardDraftRef=null,builderExpandedCardIds=new Set(),historyCardDraftRef=null,historyExpandedCardIds=new Set(),builderMode='day',builderDayStage='choose',builderDayDraft=null,builderTemplateDraft=null,builderTemplateDraftId='',builderTemplateCreating=false,builderTemplateDraftCreating=false,builderTemplateRenaming=false,builderDayRenaming=false,view='training',draft=null,builderBase=null,builderDraftDate='',builderDraftKey='',builderFixedKey='',lastSavedPlanKey='',activeZen=null,toastTimer=0,zenAnimationFrame=null,zenAnimationWatchdog=null,builderScrollY=0,builderOpenExerciseIndex=-1,builderFreeExerciseIndex=-1,builderTemplateId='',builderDrag=null,builderWeekIndex=-1,weekPlannerScrollY=0,weekExpandedDay=-1,weekPlannerMonday='',weekDraft=null,weekBase=[],weekDraftDirty=false,weekTemplateId='',weekCopyFrom=-1,weekDrag=null,zenWeekMonday=weekStart(dayISO(new Date())),zenEditMode='',zenEditKind='',zenEditId='',zenEditDraft=null,zenDayKind='',zenDayDate='';
 function persist(){state.prs=window.IngemarRecords.collect(state.history,state.manualPrs||{});if(!window.IngemarAccount.save(state)){toast('Kunde inte spara – vänta på anslutningen.');return false;}return true;}
 var undoPending=null;
 function placeToast(){
@@ -1416,8 +1462,19 @@ document.querySelectorAll('dialog').forEach(function(dialog){
  });
 });
 function plan(date){return state.plans[date]||null;}
+// En dag har plats för två pass. Det första sparas under datumet, det andra under "datum#2",
+// både i state.plans och state.builderDrafts, så att synken slår ihop dem var för sig.
+function dayKey(date,slot){return slot?date+'#2':date;}
+function dayPlans(date){return [0,1].map(function(slot){return plan(dayKey(date,slot));}).filter(Boolean);}
+// Dagens pass: det första som inte redan är loggat den dagen.
+function dayPlan(date){
+ var plans=dayPlans(date);if(plans.length<2)return plans[0]||null;
+ var logged=state.history.filter(function(h){return h.date===date&&!h.demo;}).map(function(h){return h.type;});
+ return plans.find(function(p){var at=logged.indexOf(p.type);if(at<0)return true;logged.splice(at,1);return false;})||plans[0];
+}
+function firstDayKey(date){return [0,1].map(function(slot){return dayKey(date,slot);}).find(function(key){return plan(key)||state.builderDrafts[key];})||date;}
 function deleteCalendarDayPlan(date){
- if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!window.IngemarAccount.canEdit)return;
+ if(!/^\d{4}-\d{2}-\d{2}(#2)?$/.test(date)||!window.IngemarAccount.canEdit)return;
  var saved=plan(date);if(!saved)return;
  var name=String(saved.name||saved.type||'passupplägg').trim();
  if(!confirm('Vill du ta bort passupplägget "'+name+'" från '+pretty(date)+'?\nTidigare träningsloggar och mallpass påverkas inte.'))return;
@@ -1437,13 +1494,20 @@ function deleteCalendarDayPlan(date){
  });
 }
 function fallbackType(date){return ['Push','Pull','Kondition','Push','Pull','Kondition','Vila'][(dayFrom(date).getDay()+6)%7];}
-function nextType(){var p=plan(selected);return p?p.type:fallbackType(selected);}
+function nextType(){var p=dayPlan(selected);return p?p.type:fallbackType(selected);}
 function historyNewestFirst(a,b){var byDate=String(b.date||'').localeCompare(String(a.date||''));if(byDate)return byDate;if(!!a.demo!==!!b.demo)return a.demo?1:-1;return 0;}
+// Staplar delade efter träningsform, nerifrån och upp i samma ordning som TYPES.
+function glowBarParts(point){
+ if(!point.parts||!point.parts.length)return '';
+ var at=0,stops=[],top='';
+ point.parts.forEach(function(part,i){var from=at/point.value*100,to=(at+part.count)/point.value*100,color=TONE_COLORS[KIND_TONES[part.type]||'other'];stops.push(color+' calc('+from+'% + '+(i?1:0)+'px)',color+' calc('+to+'% - '+(i<point.parts.length-1?1:0)+'px)');if(i<point.parts.length-1)stops.push('#0b1019 calc('+to+'% - 1px)','#0b1019 calc('+to+'% + 1px)');at+=part.count;top=color;});
+ return ';background:linear-gradient(0deg,'+stops.join(',')+');--bar-strong:'+top+';--bar-rgb:'+ppGlowRgb(top).join(',');
+}
 function glowBarsMarkup(points,kind){
  var max=Math.max.apply(null,points.map(function(point){return point.value;}).concat([1]));
- return points.map(function(point,i){var height=point.value?Math.max(7,Math.round(point.value/max*100)):3;return '<button type="button" class="zen-style-bar-cell" data-chart-bar="'+kind+'" data-bar-index="'+i+'" data-bar-label="'+clean(point.label)+'" data-bar-value="'+point.value+'" aria-label="'+clean(point.label)+': '+point.value+' '+(kind==='training'?'pass':'stunder')+'" aria-pressed="false"><span class="zen-style-bar-value">'+(point.value||'·')+'</span><span class="zen-style-bar-track"><span class="zen-style-bar-fill'+(point.value?'':' is-empty')+'" style="height:'+height+'%"><i></i></span></span><span class="zen-style-bar-label">'+clean(point.label)+'</span></button>';}).join('');
+ return points.map(function(point,i){var height=point.value?Math.max(7,Math.round(point.value/max*100)):3;return '<button type="button" class="zen-style-bar-cell" data-chart-bar="'+kind+'" data-bar-index="'+i+'" data-bar-label="'+clean(point.label)+'" data-bar-value="'+point.value+'"'+(point.parts?' data-bar-parts="'+clean(point.parts.map(function(part){return part.type+' '+part.count;}).join(' · '))+'"':'')+' aria-label="'+clean(point.label)+': '+point.value+' '+(kind==='training'?'pass':'stunder')+'" aria-pressed="false"><span class="zen-style-bar-value">'+(point.value||'·')+'</span><span class="zen-style-bar-track"><span class="zen-style-bar-fill'+(point.value?'':' is-empty')+'" style="height:'+height+'%'+glowBarParts(point)+'"><i></i></span></span><span class="zen-style-bar-label">'+clean(point.label)+'</span></button>';}).join('');
 }
-function selectGlowBar(button){if(!button)return;var kind=button.dataset.chartBar,holder=kind==='training'?'bars':'zen-bars';$(holder).querySelectorAll('[data-chart-bar]').forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});$(holder+'-inspect').textContent=button.dataset.barLabel+' · '+button.dataset.barValue+' '+(kind==='training'?'pass':'stunder');}
+function selectGlowBar(button){if(!button)return;var kind=button.dataset.chartBar,holder=kind==='training'?'bars':'zen-bars';$(holder).querySelectorAll('[data-chart-bar]').forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});$(holder+'-inspect').textContent=button.dataset.barLabel+' · '+button.dataset.barValue+' '+(kind==='training'?'pass':'stunder')+(button.dataset.barParts?' · '+button.dataset.barParts:'');}
 var recordGroup='Push',recordGroupChosen=false,openMuscleGroups=new Set(),openRecordKey='',recordMetric='weight';
 var MUSCLE_GROUPS=[
  ['Bröst',/bänk|bröst|flyes?\b|fly\b|dips|armhävning|chest|pec|incline|cable ?cross/],
@@ -1461,23 +1525,52 @@ function muscleGroupFor(record){
  for(var i=0;i<MUSCLE_GROUPS.length;i++)if(MUSCLE_GROUPS[i][1].test(name))return MUSCLE_GROUPS[i][0];
  return 'Övrigt';
 }
-// Best value per logged pass for one exercise (newest 10 passes).
-function exerciseTrend(name,metric){
- var id=window.IngemarRecords.key(name),points=[];
+// Genomförda set per loggat pass för en övning, de 10 senaste passen i datumordning.
+function exerciseSessions(name,mode){
+ var id=window.IngemarRecords.key(name),timed=mode==='min',sessions=[];
  state.history.slice().sort(function(a,b){return String(a.date).localeCompare(String(b.date));}).forEach(function(workout){
   if(workout.demo)return;
   var sets=[];
-  (workout.exercises||[]).forEach(function(ex){if(ex.mode==='kg'&&window.IngemarRecords.key(ex.name)===id)(ex.sets||[]).forEach(function(set){if(set.done&&!set.skipped&&Number(set.weight)>=0&&Number(set.reps)>0)sets.push(set);});});
+  (workout.exercises||[]).forEach(function(ex){if((ex.mode==='min')===timed&&window.IngemarRecords.key(ex.name)===id)(ex.sets||[]).forEach(function(set){if(set.done&&!set.skipped&&(timed?Number(set.minutes)>0:Number(set.weight)>=0&&Number(set.reps)>0))sets.push(set);});});
   if(!sets.length)return;
-  var value=sets.reduce(function(acc,set){var w=Number(set.weight)||0,r=Number(set.reps)||0;return metric==='weight'?Math.max(acc,w):metric==='e1rm'?Math.max(acc,w*(1+r/30)):acc+w*r;},0);
-  var d=dayFrom(workout.date);
-  points.push({label:d.getDate()+'/'+(d.getMonth()+1),value:value});
+  var d=dayFrom(workout.date);sessions.push({date:workout.date,label:d.getDate()+'/'+(d.getMonth()+1),sets:sets});
  });
- return points.slice(-10);
+ return sessions.slice(-10);
+}
+function exerciseTrend(name,metric){
+ return exerciseSessions(name,'kg').map(function(session){
+  var value=session.sets.reduce(function(acc,set){var w=Number(set.weight)||0,r=Number(set.reps)||0;return metric==='weight'?Math.max(acc,w):metric==='e1rm'?Math.max(acc,w*(1+r/30)):acc+w*r;},0);
+  return {label:session.label,value:value};
+ });
+}
+// Genvägen från passbyggaren: de senaste passen med just den övningen.
+var exHistory={name:'',mode:'kg',metric:'weight',sessions:[]};
+function openExerciseHistory(index){
+ var ex=draft&&draft.exercises[index];if(!ex)return;
+ updateDraftFromBuilderInputs();
+ var sessions=exerciseSessions(ex.name,ex.mode);
+ var bodyweight=!sessions.some(function(s){return s.sets.some(function(set){return Number(set.weight)>0;});});
+ exHistory={name:cleanExerciseName(ex.name),mode:ex.mode,metric:ex.mode==='min'?'minutes':bodyweight?'reps':'weight',sessions:sessions};
+ $('exercise-history-title').textContent=exHistory.name;
+ $('ex-history-trend').dataset.tone=kindTone(draft.type);$('ex-history-trend').hidden=!sessions.length;
+ $('ex-history-list').innerHTML=sessions.slice().reverse().map(function(s){return '<li><time>'+pretty(s.date)+'</time><span class="log-sets-line">'+setsLineHtml({mode:exHistory.mode,sets:s.sets})+'</span></li>';}).join('')||'<li class="pr-trend-empty">Inga loggade pass med den här övningen ännu.</li>';
+ SurfaceMotion.showDialog($('exercise-history'));
+ drawExerciseHistory();
+}
+// Tyngsta setet i passet, och flest reps på den vikten.
+function topSet(sets){return sets.reduce(function(best,set){var w=Number(set.weight)||0,r=Number(set.reps)||0;return !best||w>best.weight||w===best.weight&&r>best.reps?{weight:w,reps:r}:best;},null);}
+function drawExerciseHistory(){
+ var h=exHistory;if(!h.sessions.length)return;
+ $('ex-history-tabs').hidden=h.mode==='min';
+ $('ex-history-tabs').innerHTML=[['weight','Vikt'],['reps','Reps']].map(function(m){return '<button type="button" data-ex-history-metric="'+m[0]+'" aria-pressed="'+(h.metric===m[0])+'">'+m[1]+'</button>';}).join('');
+ var values=h.sessions.map(function(s){return h.metric==='minutes'?s.sets.reduce(function(n,set){return n+(Number(set.minutes)||0);},0):topSet(s.sets)[h.metric];});
+ var series=[{label:h.name,className:$('ex-history-trend').dataset.tone+' primary',values:values}],labels=h.sessions.map(function(s){return s.label;});
+ $('ex-history-chart').setAttribute('aria-label','Utveckling per pass för '+h.name);
+ $('ex-history-chart').innerHTML=comparisonChartSvg(series,labels,h.metric,'ex-history-chart');setChartDetails('ex-history-chart',series,labels,h.metric);
 }
 function toggleRecordTrend(key){openRecordKey=openRecordKey===key?'':key;renderRecords();}
 function recordTrendHtml(record){
- var tone=record.group==='Pull'?'pull':'push';
+ var tone=kindTone(record.group);
  return '<div class="pr-trend" data-tone="'+tone+'"><div class="pr-trend-tabs" role="group" aria-label="Välj mätvärde">'+[['weight','Vikt'],['e1rm','Est. 1RM'],['volume','Volym']].map(function(m){return '<button type="button" data-pr-metric="'+m[0]+'" aria-pressed="'+(recordMetric===m[0])+'">'+m[1]+'</button>';}).join('')+'</div>'+
   '<div class="pp-chart-inspect-row" id="pr-chart-inspect" role="status" aria-live="polite"></div><div class="pp-chart-shell pr-chart-shell"><div class="pp-chart pr-chart" id="pr-chart" aria-label="Utveckling per pass för '+clean(record.name)+'"></div></div>'+
   '<div class="pr-trend-stats"><div class="pr-trend-now"><small id="pr-trend-now-label">Senaste</small><strong id="pr-trend-now">–</strong></div><div><small>Bästa</small><strong id="pr-trend-best">–</strong></div><div><small>Förändring</small><strong id="pr-trend-change">–</strong></div></div>'+
@@ -1485,7 +1578,7 @@ function recordTrendHtml(record){
 }
 function drawRecordTrend(record){
  var chart=$('pr-chart');if(!chart)return;
- var points=exerciseTrend(record.name,recordMetric),tone=record.group==='Pull'?'pull':'push';
+ var points=exerciseTrend(record.name,recordMetric),tone=kindTone(record.group);
  if(!points.length){chart.closest('.pr-chart-shell').outerHTML='<p class="pr-trend-empty">Inga loggade pass med den här övningen ännu.</p>';$('pr-trend-best').textContent=metricDisplay(record.weight,'weight');return;}
  var values=points.map(function(p){return p.value;}),labels=points.map(function(p){return p.label;});
  var series=[{label:record.name,className:tone+' primary',values:values}];
@@ -1501,7 +1594,7 @@ function renderRecords(){
  var records=Object.values(state.prs).concat(Object.values(window.IngemarRecords.cardio(state.history)));
  var order=MUSCLE_GROUPS.map(function(g){return g[0];}).concat(['Kondition','Övrigt']),byGroup={};
  records.forEach(function(record){var group=muscleGroupFor(record);(byGroup[group]=byGroup[group]||[]).push(record);});
- function recordTone(record){return record.minutes!=null||record.group==='Kondition'?'cardio':record.group==='Pull'?'pull':'push';}
+ function recordTone(record){return record.minutes!=null?'cardio':kindTone(record.group);}
  function valueText(record){var timed=record.minutes!=null;return (timed?record.minutes:record.weight).toLocaleString('sv-SE',{maximumFractionDigits:2})+(timed?' min':' kg');}
  var openTrendRecord=null;
  var html=order.filter(function(group){return byGroup[group];}).map(function(group){
@@ -1519,7 +1612,7 @@ function renderRecords(){
 
 var selectedTrainingKind='';
 function renderTrainingKinds(){
- var kinds=[['Push','push','↗','Bröst · Axlar · Triceps'],['Pull','pull','↙','Rygg · Biceps'],['Kondition','cardio','⌁','Intervaller · Distans · Tid']];
+ var kinds=[['Push','push','↗','Bröst · Axlar · Triceps'],['Pull','pull','↙','Rygg · Biceps'],['Ben','legs','↓','Lår · Säte · Vader'],['Volym','vol','≡','Många set & reps'],['Kondition','cardio','⌁','Intervaller · Distans · Tid']];
  var templates=builderTemplates(),history=state.history||[];
  $('training-kind-cards').innerHTML=kinds.map(function(k){
   var last=history.filter(function(h){return h.type===k[0];}).sort(historyNewestFirst)[0],count=templates.filter(function(t){return t.type===k[0];}).length;
@@ -1530,7 +1623,7 @@ function renderTrainingKinds(){
  }).join('');
  var detail=$('training-kind-detail'),type=selectedTrainingKind;
  if(!type){detail.hidden=true;detail.innerHTML='';return;}
- detail.hidden=false;detail.dataset.tone=type==='Pull'?'pull':type==='Kondition'?'cardio':'push';
+ detail.hidden=false;detail.dataset.tone=kindTone(type);
  var last=history.filter(function(h){return h.type===type;}).sort(historyNewestFirst)[0];
  var matching=templates.filter(function(t){return t.type===type;}).sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''),'sv');});
  var recent=last?'<button type="button" class="training-kind-last" data-kind-history="'+clean(last.id)+'"><span><small>Senaste genomförda</small><strong>'+clean(last.name||type)+'</strong><small>'+clean(pretty(last.date))+' · '+Number(last.minutes||0)+' min</small></span><span>↗</span></button>':'<p class="training-kind-empty">Inga genomförda pass ännu.</p>';
@@ -1563,8 +1656,8 @@ function renderHeroOrbit(today){
  if(today){title=String(today.name||today.type).trim()||today.type;summary=today.type+' · '+planSummary(today);}
  else{
   var from=dayISO(new Date()),next='';
-  for(var i=1;i<=14&&!next;i++){var date=offset(from,i),item=plan(date);if(item&&Array.isArray(item.exercises)&&item.exercises.length)next=date;}
-  if(next){var upcoming=plan(next);kicker='NÄSTA PASS · '+dayFrom(next).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').toUpperCase();title=String(upcoming.name||upcoming.type).trim()||upcoming.type;summary=upcoming.type+' · '+planSummary(upcoming);}
+  for(var i=1;i<=14&&!next;i++){var date=offset(from,i),item=dayPlan(date);if(item&&Array.isArray(item.exercises)&&item.exercises.length)next=date;}
+  if(next){var upcoming=dayPlan(next);kicker='NÄSTA PASS · '+dayFrom(next).toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'').toUpperCase();title=String(upcoming.name||upcoming.type).trim()||upcoming.type;summary=upcoming.type+' · '+planSummary(upcoming);}
   else{
    var last=state.history.filter(function(h){return !h.demo;}).sort(historyNewestFirst)[0];
    if(last){kicker='SENASTE PASS';title=String(last.name||last.type).trim()||last.type;summary=pretty(last.date)+' · '+(Number(last.minutes)||0)+' min';}
@@ -1608,7 +1701,7 @@ function render(){
  renderExploreTransfer();
  renderRecords();
  renderTrainingKinds();
- var p=plan(selected),type=nextType();
+ var p=dayPlan(selected),type=nextType();
  closeHeroPassMenu();
  var startButton=$('hero-start-pass'),startMain=$('hero-start-main'),startName=$('hero-start-name');
  var startLauncher=document.querySelector('#training-view .hero-start-launcher');
@@ -1626,14 +1719,19 @@ function render(){
  setText('training-week-range',trainingWeekRangeText(monday));
  $('training-week-nav').classList.toggle('is-current',monday===weekStart(today));
  $('week').innerHTML=DAYS.map(function(name,i){
-  var date=offset(monday,i),entry=plan(date),dayDraft=state.builderDrafts[date],display=dayDraft||entry;
-  var logged=state.history.filter(function(h){return h.date===date&&!h.demo;});
-  if(!display&&logged.length)display=logged[0];
-  var label=display?String(display.name||'').trim()||display.type:'Vila',kind=display&&display.type||'Vila';
-  var doneTone=logged.length?(logged[0].type==='Pull'?' pull':logged[0].type==='Kondition'?' cardio':' push'):'';
-  var day='<button type="button" class="day'+(date===today?' today':'')+(logged.length?' is-done'+doneTone:'')+'" data-day="'+date+'" aria-label="'+clean(name+' '+dayFrom(date).getDate()+': '+label+' ('+kind+')'+(logged.length?', genomfört':''))+'" title="'+clean(label+' · '+kind)+'" aria-pressed="'+(date===selected)+'"><small>'+name+(logged.length?'<i class="day-done" aria-hidden="true"></i>':'')+'</small><strong>'+dayFrom(date).getDate()+'</strong><span>'+clean(label)+'</span></button>';
-  var remove=entry?'<button type="button" class="day-delete" data-delete-day-plan="'+date+'" aria-label="Ta bort sparat passupplägg '+clean(entry.name||entry.type)+' för '+clean(name)+'" title="Ta bort sparat passupplägg">×</button>':'';
-  return '<div class="day-slot">'+day+remove+'</div>';
+  var date=offset(monday,i),logged=state.history.filter(function(h){return h.date===date&&!h.demo;});
+  // Planerade pass först, därefter loggade träningsformer som inte var planerade.
+  var items=[0,1].map(function(slot){var key=dayKey(date,slot);return {key:key,entry:plan(key),show:state.builderDrafts[key]||plan(key)};}).filter(function(item){return item.show;});
+  logged.forEach(function(h){if(!items.some(function(item){return item.show.type===h.type;}))items.push({key:date,entry:null,show:h,logId:h.id});});
+  var main=items[0]||{key:date,entry:null,show:null},extra=items[1];
+  function labelOf(item){return item.show?String(item.show.name||'').trim()||item.show.type:'Vila';}
+  function toneAttr(item){return item.show?' data-tone="'+(KIND_TONES[item.show.type]||'other')+'"':'';}
+  var label=labelOf(main),kind=main.show&&main.show.type||'Vila';
+  var dots=logged.slice(0,3).map(function(h){return '<i class="day-done" data-tone="'+(KIND_TONES[h.type]||'other')+'" aria-hidden="true"></i>';}).join('');
+  var day='<button type="button" class="day'+(date===today?' today':'')+(logged.length?' is-done':'')+'"'+toneAttr(main)+' data-day="'+main.key+'" aria-label="'+clean(name+' '+dayFrom(date).getDate()+': '+label+' ('+kind+')'+(logged.length?', genomfört: '+logged.map(function(h){return h.type;}).join(', '):''))+'" title="'+clean(label+' · '+kind)+'" aria-pressed="'+(date===selected)+'"><small>'+name+dots+'</small><strong>'+dayFrom(date).getDate()+'</strong><span>'+clean(label)+'</span></button>';
+  var second=extra?'<button type="button" class="day-extra"'+toneAttr(extra)+(extra.logId?' data-history="'+clean(extra.logId)+'"':' data-day="'+extra.key+'"')+' aria-label="'+clean(name+' '+dayFrom(date).getDate()+', andra passet: '+labelOf(extra)+' ('+extra.show.type+')')+'"><span>'+clean(labelOf(extra))+'</span></button>':'';
+  var remove=main.entry?'<button type="button" class="day-delete" data-delete-day-plan="'+main.key+'" aria-label="Ta bort sparat passupplägg '+clean(main.entry.name||main.entry.type)+' för '+clean(name)+'" title="Ta bort sparat passupplägg">×</button>':'';
+  return '<div class="day-slot">'+day+second+remove+'</div>';
  }).join('');
  var weekAgo=monday,weekEnd=offset(weekAgo,7);
  var weekHistory=state.history.filter(function(h){return h.date>=weekAgo&&h.date<weekEnd;});
@@ -1646,7 +1744,9 @@ function render(){
  $('stat-last').textContent=recent?pretty(recent.date):'–';$('stat-last-kind').textContent=recent?recent.type:'Inget registrerat';
  var trainingBars=Array.from({length:7},function(_,i){
   var first=offset(monday,-(6-i)*7),last=offset(first,7);
-  return {label:'v'+isoWeekNumber(first),value:state.history.filter(function(h){return h.date>=first&&h.date<last;}).length};
+  var sessions=state.history.filter(function(h){return h.date>=first&&h.date<last;});
+  var parts=TYPES.concat('Övrigt').map(function(type){return {type:type,count:sessions.filter(function(h){return (KIND_TONES[h.type]?h.type:'Övrigt')===type;}).length};}).filter(function(part){return part.count;});
+  return {label:'v'+isoWeekNumber(first),value:sessions.length,parts:parts};
  });
  $('bars').innerHTML=glowBarsMarkup(trainingBars,'training');selectGlowBar($('bars').querySelector('[data-bar-index="'+(trainingBars.length-1)+'"]'));
  renderHistoryLog();
@@ -1676,7 +1776,7 @@ function renderHistoryLog(){
   return '<section class="log-week" aria-label="Vecka '+isoWeekNumber(monday)+'"><header class="log-week-head"><strong>Vecka '+isoWeekNumber(monday)+'</strong><span>'+list.length+' pass · '+minutes+' min</span></header><div class="log-week-list">'+list.map(function(h){
    var only=h.timeOnly&&!(h.exercises||[]).length,sec=Number(h.elapsedSeconds)||Number(h.minutes||0)*60;
    var completed=(h.exercises||[]).reduce(function(n,e){return n+(e.sets||[]).filter(function(s){return s.done&&!s.skipped;}).length;},0);
-   var tone=h.type==='Pull'?'pull':h.type==='Kondition'?'cardio':h.type==='Push'?'push':'other',d=dayFrom(h.date);
+   var tone=KIND_TONES[h.type]||'other',d=dayFrom(h.date);
    var meta=only?h.type+' · Endast tid':h.type+' · '+(h.exercises||[]).length+' övn · '+completed+' set';
    return '<button type="button" class="log-row history-button" data-history="'+clean(h.id)+'" data-tone="'+tone+'" aria-label="Visa passet '+clean(h.name||h.type)+', '+pretty(h.date)+'"><span class="log-date"><strong>'+d.getDate()+'</strong><small>'+d.toLocaleDateString('sv-SE',{month:'short'}).replace('.','')+'</small></span><span class="log-main"><strong>'+clean(h.name||h.type)+'</strong><small>'+clean(meta)+'</small></span><span class="log-time">'+(only?formatQuickTime(sec):h.minutes+' min')+'</span><span class="log-chev" aria-hidden="true">›</span></button>';
   }).join('')+'</div></section>';
@@ -1770,6 +1870,8 @@ function exerciseCatalogSources(){
  builderTemplates().forEach(function(item){records.push({type:item.type||'Övrigt',exercises:item.exercises||[]});});
  return records;
 }
+// Benövningar från äldre Push/Pull-pass föreslås även under Ben, och Volym kan bygga på alla styrkeövningar.
+function exerciseFitsType(type,recordType,name){return recordType===type||type!=='Kondition'&&recordType!=='Kondition'&&(type==='Volym'||type==='Ben'&&muscleGroupFor({name:name})==='Ben');}
 function exerciseNameCatalog(type,mode){
  var targetTimed=mode==='min'||type==='Kondition',seen=Object.create(null),items=[];
  function addName(rawName){
@@ -1780,13 +1882,13 @@ function exerciseNameCatalog(type,mode){
  // Typed exercise names persist independently of completed or saved workouts.
  Object.keys(state.exerciseOptions||{}).forEach(function(id){
   var item=state.exerciseOptions[id];
-  if(!item||item.type!==type||(item.mode==='min')!==targetTimed)return;
+  if(!item||!exerciseFitsType(type,item.type,item.name)||(item.mode==='min')!==targetTimed)return;
   addName(item.name);
  });
  exerciseCatalogSources().forEach(function(record){
   (record.exercises||[]).forEach(function(item){
    var timed=item.mode==='min'||record.type==='Kondition';
-   if(targetTimed?!timed:(timed||record.type!==type))return;
+   if(targetTimed?!timed:(timed||!exerciseFitsType(type,record.type,item.name)))return;
    addName(item.name);
   });
  });
@@ -1903,7 +2005,9 @@ function unlockBuilderBackground(){
 function weekTemplates(){if(!Array.isArray(state.weekTemplates))state.weekTemplates=[];return state.weekTemplates;}
 function weekPlanClone(planValue){if(!planValue)return null;return {type:planValue.type,name:planValue.name,templateId:planValue.templateId||'',exercises:deep(planValue.exercises||[]),betweenExercises:normalizeBetweenOption(planValue.betweenExercises),preTimerEnabled:planValue.preTimerEnabled!==false};}
 function standardWeekPlan(type){return {type:type,name:type+' · Fokus',exercises:template(type)};}
-function weekDraftFromMonday(monday){return DAYS.map(function(_,i){return weekPlanClone(state.plans[offset(monday,i)]||null);});}
+// Veckoutkastet har 14 platser: 0–6 är dagarnas första pass, 7–13 samma dagars andra pass.
+function weekKey(index,monday){return dayKey(offset(monday||weekPlannerMonday,index%7),index>=7?1:0);}
+function weekDraftFromMonday(monday){return DAYS.concat(DAYS).map(function(_,i){return weekPlanClone(state.plans[weekKey(i,monday)]||null);});}
 function weekRangeText(monday){return pretty(monday)+' – '+pretty(offset(monday,6));}
 function renderWeekTemplates(){
  var templates=weekTemplates(),select=$('week-template-select');select.innerHTML='<option value="">'+(templates.length?'Välj veckomall':'Inga veckomallar ännu')+'</option>'+templates.map(function(item){return '<option value="'+clean(item.id)+'" '+(String(item.id)===String(weekTemplateId)?'selected':'')+'>'+clean(item.name)+'</option>';}).join('');$('week-template-hint').textContent=templates.length?templates.length+' veckomall'+(templates.length===1?'':'ar')+' · kan användas på valfri vecka':'Planera veckan och spara den som en återanvändbar mall.';
@@ -1911,16 +2015,17 @@ function renderWeekTemplates(){
 function weekExerciseChoices(entry){var names=exerciseNameCatalog(entry.type,entry.type==='Kondition'?'min':'kg').map(function(item){return item.name;});template(entry.type).forEach(function(ex){if(!names.some(function(name){return exerciseNameKey(name)===exerciseNameKey(ex.name);})){names.push(ex.name);}});(entry.exercises||[]).forEach(function(ex){if(!names.some(function(name){return exerciseNameKey(name)===exerciseNameKey(ex.name);})){names.push(ex.name);}});return names;}
 function weekExercisePreset(type,name){
  var key=exerciseNameKey(name),items=[];
- state.history.slice().sort(historyNewestFirst).forEach(function(w){if(w.type===type&&!w.demo)items.push.apply(items,w.exercises||[]);});
- Object.keys(state.plans).sort().reverse().forEach(function(date){var w=state.plans[date];if(w&&w.type===type)items.push.apply(items,w.exercises||[]);});
- builderTemplates().slice().reverse().forEach(function(w){if(w.type===type)items.push.apply(items,w.exercises||[]);});
+ function take(w){if(w&&exerciseFitsType(type,w.type,name))items.push.apply(items,w.exercises||[]);}
+ state.history.slice().sort(historyNewestFirst).forEach(function(w){if(!w.demo)take(w);});
+ Object.keys(state.plans).sort().reverse().forEach(function(date){take(state.plans[date]);});
+ builderTemplates().slice().reverse().forEach(take);
  items.push.apply(items,template(type));
  var found=items.find(function(ex){return exerciseNameKey(ex.name)===key;});if(!found)return null;
  var copy=deep(found);copy.id=uid();copy.sets=(copy.sets||[]).map(function(set){set.id=uid();set.done=false;set.skipped=false;return set;});return copy;
 }
 function setWeekDayType(index,type){
- if(!weekDraft||index<0||index>6)return;
- var date=offset(weekPlannerMonday,index);
+ if(!weekDraft||index<0||index>=weekDraft.length)return;
+ var date=weekKey(index);
  if(type==='Vila'){weekDraft[index]=null;delete state.builderDrafts[date];}
  else if(TYPES.indexOf(type)>=0){
   if(!weekDraft[index])weekDraft[index]=standardWeekPlan(type);
@@ -1950,36 +2055,56 @@ function toggleWeekExercise(index,name){
  weekDraftDirty=true;weekExpandedDay=index;renderWeekPlanner();
 }
 function applyWeekDayTemplate(index,id){
- var item=builderTemplates().find(function(t){return String(t.id)===String(id);});if(!item||!weekDraft||index<0||index>6)return;
- delete state.builderDrafts[offset(weekPlannerMonday,index)];
+ var item=builderTemplates().find(function(t){return String(t.id)===String(id);});if(!item||!weekDraft||index<0||index>=weekDraft.length)return;
+ delete state.builderDrafts[weekKey(index)];
  weekDraft[index]={type:item.type,name:item.name,templateId:item.id,exercises:deep(item.exercises),betweenExercises:normalizeBetweenOption(item.betweenExercises),preTimerEnabled:item.preTimerEnabled!==false};
  weekDraftDirty=true;weekExpandedDay=index;weekCopyFrom=-1;renderWeekPlanner();
 }
-function weekPlannerSummaryText(){var sessions=weekDraft.filter(Boolean),exercises=sessions.reduce(function(n,item){return n+(item.exercises||[]).length;},0),sets=sessions.reduce(function(n,item){return n+(item.exercises||[]).reduce(function(sum,ex){return sum+(ex.sets||[]).length;},0);},0);return {main:sessions.length+' pass planerade',sub:exercises+' övningar · '+sets+' set · '+(7-sessions.length)+' vilodag'+(7-sessions.length===1?'':'ar')};}
+function weekPlannerSummaryText(){var sessions=weekDraft.filter(Boolean),rest=DAYS.filter(function(_,i){return !weekDraft[i]&&!weekDraft[i+7];}).length,exercises=sessions.reduce(function(n,item){return n+(item.exercises||[]).length;},0),sets=sessions.reduce(function(n,item){return n+(item.exercises||[]).reduce(function(sum,ex){return sum+(ex.sets||[]).length;},0);},0);return {main:sessions.length+' pass planerade',sub:exercises+' övningar · '+sets+' set · '+rest+' vilodag'+(rest===1?'':'ar')};}
 function mergeEditedPlan(date,base,edited){var merged=window.IngemarMerge({plans:{[date]:base||undefined}},{plans:{[date]:edited}},{plans:{[date]:state.plans[date]}});if(merged.templates)merged.templates.forEach(function(t){if(!state.templates.some(function(x){return x.id===t.id;}))state.templates.push(t);});return merged.plans[date];}
 function preserveReplacedPlan(date,next){var old=state.plans[date];if(old&&next&&old.name!==next.name){state.templates.push({id:uid(),name:old.name,type:old.type,exercises:deep(old.exercises),betweenExercises:normalizeBetweenOption(old.betweenExercises),preTimerEnabled:old.preTimerEnabled!==false});}}
 function commitWeekDraft(){
  if(!weekDraft||!weekDraftDirty)return true;
- DAYS.forEach(function(_,i){if(JSON.stringify(weekDraft[i])===JSON.stringify(weekBase[i]))return;var date=offset(weekPlannerMonday,i);if(weekDraft[i]){preserveReplacedPlan(date,weekDraft[i]);state.plans[date]=mergeEditedPlan(date,weekBase[i],weekPlanClone(weekDraft[i]));}else delete state.plans[date];});
+ weekDraft.forEach(function(_,i){if(JSON.stringify(weekDraft[i])===JSON.stringify(weekBase[i]))return;var date=weekKey(i);if(weekDraft[i]){preserveReplacedPlan(date,weekDraft[i]);state.plans[date]=mergeEditedPlan(date,weekBase[i],weekPlanClone(weekDraft[i]));}else delete state.plans[date];});
  if(!persist())return false;weekBase=deep(weekDraft);weekDraftDirty=false;return true;
 }
 function renderWeekPlanner(){
  commitWeekDraft();
  if(!weekDraft||!weekPlannerMonday)return;$('week-planner-label').textContent='Vecka '+isoWeekNumber(weekPlannerMonday);$('week-planner-range').textContent=weekRangeText(weekPlannerMonday);renderWeekTemplates();var summary=weekPlannerSummaryText();$('week-planner-summary').textContent=summary.main;$('week-planner-summary-sub').textContent=summary.sub;
- $('week-planner-days').innerHTML=DAYS.map(function(day,i){var date=offset(weekPlannerMonday,i),entry=weekDraft[i],sets=entry?(entry.exercises||[]).reduce(function(n,e){return n+(e.sets||[]).length;},0):0,expanded=weekExpandedDay===i,type=entry?entry.type:'Vila',typeClass=entry?entry.type.toLocaleLowerCase('sv-SE'):'rest';var preview=entry&&entry.exercises.length?entry.exercises.slice(0,3).map(function(ex){return ex.name;}).join(' · ')+(entry.exercises.length>3?' +'+(entry.exercises.length-3):''):'Ingen träning planerad';var typeButtons=TYPES.concat(['Vila']).map(function(option){return '<button type="button" data-week-type="'+i+':'+option+'" aria-pressed="'+String(type===option)+'">'+(option==='Kondition'?'Kond.':option)+'</button>';}).join('');var exerciseButtons=entry?weekExerciseChoices(entry).map(function(name){var chosen=entry.exercises.some(function(ex){return exerciseNameKey(ex.name)===exerciseNameKey(name);});return '<button type="button" data-week-exercise="'+i+':'+encodeURIComponent(name)+'" aria-pressed="'+String(chosen)+'">'+clean(name)+'</button>';}).join(''):'<span class="hint">Välj Push, Pull eller Kondition först.</span>';var templateButtons=builderTemplates().map(function(item){return '<button type="button" data-week-day-template="'+i+':'+clean(item.id)+'">'+clean(item.name)+'</button>';}).join('');var copyDest=weekCopyFrom===i?'<div class="week-copy-destinations"><span>Kopiera passet till</span>'+DAYS.map(function(targetDay,targetIndex){return targetIndex===i?'':'<button type="button" data-week-copy-target="'+targetIndex+'">'+targetDay+'</button>';}).join('')+'</div>':'';
-  return '<article class="week-planner-day is-'+typeClass+(weekCopyFrom===i?' is-copy-source':'')+'" data-week-day="'+i+'" data-week-date="'+date+'" data-week-plan-type="'+type+'"><div class="week-day-card-top"><button type="button" class="week-day-open" data-week-edit="'+i+'" aria-label="Öppna full passbyggare för '+day+'"><span class="week-day-date"><small>'+day+'</small><strong>'+dayFrom(date).getDate()+'</strong></span><span class="week-day-pass"><span class="week-day-kind">'+clean(type)+'</span><strong>'+(entry?clean(entry.name):'Ingen träning')+'</strong><small>'+clean(preview)+'</small></span><span class="week-day-open-arrow">↗</span></button><button type="button" class="week-planner-drag" data-week-drag="'+i+'" aria-label="Håll och dra '+day+'"><span class="week-planner-drag-bars" aria-hidden="true"><i></i><i></i><i></i></span></button></div><button type="button" class="week-day-quick" data-week-toggle-day="'+i+'" aria-expanded="'+expanded+'"><span><b>Snabbplanera</b> · '+(entry?(entry.exercises||[]).length+' övningar · '+sets+' set':'välj pass med ett tryck')+'</span><span aria-hidden="true">'+(expanded?'⌃':'⌄')+'</span></button><div class="week-day-editor" '+(expanded?'':'hidden')+'><div class="week-planner-step"><div class="week-planner-step-head"><b>1 · VÄLJ PASS</b><span>Ett tryck räcker</span></div><div class="week-day-type-grid">'+typeButtons+'</div></div><div class="week-planner-step"><div class="week-planner-step-head"><b>2 · VÄLJ ÖVNINGAR</b><span>Tryck för på / av</span></div><div class="week-exercise-grid">'+exerciseButtons+'</div>'+(templateButtons?'<div class="week-day-template-chips">'+templateButtons+'</div>':'')+'</div><div class="week-planner-step"><div class="week-planner-step-head"><b>3 · FINJUSTERING</b><span>Valfritt</span></div><div class="week-day-builder-row"><button type="button" class="week-day-open-builder" data-week-edit="'+i+'">'+(entry?'Set, vikter & detaljer ↗':'Bygg ett eget pass ↗')+'</button><div class="week-day-tools"><button type="button" data-week-copy="'+i+'">'+(weekCopyFrom===i?'Avbryt kopiering':'Kopiera pass')+'</button><button type="button" class="week-day-clear" data-week-clear="'+i+'">Rensa dag</button></div></div>'+copyDest+'</div></div></article>';}).join('');
+ $('week-planner-days').innerHTML=DAYS.map(function(day,i){
+  var slots=[i,i+7].filter(function(slot){return weekDraft[slot]||weekExpandedDay===slot;});if(!slots.length)slots=[i];
+  var first=weekDraft[slots[0]],free=weekDraft[i]?i+7:i,canAdd=slots.length===1&&!!first;
+  return '<article class="week-planner-day is-'+weekTypeClass(first)+(slots.indexOf(weekCopyFrom)>=0?' is-copy-source':'')+'" data-week-day="'+i+'" data-week-date="'+offset(weekPlannerMonday,i)+'" data-week-plan-type="'+(first?first.type:'Vila')+'">'
+   +slots.map(function(slot,n){return weekPassMarkup(slot,n>0,slots.length>1);}).join('')
+   +(canAdd?'<button type="button" class="week-day-add" data-week-toggle-day="'+free+'">＋ Lägg till ett pass samma dag</button>':'')+'</article>';
+ }).join('');
+}
+function weekTypeClass(entry){return entry?entry.type.toLocaleLowerCase('sv-SE'):'rest';}
+function weekPassMarkup(i,isSecond,shared){
+ var day=DAYS[i%7],entry=weekDraft[i],expanded=weekExpandedDay===i,type=entry?entry.type:'Vila';
+ var sets=entry?(entry.exercises||[]).reduce(function(n,e){return n+(e.sets||[]).length;},0):0;
+ var preview=entry&&entry.exercises.length?entry.exercises.slice(0,3).map(function(ex){return ex.name;}).join(' · ')+(entry.exercises.length>3?' +'+(entry.exercises.length-3):''):isSecond?'Välj träningsform nedan':'Ingen träning planerad';
+ var typeButtons=TYPES.concat(shared?[]:['Vila']).map(function(option){return '<button type="button" data-week-type="'+i+':'+option+'" aria-pressed="'+String(type===option)+'">'+option+'</button>';}).join('');
+ var exerciseButtons=entry?weekExerciseChoices(entry).map(function(name){var chosen=entry.exercises.some(function(ex){return exerciseNameKey(ex.name)===exerciseNameKey(name);});return '<button type="button" data-week-exercise="'+i+':'+encodeURIComponent(name)+'" aria-pressed="'+String(chosen)+'">'+clean(name)+'</button>';}).join(''):'<span class="hint">Välj träningsform först.</span>';
+ var templateButtons=builderTemplates().map(function(item){return '<button type="button" data-week-day-template="'+i+':'+clean(item.id)+'">'+clean(item.name)+'</button>';}).join('');
+ var copyDest=weekCopyFrom===i?'<div class="week-copy-destinations"><span>Kopiera passet till</span>'+DAYS.map(function(targetDay,targetIndex){return targetIndex===i%7?'':'<button type="button" data-week-copy-target="'+targetIndex+'">'+targetDay+'</button>';}).join('')+'</div>':'';
+ var dateCell=isSecond?'<span class="week-day-date"><small>Pass 2</small></span>':'<span class="week-day-date"><small>'+day+'</small><strong>'+dayFrom(offset(weekPlannerMonday,i%7)).getDate()+'</strong></span>';
+ return '<div class="week-planner-pass is-'+weekTypeClass(entry)+(isSecond?' is-second':'')+'"><div class="week-day-card-top"><button type="button" class="week-day-open" data-week-edit="'+i+'" aria-label="Öppna full passbyggare för '+day+(isSecond?', pass 2':'')+'">'+dateCell+'<span class="week-day-pass"><span class="week-day-kind">'+clean(type)+'</span><strong>'+(entry?clean(entry.name):isSecond?'Andra passet':'Ingen träning')+'</strong><small>'+clean(preview)+'</small></span><span class="week-day-open-arrow">↗</span></button>'
+  +(isSecond?'':'<button type="button" class="week-planner-drag" data-week-drag="'+i%7+'" aria-label="Håll och dra '+day+'"><span class="week-planner-drag-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>')+'</div>'
+  +'<button type="button" class="week-day-quick" data-week-toggle-day="'+i+'" aria-expanded="'+expanded+'"><span><b>Snabbplanera</b> · '+(entry?(entry.exercises||[]).length+' övningar · '+sets+' set':'välj pass med ett tryck')+'</span><span aria-hidden="true">'+(expanded?'⌃':'⌄')+'</span></button>'
+  +'<div class="week-day-editor" '+(expanded?'':'hidden')+'><div class="week-planner-step"><div class="week-planner-step-head"><b>1 · VÄLJ PASS</b><span>Ett tryck räcker</span></div><div class="week-day-type-grid">'+typeButtons+'</div></div><div class="week-planner-step"><div class="week-planner-step-head"><b>2 · VÄLJ ÖVNINGAR</b><span>Tryck för på / av</span></div><div class="week-exercise-grid">'+exerciseButtons+'</div>'+(templateButtons?'<div class="week-day-template-chips">'+templateButtons+'</div>':'')+'</div><div class="week-planner-step"><div class="week-planner-step-head"><b>3 · FINJUSTERING</b><span>Valfritt</span></div><div class="week-day-builder-row"><button type="button" class="week-day-open-builder" data-week-edit="'+i+'">'+(entry?'Set, vikter & detaljer ↗':'Bygg ett eget pass ↗')+'</button><div class="week-day-tools"><button type="button" data-week-copy="'+i+'">'+(weekCopyFrom===i?'Avbryt kopiering':'Kopiera pass')+'</button><button type="button" class="week-day-clear" data-week-clear="'+i+'">'+(shared?'Ta bort passet':'Rensa dag')+'</button></div></div>'+copyDest+'</div></div></div>';
 }
 function loadWeekPlannerMonday(monday){weekPlannerMonday=monday;weekDraft=weekDraftFromMonday(monday);weekBase=deep(weekDraft);weekDraftDirty=false;weekTemplateId='';weekCopyFrom=-1;weekExpandedDay=-1;renderWeekPlanner();}
 function openWeekPlanner(){if(familySessionOpen||activeZen){toast('Avsluta det pågående passet först.');return;}loadWeekPlannerMonday(weekStart(selected));lockBuilderBackground();SurfaceMotion.showDialog($('week-planner'));}
 function openWeekDayBuilder(index){
- if(!weekDraft||index<0||index>6||builderWeekIndex>=0)return;
- var entry=weekDraft[index],date=offset(weekPlannerMonday,index),kind=entry&&entry.type||fallbackType(date);
+ if(!weekDraft||index<0||index>=weekDraft.length||builderWeekIndex>=0)return;
+ var entry=weekDraft[index],date=offset(weekPlannerMonday,index%7),key=weekKey(index),kind=entry&&entry.type||fallbackType(date);
  if(!TYPES.includes(kind))kind='Push';
  builderWeekIndex=index;weekExpandedDay=index;
  weekPlannerScrollY=$('week-planner').scrollTop;
- draft=entry?deep(entry):state.builderDrafts[date]?deep(state.builderDrafts[date]):freshBuilderDraft(kind,date);builderMode='day';builderDayStage=entry?'existing':'choose';builderDayDraft=null;builderTemplateDraft=null;builderTemplateDraftId='';builderTemplateCreating=false;builderTemplateDraftCreating=false;builderTemplateRenaming=false;builderDayRenaming=false;
- builderBase=deep(entry||null);draft.date=date;builderDraftDate=date;builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;builderTemplateId=matchingBuilderTemplateId(draft);
- $('builder-title').textContent='Bygg '+DAYS[index]+' · '+pretty(date);
+ draft=entry?deep(entry):state.builderDrafts[key]?deep(state.builderDrafts[key]):freshBuilderDraft(kind,date);builderMode='day';builderDayStage=entry?'existing':'choose';builderDayDraft=null;builderTemplateDraft=null;builderTemplateDraftId='';builderTemplateCreating=false;builderTemplateDraftCreating=false;builderTemplateRenaming=false;builderDayRenaming=false;
+ builderBase=deep(entry||null);draft.date=date;builderDraftDate=date;builderFixedKey=builderDraftKey=key;builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;builderTemplateId=matchingBuilderTemplateId(draft);
+ $('builder-title').textContent='Bygg '+DAYS[index%7]+' · '+pretty(date);
  $('build-date').disabled=true;
  $('builder-save-plan').textContent='Spara i veckoplanen';
  $('builder-start-from-builder').hidden=true;
@@ -1995,19 +2120,26 @@ function restoreWeekPlannerFromBuilder(){
 function closeWeekPlanner(){endWeekDrag();if(!commitWeekDraft())return;weekDraft=null;weekDraftDirty=false;weekCopyFrom=-1;SurfaceMotion.closeDialog($('week-planner'));render();}
 function shiftWeekPlanner(delta){if(!commitWeekDraft())return;loadWeekPlannerMonday(offset(weekPlannerMonday,Number(delta)*7));}
 function currentWeekPlanner(){if(!commitWeekDraft())return;loadWeekPlannerMonday(weekStart(dayISO(new Date())));}
-function copyWeekDay(from,to){if(!weekDraft||from<0||to<0||from>6||to>6||from===to)return;delete state.builderDrafts[offset(weekPlannerMonday,to)];weekDraft[to]=weekPlanClone(weekDraft[from]);weekDraftDirty=true;weekCopyFrom=-1;weekExpandedDay=to;renderWeekPlanner();}
+// "to" är en veckodag. Ett andra pass skriver aldrig över dagens första.
+function copyWeekDay(from,to){
+ if(!weekDraft||from<0||from>=weekDraft.length||to<0||to>6||from%7===to)return;
+ if(from>=7&&weekDraft[to])to+=7;
+ delete state.builderDrafts[weekKey(to)];weekDraft[to]=weekPlanClone(weekDraft[from]);weekDraftDirty=true;weekCopyFrom=-1;weekExpandedDay=to;renderWeekPlanner();
+}
 function swapWeekDays(from,to){
  if(!weekDraft||from<0||to<0||from>6||to>6||from===to)return;
- var a=offset(weekPlannerMonday,from),b=offset(weekPlannerMonday,to);
- var firstDraft=state.builderDrafts[a],secondDraft=state.builderDrafts[b];
- if(secondDraft)state.builderDrafts[a]=Object.assign({},secondDraft,{date:a});else delete state.builderDrafts[a];
- if(firstDraft)state.builderDrafts[b]=Object.assign({},firstDraft,{date:b});else delete state.builderDrafts[b];
- var temp=weekDraft[from];weekDraft[from]=weekDraft[to];weekDraft[to]=temp;
+ [0,7].forEach(function(shift){
+  var a=weekKey(from+shift),b=weekKey(to+shift);
+  var firstDraft=state.builderDrafts[a],secondDraft=state.builderDrafts[b];
+  if(secondDraft)state.builderDrafts[a]=Object.assign({},secondDraft,{date:a.slice(0,10)});else delete state.builderDrafts[a];
+  if(firstDraft)state.builderDrafts[b]=Object.assign({},firstDraft,{date:b.slice(0,10)});else delete state.builderDrafts[b];
+  var temp=weekDraft[from+shift]||null;weekDraft[from+shift]=weekDraft[to+shift]||null;weekDraft[to+shift]=temp;
+ });
  weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();
 }
 function undoWeekChange(monday,days,drafts){
- DAYS.forEach(function(_,i){
-  var date=offset(monday,i);
+ days.forEach(function(_,i){
+  var date=weekKey(i,monday);
   if(days[i])state.plans[date]=deep(days[i]);else delete state.plans[date];
   if(drafts[i])state.builderDrafts[date]=deep(drafts[i]);else delete state.builderDrafts[date];
  });
@@ -2015,11 +2147,11 @@ function undoWeekChange(monday,days,drafts){
  persist();render();
 }
 function clearWeekDay(index){
- if(!weekDraft||index<0||index>6)return;
- var monday=weekPlannerMonday,before=deep(weekDraft),drafts=DAYS.map(function(_,i){return deep(state.builderDrafts[offset(monday,i)]||null);});
- weekDraft[index]=null;delete state.builderDrafts[offset(monday,index)];weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();
- offerUndo('Dagen rensades.',function(){
-  var date=offset(monday,index);
+ if(!weekDraft||index<0||index>=weekDraft.length)return;
+ var monday=weekPlannerMonday,before=deep(weekDraft),drafts=weekDraft.map(function(_,i){return deep(state.builderDrafts[weekKey(i,monday)]||null);});
+ weekDraft[index]=null;delete state.builderDrafts[weekKey(index,monday)];weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();
+ offerUndo(weekDraft[(index+7)%14]?'Passet togs bort.':'Dagen rensades.',function(){
+  var date=weekKey(index,monday);
   if(before[index])state.plans[date]=deep(before[index]);else delete state.plans[date];
   if(drafts[index])state.builderDrafts[date]=deep(drafts[index]);else delete state.builderDrafts[date];
   if(weekDraft&&weekPlannerMonday===monday){
@@ -2030,8 +2162,8 @@ function clearWeekDay(index){
 }
 function clearWeekPlanner(){
  if(!weekDraft||!confirm('Rensa alla sju dagar i den här veckan?'))return;
- var monday=weekPlannerMonday,before=deep(weekDraft),drafts=DAYS.map(function(_,i){return deep(state.builderDrafts[offset(monday,i)]||null);});
- weekDraft=weekDraft.map(function(_,i){delete state.builderDrafts[offset(monday,i)];return null;});weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();
+ var monday=weekPlannerMonday,before=deep(weekDraft),drafts=weekDraft.map(function(_,i){return deep(state.builderDrafts[weekKey(i,monday)]||null);});
+ weekDraft=weekDraft.map(function(_,i){delete state.builderDrafts[weekKey(i,monday)];return null;});weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();
  offerUndo('Veckan rensades.',function(){undoWeekChange(monday,before,drafts);});
 }
 function saveWholeWeek(){
@@ -2049,7 +2181,7 @@ function saveWeekTemplate(){
 function applyWeekTemplate(){
  var id=$('week-template-select').value,item=weekTemplates().find(function(t){return String(t.id)===String(id);});
  if(!item){toast('Välj en veckomall först.');return;}
- weekTemplateId=item.id;weekDraft=DAYS.map(function(_,i){delete state.builderDrafts[offset(weekPlannerMonday,i)];return weekPlanClone(item.days&&item.days[i]||null);});while(weekDraft.length<7)weekDraft.push(null);weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();toast('Veckomallen har sparats i veckan.');
+ weekTemplateId=item.id;weekDraft=weekDraft.map(function(_,i){delete state.builderDrafts[weekKey(i)];return weekPlanClone(item.days&&item.days[i]||null);});weekDraftDirty=true;weekCopyFrom=-1;renderWeekPlanner();toast('Veckomallen har sparats i veckan.');
 }
 function deleteWeekTemplate(){
  var id=$('week-template-select').value,item=weekTemplates().find(function(t){return String(t.id)===String(id);});
@@ -2066,9 +2198,9 @@ function clearWeekDragTarget(){weekPlannerCards().forEach(function(card){card.cl
 function startWeekDrag(event,handle){
  if(!weekDraft||!handle||event.button>0)return;
  var card=handle.closest('.week-planner-day'),index=Number(card&&card.dataset.weekDay);if(!card||!Number.isFinite(index))return;
- var entry=weekDraft[index],ghost=document.createElement('div');
+ var entries=[weekDraft[index],weekDraft[index+7]].filter(Boolean),ghost=document.createElement('div');
  ghost.className='week-planner-drag-ghost';
- ghost.innerHTML='<strong>'+DAYS[index]+' · '+(entry?clean(entry.name):'Vila')+'</strong><small>'+(entry?entry.exercises.length+' övningar':'Ingen träning')+'</small>';
+ ghost.innerHTML='<strong>'+DAYS[index]+' · '+(entries.map(function(entry){return clean(entry.name);}).join(' + ')||'Vila')+'</strong><small>'+(entries.length?entries.reduce(function(n,entry){return n+entry.exercises.length;},0)+' övningar':'Ingen träning')+'</small>';
  // A modal lives in the browser top layer; keep the preview there too.
  $('week-planner').appendChild(ghost);
  document.documentElement.classList.add('ingemar-builder-drag-active');
@@ -2142,6 +2274,7 @@ function initializeExploreTransfer(){
   if(!raw||raw.length>4000)throw Error('Missing transfer');
   exploreRequest=JSON.parse(raw);exploreWorkout=window.IngemarExplore.workout(exploreRequest);
   if(!exploreWorkout)throw Error('Invalid transfer');
+  if(exploreWorkout.exercises.every(function(ex){return muscleGroupFor(ex)==='Ben';}))exploreWorkout.type='Ben';
   exploreChosenType=exploreWorkout.type;$('explore-import-date').value=dayISO(new Date());$('explore-import-type').value=exploreChosenType;
  }catch(error){exploreTransferError=true;}
  $('explore-import-date').addEventListener('change',renderExploreTransfer);
@@ -2163,10 +2296,10 @@ function renderExploreTransfer(){
  if(exploreTransferError){$('explore-import-title').textContent='Förslaget kunde inte hämtas';$('explore-import-summary').textContent='Gå tillbaka och välj övningar eller program igen. Öppna passbyggaren i samma flik.';return;}
  $('explore-import-title').textContent=exploreWorkout.name;
  $('explore-import-summary').textContent=exploreWorkout.exercises.length+' övningar med set och reps eller tid. Vikterna fyller du i själv i passbyggaren.';
- var date=$('explore-import-date').value,existing=validDay(date)&&(state.builderDrafts[date]||plan(date));
+ var date=$('explore-import-date').value,existingKey=validDay(date)?firstDayKey(date):'',existing=existingKey&&(state.builderDrafts[existingKey]||plan(existingKey));
  $('explore-import-type').disabled=!!existing;
  $('explore-import-type').value=existing?existing.type:exploreChosenType;
- $('explore-import-note').textContent=existing?'Det finns redan ett '+(state.builderDrafts[date]?'utkast':'pass')+' den här dagen. Övningarna läggs sist i det, med samma passkategori. Välj ett annat datum om du vill ha ett separat pass.':'Ett nytt utkast öppnas för valt datum. Förslaget kan redigeras, sparas som pass eller användas som grund för en mall. Ben och helkropp föreslås i kategorin Push; du kan ändra kategori här.';
+ $('explore-import-note').textContent=existing?'Det finns redan ett '+(state.builderDrafts[existingKey]?'utkast':'pass')+' den här dagen. Övningarna läggs sist i det, med samma passkategori. Välj ett annat datum om du vill ha ett separat pass.':'Ett nytt utkast öppnas för valt datum. Förslaget kan redigeras, sparas som pass eller användas som grund för en mall. Helkropp föreslås i kategorin Push; du kan ändra kategori här.';
  $('explore-import-open').textContent=existing?'Lägg till i passet & anpassa':'Öppna & anpassa';
 }
 function clearExploreTransfer(){
@@ -2178,7 +2311,7 @@ function openExploreTransfer(asTemplate){
  if(!exploreWorkout)return;
  if(!window.IngemarAccount.canEdit){toast('Vänta tills dina träningsuppgifter har synkats.');return;}
  var date=asTemplate?dayISO(new Date()):$('explore-import-date').value;if(!validDay(date)){$('explore-import-date').reportValidity();toast('Välj ett giltigt datum.');return;}
- var incoming=deep(exploreWorkout),existing=asTemplate?null:state.builderDrafts[date]||plan(date);
+ var incoming=deep(exploreWorkout),existingKey=firstDayKey(date),existing=asTemplate?null:state.builderDrafts[existingKey]||plan(existingKey);
  var type=asTemplate?incoming.type:existing?existing.type:$('explore-import-type').value;
  if(!TYPES.includes(type))return;
  selected=date;openBuilder(type,true);
@@ -2191,16 +2324,21 @@ function openExploreTransfer(asTemplate){
  toast('Förslaget finns i passbyggaren. Anpassa vikterna innan du startar.');
 }
 
+// Var passet i byggaren sparas: ett öppnat pass behåller sin plats, ett nytt tar dagens lediga plats.
+function builderKey(date){
+ if(builderFixedKey&&builderFixedKey.slice(0,10)===date)return builderFixedKey;
+ return plan(date)&&!plan(dayKey(date,1))?dayKey(date,1):date;
+}
 function freshBuilderDraft(kind,date){var type=TYPES.includes(kind)?kind:'Push';return {type:type,name:'',date:date||dayISO(new Date()),exercises:[],preTimerEnabled:true,betweenExercises:normalizeBetweenOption(null)};}
 function updateBuilderModeUI(){
  var isTemplate=builderMode==='template',box=$('builder');
  var dayEditing=builderDayStage==='custom'||builderDayStage==='loaded'||builderDayStage==='existing';
  var newTemplate=isTemplate&&builderTemplateCreating;
  box.dataset.builderMode=isTemplate?'template':'day';
- box.dataset.tone=draft&&draft.type==='Pull'?'pull':draft&&draft.type==='Kondition'?'cardio':'push';
+ box.dataset.tone=kindTone(draft&&draft.type);
  box.dataset.builderDayStage=builderDayStage;
  box.querySelectorAll('[data-builder-mode]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.builderMode===builderMode));});
- $('builder-title').textContent=isTemplate?'Bygg mallpass':builderWeekIndex>=0?'Bygg '+DAYS[builderWeekIndex]+' · '+pretty(draft.date):'Bygg pass';
+ $('builder-title').textContent=isTemplate?'Bygg mallpass':builderWeekIndex>=0?'Bygg '+DAYS[builderWeekIndex%7]+' · '+pretty(draft.date):'Bygg pass';
  var inline=$('builder-pass-inline');
  var selectedTemplate=builderTemplates().find(function(t){return String(t.id)===String(builderTemplateId);});
  var templateNameInput=$('builder-template-name'),templateSelectWrap=box.querySelector('.builder-template-select-wrap');
@@ -2237,7 +2375,7 @@ function setBuilderMode(mode){
  builderTemplateRenaming=false;builderDayRenaming=false;
  builderMode=mode;
  if(mode==='template'){draft=builderTemplateDraft?deep(builderTemplateDraft):freshBuilderDraft(builderDayDraft&&builderDayDraft.type,builderDayDraft&&builderDayDraft.date);builderTemplateCreating=builderTemplateDraftCreating;}
- else {draft=builderDayDraft?deep(builderDayDraft):freshBuilderDraft(draft.type,builderDraftDate);builderBase=deep(plan(draft.date));}
+ else {draft=builderDayDraft?deep(builderDayDraft):freshBuilderDraft(draft.type,builderDraftDate);builderBase=deep(plan(builderKey(draft.date)));}
  builderTemplateId=mode==='template'?builderTemplateDraftId:matchingBuilderTemplateId(draft);builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();
 }
 function renderBuilderTemplates(){
@@ -2264,7 +2402,7 @@ function createNewDayWorkout(){
  var kind=TYPES.includes(draft.type)?draft.type:'Push';
  builderDayStage='custom';builderTemplateId='';builderDayRenaming=false;
  draft=freshBuilderDraft(kind,date);
- builderBase=deep(plan(date));builderDraftDate=date;
+ builderBase=deep(plan(builderKey(date)));builderDraftDate=date;
  builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();
 }
 function updateNewBuilderTemplateName(commit){
@@ -2357,7 +2495,7 @@ function saveRenamedBuilderDay(){
  }else {
   // A standalone saved day must also get its new name immediately, not only
   // in an unsaved builder draft, so the hero and week selector agree.
-  var saved=plan(draft.date);
+  var saved=plan(builderKey(draft.date));
   if(saved&&String(saved.name||'')===oldName&&name!==oldName){
    saved.name=name;
    if(!persist()){saved.name=oldName;toast('Namnet kunde inte sparas.');return;}
@@ -2471,15 +2609,16 @@ function endBuilderDrag(event){
  if(event&&event.type==='pointerup'&&drag.from!==drag.to)moveDraftExercise(drag.from,drag.to);
 }
 
-function openBuilder(type,editDay,choosePass){
+function openBuilder(type,editDay,choosePass,key){
  builderWeekIndex=-1;builderMode=(!editDay&&!choosePass&&!type)?'template':'day';builderDayStage='choose';builderDayDraft=null;builderTemplateDraft=null;builderTemplateDraftId='';builderTemplateCreating=false;builderTemplateDraftCreating=false;builderTemplateRenaming=false;builderDayRenaming=false;
  // Bara explicit klick på ett datum öppnar ett tidigare sparat pass.
  if(!editDay)selected=dayISO(new Date());
- var existing=editDay&&!choosePass?(state.builderDrafts[selected]||plan(selected)):null;
+ builderFixedKey=editDay&&!choosePass?key||firstDayKey(selected):'';
+ var existing=builderFixedKey?(state.builderDrafts[builderFixedKey]||plan(builderFixedKey)):null;
  // Nya pass startar alltid som Push (plommon). Veckans automatiska förslag påverkar inte passbyggarens standardval.
  var kind=type||existing&&existing.type||'Push';
  if(!TYPES.includes(kind))kind='Push';
- builderBase=deep(plan(selected));
+ builderDraftKey=builderKey(selected);builderBase=deep(plan(builderDraftKey));
  draft=existing?deep(existing):freshBuilderDraft(kind,selected);
  if(type&&TYPES.includes(type))draft.type=type;
  draft.date=selected;builderDraftDate=selected;builderDayStage=existing?'existing':'choose';
@@ -2557,6 +2696,8 @@ function toggleBuilderCard(index){
  var next=document.querySelector('#exercise-list [data-exercise="'+index+'"]');
  if(next&&top!==null){var delta=next.getBoundingClientRect().top-top;if(Math.abs(delta)>1)$('builder').scrollTop+=delta;}
 }
+// Tid väljs bara i Kondition. En äldre styrkeövning som redan mäts i tid behåller valet så att den går att ändra.
+function showsTimeChoice(type,ex){return type==='Kondition'||ex.mode==='min';}
 function renderBuilder(){
  if($('builder').open)keepBuilderDraft();
  refreshBuilderSessionOptions();
@@ -2569,9 +2710,9 @@ function renderBuilder(){
   var timed=e.mode==='min',expanded=builderExpandedCardIds.has(String(e.id)),name=String(e.name||'').trim()||'Ny övning';
   return '<article class="exercise-card'+(expanded?'':' is-collapsed')+'" data-exercise="'+i+'"><div class="exercise-head">'
   +'<button type="button" class="builder-card-toggle" data-toggle-exercise="'+i+'" aria-expanded="'+expanded+'" aria-controls="builder-exercise-body-'+i+'" aria-label="'+(expanded?'Fäll ihop ':'Visa set för ')+clean(name)+'"><span class="builder-card-chevron" aria-hidden="true">›</span><span class="builder-card-title"><small>ÖVNING '+pad(i+1)+'</small><strong>'+clean(name)+'</strong><span class="builder-card-summary">'+clean(builderExerciseSummary(e))+'</span></span></button>'
-  +'<div class="builder-row-tools"><button type="button" class="builder-row-drag" data-drag-exercise="'+i+'" aria-label="Dra för att flytta övning '+(i+1)+'" title="Dra för att ändra ordning"><span class="builder-drag-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
+  +'<div class="builder-row-tools">'+(cleanExerciseName(e.name)?'<button type="button" class="builder-row-history" data-exercise-history="'+i+'" aria-label="Visa utvecklingen för '+clean(name)+'" title="Tidigare pass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 3 4M17 6h2.5a2.5 2.5 0 0 1-3 4M12 14v3M8.5 20.5h7M10 17h4"/></svg></button>':'')+'<button type="button" class="builder-row-drag" data-drag-exercise="'+i+'" aria-label="Dra för att flytta övning '+(i+1)+'" title="Dra för att ändra ordning"><span class="builder-drag-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>'
   +'<details class="builder-card-menu"><summary aria-label="Fler åtgärder för '+clean(name)+'">⋯</summary><div class="builder-card-menu-content"><button type="button" data-copy-exercise="'+i+'">Duplicera övning</button><button type="button" class="builder-menu-delete" data-remove-exercise="'+i+'" '+(draft.exercises.length<=1?'disabled':'')+'>Ta bort övning</button></div></details></div></div>'
-  +'<div class="builder-card-body" id="builder-exercise-body-'+i+'" '+(expanded?'':'hidden')+'><div class="exercise-fields">'+builderExerciseNameMarkup(e,i)+'<div class="metric-pills"><button type="button" class="pill'+(!timed?' active':'')+'" data-mode="'+i+':kg" aria-pressed="'+(!timed)+'">kg × reps</button><button type="button" class="pill'+(timed?' active':'')+'" data-mode="'+i+':min" aria-pressed="'+timed+'">Tid</button></div></div>'+(e.suggestedReps?'<p class="builder-suggestion">Förslag: '+clean(e.suggestedReps)+' reps per set. Anpassa reps, vikt och vila efter dig.</p>':'')+'<div class="set-header"><span>SET</span><span>'+(timed?'TID (MIN)':'VIKT (KG)')+'</span><span>'+(timed?'MÅL / VALFRITT':'REPS')+'</span><span></span></div>'+
+  +'<div class="builder-card-body" id="builder-exercise-body-'+i+'" '+(expanded?'':'hidden')+'><div class="exercise-fields'+(showsTimeChoice(draft.type,e)?'':' is-name-only')+'">'+builderExerciseNameMarkup(e,i)+(!showsTimeChoice(draft.type,e)?'':'<div class="metric-pills"><button type="button" class="pill'+(!timed?' active':'')+'" data-mode="'+i+':kg" aria-pressed="'+(!timed)+'">kg × reps</button><button type="button" class="pill'+(timed?' active':'')+'" data-mode="'+i+':min" aria-pressed="'+timed+'">Tid</button></div>')+'</div>'+(e.suggestedReps?'<p class="builder-suggestion">Förslag: '+clean(e.suggestedReps)+' reps per set. Anpassa reps, vikt och vila efter dig.</p>':'')+'<div class="set-header"><span>SET</span><span>'+(timed?'TID (MIN)':'VIKT (KG)')+'</span><span>'+(timed?'MÅL / VALFRITT':'REPS')+'</span><span></span></div>'+
   e.sets.map(function(s,j){return '<div class="set-row"><span class="set-number">'+pad(j+1)+'</span><input type="number" inputmode="decimal" min="0" max="999" step="'+(timed?'0.5':'0.5')+'" aria-label="Set '+(j+1)+' '+(timed?'tid i minuter':'vikt i kg')+'" data-set="'+i+':'+j+':'+(timed?'minutes':'weight')+'" value="'+((timed?s.minutes:s.weight)??'')+'"><input type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="Set '+(j+1)+' '+(timed?'valfria minuter eller mål':'repetitioner')+'" data-set="'+i+':'+j+':reps" value="'+(s.reps||'')+'" placeholder="'+(timed?'Valfritt':'Reps')+'"><button type="button" class="remove-set" data-remove-set="'+i+':'+j+'" aria-label="Ta bort set '+(j+1)+'" '+(e.sets.length<=1?'disabled':'')+'>×</button></div>';}).join('')+
  '<div class="exercise-foot"><button type="button" class="mini" data-add-set="'+i+'">＋ Lägg till set</button><span>'+e.sets.length+' set · '+(timed?'tid':'vikt')+'</span></div>'+(timed?'':builderBetweenOption(String(i),e.betweenSets))+'</div></article>';
  }).join(''):'<div class="builder-empty">Lägg till en övning eller välj ett mallpass.</div>';
@@ -2579,10 +2720,11 @@ function renderBuilder(){
 function keepBuilderDraft(){
  if(!draft||builderMode!=='day'||builderDayStage==='choose'||!window.IngemarAccount.canEdit)return;
  var date=validDay(draft.date)?draft.date:builderDraftDate;if(!date)return;
- if(builderDraftDate&&builderDraftDate!==date){delete state.builderDrafts[builderDraftDate];builderBase=deep(plan(date));}
- builderDraftDate=date;state.builderDrafts[date]=deep(draft);persist();
+ var key=builderKey(date);
+ if(builderDraftKey&&builderDraftKey!==key){delete state.builderDrafts[builderDraftKey];builderBase=deep(plan(key));}
+ builderDraftDate=date;builderDraftKey=key;state.builderDrafts[key]=deep(draft);persist();
 }
-function closeBuilder(){updateDraftFromBuilderInputs();rememberAllTypedExerciseNames();var wasTemplate=builderMode==='template',wasChooser=builderMode==='day'&&builderDayStage==='choose';if(builderMode==='day')keepBuilderDraft();else if(builderDayDraft&&builderDayStage!=='choose'&&window.IngemarAccount.canEdit){state.builderDrafts[builderDayDraft.date]=deep(builderDayDraft);persist();}endBuilderDrag();draft=null;SurfaceMotion.closeDialog($('builder'));render();if(!wasChooser)toast(wasTemplate?'Mallredigering stängd.':'Utkast sparat – öppna datumet för att fortsätta.');}
+function closeBuilder(){updateDraftFromBuilderInputs();rememberAllTypedExerciseNames();var wasTemplate=builderMode==='template',wasChooser=builderMode==='day'&&builderDayStage==='choose';if(builderMode==='day')keepBuilderDraft();else if(builderDayDraft&&builderDayStage!=='choose'&&window.IngemarAccount.canEdit){state.builderDrafts[builderKey(builderDayDraft.date)]=deep(builderDayDraft);persist();}endBuilderDrag();draft=null;SurfaceMotion.closeDialog($('builder'));render();if(!wasChooser)toast(wasTemplate?'Mallredigering stängd.':'Utkast sparat – öppna datumet för att fortsätta.');}
 function updateDraftField(el){
  if(!draft)return;
  if(el.id==='build-date'){draft.date=el.value;$('build-date-text').textContent=validDay(el.value)?builderDateText(el.value):'Välj datum';return;}
@@ -2602,14 +2744,15 @@ function validateDraft(){
 }
 function saveDraft(){
  if(builderMode!=='day'||!validateDraft())return false;
- if(builderWeekIndex>=0){weekDraft[builderWeekIndex]=weekPlanClone(draft);weekDraftDirty=true;weekExpandedDay=builderWeekIndex;delete state.builderDrafts[draft.date];return commitWeekDraft();}
- preserveReplacedPlan(draft.date,draft);
- state.plans[draft.date]=mergeEditedPlan(draft.date,builderBase,{type:draft.type,name:draft.name,templateId:matchingBuilderTemplateId(draft),exercises:deep(draft.exercises),betweenExercises:normalizeBetweenOption(draft.betweenExercises),preTimerEnabled:draft.preTimerEnabled!==false});
- delete state.builderDrafts[draft.date];selected=draft.date;if(!persist())return false;render();return true;
+ if(builderWeekIndex>=0){weekDraft[builderWeekIndex]=weekPlanClone(draft);weekDraftDirty=true;weekExpandedDay=builderWeekIndex;delete state.builderDrafts[weekKey(builderWeekIndex)];return commitWeekDraft();}
+ var key=builderKey(draft.date);lastSavedPlanKey=key;
+ preserveReplacedPlan(key,draft);
+ state.plans[key]=mergeEditedPlan(key,builderBase,{type:draft.type,name:draft.name,templateId:matchingBuilderTemplateId(draft),exercises:deep(draft.exercises),betweenExercises:normalizeBetweenOption(draft.betweenExercises),preTimerEnabled:draft.preTimerEnabled!==false});
+ delete state.builderDrafts[key];selected=draft.date;if(!persist())return false;render();return true;
 }
 function openPlanPreview(startAfter){
  if(!validateDraft())return;
- $('plan-preview').dataset.previewTone=draft.type==='Pull'?'pull':draft.type==='Kondition'?'cardio':'push';
+ $('plan-preview').dataset.previewTone=kindTone(draft.type);
  $('plan-preview-title').textContent=draft.name;
  $('plan-preview-meta').textContent=pretty(draft.date)+' · '+draft.type;
  var sets=0,minutes=0;draft.exercises.forEach(function(ex){sets+=ex.sets.length;if(ex.mode==='min')ex.sets.forEach(function(set){minutes+=Number(set.minutes)||0;});});
@@ -2624,7 +2767,7 @@ function confirmPlanPreview(startAfter){
  if(startAfter&&builderWeekIndex>=0)return;
  if(!saveDraft())return;
  var weekSave=builderWeekIndex>=0;SurfaceMotion.closeDialog($('plan-preview'));SurfaceMotion.closeDialog($('builder'));draft=null;
- if(startAfter)start();else toast(weekSave?'Passet har sparats i veckoplanen.':'Passupplägget har sparats.');
+ if(startAfter)start(plan(lastSavedPlanKey));else toast(weekSave?'Passet har sparats i veckoplanen.':plan(lastSavedPlanKey.slice(0,10))&&lastSavedPlanKey.length>10?'Sparat som dagens andra pass.':'Passupplägget har sparats.');
 }
 
 var pendingQuickWorkout=null,quickTimer=null,quickTimerInterval=0;
@@ -2632,7 +2775,7 @@ document.body.insertAdjacentHTML('beforeend',"\n<dialog id=\"quick-workout-choic
 function closeQuickChoice(){SurfaceMotion.closeDialog($('quick-workout-choice'));pendingQuickWorkout=null;}
 function chooseWorkoutMethod(w){
  if(familySessionOpen||quickTimer||activeZen)return;
- var p=w&&Array.isArray(w.exercises)?w:plan(selected);
+ var p=w&&Array.isArray(w.exercises)?w:dayPlan(selected);
  if(!p||!Array.isArray(p.exercises)||!p.exercises.length){toggleHeroPassMenu();return;}
  if(!window.IngemarAccount.canEdit){toast('Vänta på anslutningen.');return;}
  pendingQuickWorkout=deep(p);closeHeroPassMenu();$('quick-choice-summary').textContent=String(p.name||p.type||'Pass')+' · '+p.type;
@@ -2795,16 +2938,14 @@ function heroPassOptionMarkup(workout,attributes,context){
  var name=String(workout.name||workout.type||'Träningspass').trim();
  var count=Array.isArray(workout.exercises)?workout.exercises.length:0;
  return '<button type="button" class="hero-pass-option" '+attributes+' aria-label="Starta '+clean(name)+'">'
- +'<span class="hero-pass-symbol" data-kind="'+clean(type)+'" aria-hidden="true">'+(type==='Kondition'?'K':type==='Pull'?'L':'P')+'</span>'
+ +'<span class="hero-pass-symbol" data-kind="'+clean(type)+'" aria-hidden="true">'+({Push:'P',Pull:'L',Ben:'B',Volym:'V',Kondition:'K'})[type]+'</span>'
  +'<span class="hero-pass-option-text"><strong>'+clean(name)+'</strong><small>'+clean(context||type)+' · '+count+' övning'+(count===1?'':'ar')+'</small></span>'
  +'<span class="hero-pass-option-action">Starta</span></button>';
 }
 function renderHeroPassMenu(){
- var p=plan(selected),html='';
- if(p&&Array.isArray(p.exercises)&&p.exercises.length){
-  html+='<div class="hero-pass-section">Planerat · '+clean(pretty(selected))+'</div>'
-  +heroPassOptionMarkup(p,'data-action="start-planned"','Vald dag');
- }
+ var html='',planned=[0,1].map(function(slot){return dayKey(selected,slot);}).filter(function(key){var p=plan(key);return p&&Array.isArray(p.exercises)&&p.exercises.length;});
+ if(planned.length)html+='<div class="hero-pass-section">Planerat · '+clean(pretty(selected))+'</div>'
+  +planned.map(function(key){return heroPassOptionMarkup(plan(key),'data-start-saved-date="'+clean(key)+'"',plan(key).type);}).join('');
  var templates=builderTemplates().filter(function(item){return Array.isArray(item.exercises)&&item.exercises.length;});
  html+='<div class="hero-pass-section">Sparade mallpass</div>';
  if(templates.length){
@@ -2813,7 +2954,7 @@ function renderHeroPassMenu(){
   });
  }else html+='<div class="hero-pass-empty">Inga sparade mallpass ännu.</div>';
  var seen=new Set(templates.map(function(t){return String(t.name||'').trim().toLowerCase()+'|'+t.type;}));
- var otherDates=Object.keys(state.plans||{}).filter(function(date){return date!==selected;}).sort().reverse().filter(function(date){
+ var otherDates=Object.keys(state.plans||{}).filter(function(date){return date.slice(0,10)!==selected;}).sort().reverse().filter(function(date){
   var w=state.plans[date];if(!w||!Array.isArray(w.exercises)||!w.exercises.length)return false;
   var key=String(w.name||'').trim().toLowerCase()+'|'+w.type;
   if(seen.has(key))return false;seen.add(key);return true;
@@ -2837,12 +2978,12 @@ function toggleHeroPassMenu(){
  if(!menu.hidden){closeHeroPassMenu();return;}
  renderHeroPassMenu();menu.hidden=false;
  $('hero-choose-pass').setAttribute('aria-expanded','true');
- if(!plan(selected))$('hero-start-pass').setAttribute('aria-expanded','true');
+ if(!dayPlan(selected))$('hero-start-pass').setAttribute('aria-expanded','true');
 }
 function start(workout){
  if(familySessionOpen)return;
  if(!window.IngemarAccount.canEdit){toast('Vänta på anslutningen innan du startar, så att passet kan loggas.');return;}
- var p=workout&&Array.isArray(workout.exercises)?workout:plan(selected);
+ var p=workout&&Array.isArray(workout.exercises)?workout:dayPlan(selected);
  if(!p||!Array.isArray(p.exercises)||!p.exercises.length){toggleHeroPassMenu();return;}
  closeHeroPassMenu();
  var requestId='ingemar-'+Date.now()+'-'+(++familySessionSerial);
@@ -2954,7 +3095,7 @@ function removeRecordEditor(){
  delete state.manualPrs[recordEditKey];
  persist();render();closeRecordEditor();toast('Manuellt rekord borttaget · synkar.');
 }
-function workoutTone(workout){return workout.type==='Pull'?'pull':workout.type==='Kondition'?'cardio':'push';}
+function workoutTone(workout){return kindTone(workout.type);}
 function workoutTotals(workout){
  var done=0,volume=0;(workout.exercises||[]).forEach(function(e){(e.sets||[]).forEach(function(set){if(set.done&&!set.skipped){done++;if(e.mode!=='min')volume+=(Number(set.weight)||0)*(Number(set.reps)||0);}});});
  return {sets:done,volume:Math.round(volume),time:workout.elapsedSeconds?formatQuickTime(Number(workout.elapsedSeconds)):workout.minutes+' min'};
@@ -3045,7 +3186,7 @@ function applyHistoryLogTemplate(templateId){
  var previous=historyEditDraft;
  historyEditDraft={
   id:previous.id,date:previous.date,minutes:previous.minutes,
-  type:['Push','Pull','Kondition'].includes(template.type)?template.type:'Övrigt',
+  type:TYPES.includes(template.type)?template.type:'Övrigt',
   name:String(template.name||template.type||'Pass').trim().slice(0,70),
   exercises:(template.exercises||[]).slice(0,16).map(function(ex){
    var timed=ex.mode==='min',planned=Array.isArray(ex.sets)?ex.sets:[];
@@ -3079,7 +3220,7 @@ function toggleHistoryCard(index){
 function renderHistoryEditor(){
  if(!historyEditDraft)return;
  var w=historyEditDraft;
- $('history-editor').dataset.tone=w.type==='Pull'?'pull':w.type==='Kondition'?'cardio':'push';
+ $('history-editor').dataset.tone=kindTone(w.type);
  syncHistoryCardExpansion();
  renderHistoryLogTemplates();
  var saved=historyEditId?state.history.find(function(h){return String(h.id)===String(historyEditId);}):null;
@@ -3088,7 +3229,7 @@ function renderHistoryEditor(){
  var canTemplate=!!saved&&(saved.exercises||[]).length>0&&!hasTemplateNamed(saved.name);
  $('log-edit-to-template').hidden=!canTemplate;$('log-edit-cancel').hidden=canTemplate;
  $('log-edit-date').value=w.date;syncDateDisplay('log-edit-date');
- $('log-type-pills').innerHTML=(w.type==='Övrigt'?['Push','Pull','Kondition','Övrigt']:['Push','Pull','Kondition']).map(function(t){return '<button type="button" class="pill'+(w.type===t?' active':'')+'" data-log-type="'+t+'" aria-pressed="'+(w.type===t)+'">'+t+'</button>';}).join('');
+ $('log-type-pills').innerHTML=(w.type==='Övrigt'?TYPES.concat('Övrigt'):TYPES).map(function(t){return '<button type="button" class="pill'+(w.type===t?' active':'')+'" data-log-type="'+t+'" aria-pressed="'+(w.type===t)+'">'+t+'</button>';}).join('');
  $('log-edit-name').value=w.name||'';
  $('log-edit-minutes').value=w.minutes;
  $('log-edit-delete').hidden=!historyEditId;
@@ -3101,8 +3242,8 @@ function renderHistoryEditor(){
    '<button type="button" class="mini" data-log-move="'+i+':-1" '+(i===0?'disabled':'')+' aria-label="Flytta övning upp">↑</button>'+
    '<button type="button" class="mini" data-log-move="'+i+':1" '+(i===w.exercises.length-1?'disabled':'')+' aria-label="Flytta övning ned">↓</button>'+
    '<details class="builder-card-menu"><summary aria-label="Fler åtgärder för '+clean(name)+'">⋯</summary><div class="builder-card-menu-content"><button type="button" data-log-remove-ex="'+i+'">Ta bort övning</button></div></details></div></div>'+
-   '<div class="builder-card-body" id="log-card-body-'+i+'" '+(expanded?'':'hidden')+'><div class="exercise-fields"><label class="field"><span class="set-label">Övning</span><input data-log-name="'+i+'" maxlength="90" placeholder="Övningsnamn" aria-label="Övning '+(i+1)+'" value="'+clean(ex.name)+'"></label>'+
-   '<label class="field"><span class="set-label">Mätning</span><select data-log-mode="'+i+'" aria-label="Mätning övning '+(i+1)+'"><option value="kg" '+(!timed?'selected':'')+'>kg × reps</option><option value="min" '+(timed?'selected':'')+'>Minuter</option></select></label></div>'+
+   '<div class="builder-card-body" id="log-card-body-'+i+'" '+(expanded?'':'hidden')+'><div class="exercise-fields'+(showsTimeChoice(w.type,ex)?'':' is-name-only')+'"><label class="field"><span class="set-label">Övning</span><input data-log-name="'+i+'" maxlength="90" placeholder="Övningsnamn" aria-label="Övning '+(i+1)+'" value="'+clean(ex.name)+'"></label>'+
+   (!showsTimeChoice(w.type,ex)?'':'<label class="field"><span class="set-label">Mätning</span><select data-log-mode="'+i+'" aria-label="Mätning övning '+(i+1)+'"><option value="kg" '+(!timed?'selected':'')+'>kg × reps</option><option value="min" '+(timed?'selected':'')+'>Minuter</option></select></label>')+'</div>'+
    '<div class="log-editor-set-head"><span>#</span><span>'+(timed?'TID (MIN)':'VIKT (KG)')+'</span><span>'+(timed?'REPS (VALFRITT)':'REPS')+'</span><span>KLART</span><span></span></div>'+
    ex.sets.map(function(set,j){return '<div class="log-editor-set-row" data-log-set-row="'+i+':'+j+'"><span class="set-number">'+(j+1)+'</span>'+
     '<input type="number" min="0" max="9999" step="0.5" inputmode="decimal" data-log-set="'+i+':'+j+':'+(timed?'minutes':'weight')+'" value="'+((timed?set.minutes:set.weight)??'')+'" aria-label="'+(timed?'Minuter':'Vikt')+' set '+(j+1)+'">'+
@@ -3146,7 +3287,7 @@ function updateHistoryEditorField(element){
   var field=element.dataset.logField;
   if(field==='minutes')w.minutes=Number(element.value);
   else w[field]=element.value;
-  if(field==='type')$('history-editor').dataset.tone=w.type==='Pull'?'pull':w.type==='Kondition'?'cardio':'push';
+  if(field==='type')$('history-editor').dataset.tone=kindTone(w.type);
  }else if(element.dataset.logName!=null){
   var ex=w.exercises[Number(element.dataset.logName)];if(ex)ex.name=element.value;
  }else if(element.dataset.logSet){
@@ -3879,6 +4020,8 @@ document.addEventListener('click',function(event){
  if(b.dataset.weekExercise){var exerciseBits=b.dataset.weekExercise.split(':');toggleWeekExercise(Number(exerciseBits.shift()),decodeURIComponent(exerciseBits.join(':')));return;}
  if(b.dataset.weekDayTemplate){var templateBits=b.dataset.weekDayTemplate.split(':');applyWeekDayTemplate(Number(templateBits.shift()),templateBits.join(':'));return;}
  if(b.dataset.chartBar){selectGlowBar(b);return;}
+ if(b.dataset.exerciseHistory!=null){openExerciseHistory(Number(b.dataset.exerciseHistory));return;}
+ if(b.dataset.exHistoryMetric){exHistory.metric=b.dataset.exHistoryMetric;drawExerciseHistory();return;}
  if(b.dataset.prMetric){recordMetric=b.dataset.prMetric;renderRecords();return;}
  if(b.dataset.prOpen!=null){toggleRecordTrend(b.dataset.prOpen);return;}
  if(b.dataset.goalAdjust!=null){
@@ -3905,7 +4048,7 @@ document.addEventListener('click',function(event){
   else{toast('Passet finns inte längre.');renderHeroPassMenu();}
   return;
  }
- if(b.dataset.day){selected=b.dataset.day;render();openBuilder(null,true);return;}
+ if(b.dataset.day){selected=b.dataset.day.slice(0,10);render();openBuilder(null,true,false,b.dataset.day);return;}
  if(b.dataset.choice){selectedTrainingKind=selectedTrainingKind===b.dataset.choice?'':b.dataset.choice;renderTrainingKinds();return;}
  if(b.dataset.kindClose!=null){selectedTrainingKind='';renderTrainingKinds();return;}
  if(b.dataset.kindHistory!=null){openHistoryEditor(b.dataset.kindHistory);return;}
@@ -3914,13 +4057,7 @@ document.addEventListener('click',function(event){
  if(b.dataset.kindLog!=null){openTrainingKindLog(b.dataset.kindLog);return;}
  if(b.dataset.logType!=null&&historyEditDraft&&$('history-editor').open){
   historyEditDraft.type=b.dataset.logType;
-  $('history-editor').dataset.tone=b.dataset.logType==='Pull'?'pull':b.dataset.logType==='Kondition'?'cardio':'push';
-  $('log-type-pills').querySelectorAll('button[data-log-type]').forEach(function(button){
-   var active=button.dataset.logType===historyEditDraft.type;
-   button.classList.toggle('active',active);
-   button.setAttribute('aria-pressed',String(active));
-  });
-  return;
+  renderHistoryEditor();return;
  }
  if(b.dataset.kindBuild!=null){openTrainingKindBuilder(b.dataset.kindBuild);return;}
  if(b.dataset.zenWeekShift!=null){zenWeekMonday=offset(zenWeekMonday,7*Number(b.dataset.zenWeekShift));renderZen();return;}
@@ -3959,11 +4096,11 @@ document.addEventListener('click',function(event){
  if(b.dataset.removeExercise!=null){
   var removeIndex=Number(b.dataset.removeExercise);
   if(draft&&draft.exercises.length>1&&removeIndex>=0&&removeIndex<draft.exercises.length){
-   updateDraftFromBuilderInputs();var removedExercise=deep(draft.exercises[removeIndex]),removedDate=draft.date;
+   updateDraftFromBuilderInputs();var removedExercise=deep(draft.exercises[removeIndex]),removedDate=draft.date,removedKey=builderKey(draft.date);
    draft.exercises.splice(removeIndex,1);renderBuilder();
    offerUndo('Övningen togs bort.',function(){
     if(draft&&draft.date===removedDate){draft.exercises.splice(Math.min(removeIndex,draft.exercises.length),0,removedExercise);renderBuilder();}
-    else{var saved=state.builderDrafts[removedDate];if(saved){saved.exercises.splice(Math.min(removeIndex,saved.exercises.length),0,removedExercise);persist();render();}}
+    else{var saved=state.builderDrafts[removedKey];if(saved){saved.exercises.splice(Math.min(removeIndex,saved.exercises.length),0,removedExercise);persist();render();}}
    });
   }
   return;
@@ -3984,7 +4121,6 @@ document.addEventListener('click',function(event){
     case 'edit-selected-day':openBuilder(null,true);break;
    case 'start':chooseWorkoutMethod();break;
    case 'pick-other-pass':toggleHeroPassMenu();break;
-   case 'start-planned':chooseWorkoutMethod();break;
    case 'new-start-pass':closeHeroPassMenu();openBuilder(null,true,true);break;
    case 'close-builder':closeBuilder();break;
    case 'apply-template':applyBuilderTemplate();break;
@@ -4008,6 +4144,7 @@ document.addEventListener('click',function(event){
     break;
    case 'save-plan':openPlanPreview(false);break;
    case 'start-from-builder':if(builderWeekIndex>=0){toast('Spara hela veckan innan du startar passet.');break;}openPlanPreview(true);break;
+   case 'close-exercise-history':SurfaceMotion.closeDialog($('exercise-history'));break;
    case 'preview-back':SurfaceMotion.closeDialog($('plan-preview'));break;
    case 'preview-save':confirmPlanPreview(false);break;
    case 'preview-start':confirmPlanPreview(true);break;
@@ -4175,6 +4312,7 @@ document.addEventListener('input',function(event){
 });
 $('week-planner').addEventListener('cancel',function(event){event.preventDefault();closeWeekPlanner();});
 $('week-planner').addEventListener('close',function(){endWeekDrag();weekCopyFrom=-1;unlockBuilderBackground();});
+$('exercise-history').addEventListener('cancel',function(event){event.preventDefault();SurfaceMotion.closeDialog($('exercise-history'));});
 $('plan-preview').addEventListener('cancel',function(event){event.preventDefault();SurfaceMotion.closeDialog($('plan-preview'));});
 $('builder').addEventListener('cancel',function(event){event.preventDefault();if(builderOpenExerciseIndex>=0){closeBuilderExercisePicker();return;}closeBuilder();});
 $('builder').addEventListener('close',function(){endBuilderDrag();builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;builderTemplateId='';builderMode='day';builderDayStage='choose';builderDayDraft=null;builderTemplateDraft=null;builderTemplateDraftId='';builderTemplateCreating=false;builderTemplateDraftCreating=false;builderTemplateRenaming=false;builderDayRenaming=false;unlockBuilderBackground();restoreWeekPlannerFromBuilder();});
@@ -4188,7 +4326,8 @@ $('zen-editor').addEventListener('cancel',function(event){event.preventDefault()
 $('zen-complete').addEventListener('cancel',function(event){event.preventDefault();SurfaceMotion.closeDialog($('zen-complete'));});
 $('zen-day-dialog').addEventListener('cancel',function(event){event.preventDefault();SurfaceMotion.closeDialog($('zen-day-dialog'));});
 window.addEventListener('beforeunload',function(event){if(familySessionOpen||activeZen||quickTimer||historyEditorDirty()){event.preventDefault();event.returnValue='';}});
-installChartPointHandlers('pp-volume-chart');installChartPointHandlers('pr-chart',$('personal-records'));
+document.querySelectorAll('[data-kind-legend]').forEach(function(node){node.innerHTML=TYPES.filter(function(type){return node.dataset.kindLegend==='all'||type!=='Volym';}).map(function(type){return '<span style="--c:'+TONE_COLORS[kindTone(type)]+'">'+type+'</span>';}).join('');});
+installChartPointHandlers('pp-volume-chart');installChartPointHandlers('ex-history-chart');installChartPointHandlers('pr-chart',$('personal-records'));
 var ppResizeFrame=0,ppLastChartWidth=0;
 window.addEventListener('resize',function(){
  if(ppResizeFrame)cancelAnimationFrame(ppResizeFrame);

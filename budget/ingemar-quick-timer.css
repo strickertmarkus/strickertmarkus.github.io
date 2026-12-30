@@ -24,6 +24,8 @@ body[data-quick-time-open="true"] > #ingemar-main{display:none!important}
   background:radial-gradient(470px 310px at 50% 48%,rgba(var(--qr),.075),transparent 68%),#080D14;
 }
 #quick-time-screen[data-tone="Pull"]{--qt:#22D3EE;--qt-soft:#CFFAFE;--qr:34,211,238}
+#quick-time-screen[data-tone="Ben"]{--qt:#86e0a0;--qt-soft:#c9f2d4;--qr:134,224,160}
+#quick-time-screen[data-tone="Volym"]{--qt:#b79cff;--qt-soft:#ddd0ff;--qr:183,156,255}
 #quick-time-screen[data-tone="Kondition"]{--qt:#FB923C;--qt-soft:#FED7AA;--qr:251,146,60}
 .quick-time-top{width:min(530px,100%);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .quick-time-eyebrow{font-size:10px;font-weight:750;letter-spacing:.13em;color:#78889b}
