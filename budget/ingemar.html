@@ -1490,14 +1490,9 @@ function matchingBuilderTemplateId(workout){
  if(Object.prototype.hasOwnProperty.call(workout,'templateId')){
   return templates.some(function(item){return String(item.id)===String(workout.templateId);})?String(workout.templateId):'';
  }
- var signature=function(item){
-  return JSON.stringify((item.exercises||[]).map(function(ex){
-   return [ex.name,ex.mode,(ex.sets||[]).map(function(set){return [set.weight??null,set.reps??null,set.minutes??null];})];
-  }));
- };
- var expected=signature(workout);
+ var expected=exerciseSignature(workout.exercises);
  var matches=templates.filter(function(item){
-  return item.type===workout.type&&String(item.name||'').trim()===String(workout.name||'').trim()&&signature(item)===expected;
+  return item.type===workout.type&&String(item.name||'').trim()===String(workout.name||'').trim()&&exerciseSignature(item.exercises)===expected;
  });
  return matches.length===1?String(matches[0].id):'';
 }
@@ -1934,8 +1929,13 @@ function toggleBuilderCard(index){
  var next=document.querySelector('#exercise-list [data-exercise="'+index+'"]');
  if(next&&top!==null){var delta=next.getBoundingClientRect().top-top;if(Math.abs(delta)>1)$('builder').scrollTop+=delta;}
 }
-// Tid väljs bara i Kondition. En äldre styrkeövning som redan mäts i tid behåller valet så att den går att ändra.
-function showsTimeChoice(type,ex){return type==='Kondition'||ex.mode==='min';}
+// Kondition mäts i tid och övriga former i kg × reps, utan val. Valet visas bara när en äldre övning
+// mäts på det andra sättet, så att den går att rätta.
+function showsTimeChoice(type,ex){return (type==='Kondition')!==(ex.mode==='min');}
+// Tomma övningar följer träningsformen när den byts.
+function fitEmptyExercises(type,exercises){
+ exercises.forEach(function(ex){if((ex.sets||[]).every(function(set){return set.weight==null&&set.reps==null&&set.minutes==null;}))ex.mode=type==='Kondition'?'min':'kg';});
+}
 function renderBuilder(){
  if($('builder').open)keepBuilderDraft();
  refreshBuilderSessionOptions();
@@ -2134,7 +2134,7 @@ function saveQuickTimer(){
  closeQuickTimer();render();toast('Passtiden sparad i träningsloggen · synkar.');
 }
 function discardQuickTimer(){if(quickTimer&&confirm('Lämna tidtagningen utan att spara passet?'))closeQuickTimer();}
-var familySessionReady=false,familySessionOpen=false,pendingFamilySession=null;
+var familySessionReady=false,familySessionOpen=false,pendingFamilySession=null,familySessionTemplate=null;
 var familySessionAttempt=0,familySessionSerial=0,familySessionRetryTimer=0,familySessionTimeout=0;
 function familySessionFrame(){return $('family-session-frame');}
 function clearFamilySessionTimers(){
@@ -2226,6 +2226,7 @@ function start(workout){
  closeHeroPassMenu();
  var requestId='ingemar-'+Date.now()+'-'+(++familySessionSerial);
  // Loggdatum ska vara datumet passet verkligen kördes, oberoende av kalenderurvalet.
+ familySessionTemplate=linkedTemplate(p);
  pendingFamilySession={workout:deep(p),date:dayISO(new Date()),requestId:requestId};
  familySessionAttempt=0;familySessionOpen=true;
  var frame=familySessionFrame();
@@ -2278,10 +2279,11 @@ window.addEventListener('message',function(event){
   }
   // Samma loggväg används för dagens pass, mallpass och andra sparade pass.
   var existing=state.history.some(function(item){return String(item.id)===String(completed.id);});
-  if(!existing)state.history.push(completed);
+  var template=familySessionTemplate&&builderTemplates().find(function(t){return t.id===familySessionTemplate.id;}),updated=false;
+  if(!existing){if(template)completed.templateId=template.id;state.history.push(completed);updated=rememberTemplateResults(template,completed,true);}
   var saved=persist();
   closeFamilySession();render();
-  toast(saved?'Passet registrerat i träningsloggen · synkas med Firebase.':'Kunde inte spara träningsloggen. Håll sidan öppen och anslut igen.');
+  toast(saved?updated?'Passet är loggat · "'+String(template.name||'Mallen')+'" minns dina värden.':'Passet registrerat i träningsloggen · synkas med Firebase.':'Kunde inte spara träningsloggen. Håll sidan öppen och anslut igen.');
   return;
  }
  if(message.type==='ingemar-family-session-closed'){
@@ -2646,35 +2648,60 @@ function restoreLiveLog(){
  toast('Ditt pågående pass är återställt.');
 }
 // Ett loggat mallpass blir nästa körnings utgångsläge: senaste vikter, reps och tider skrivs tillbaka till mallen.
-function rememberTemplateResults(templateId,workout){
- var template=builderTemplates().find(function(t){return String(t.id)===String(templateId);});
- if(!template||!Array.isArray(template.exercises))return false;
- var used=new Set(),changed=false;
+// Mallpasset följer alltid den senaste loggningen, oavsett om passet startades från planen, en mall eller loggen.
+function linkedTemplate(workout){
+ if(!workout)return null;
+ var name=templateNameKey(workout.name);
+ return builderTemplates().find(function(t){return workout.templateId&&String(t.id)===String(workout.templateId)||String(t.id)===String(workout.id);})
+  ||name&&builderTemplates().find(function(t){return templateNameKey(t.name)===name;})||null;
+}
+function exerciseSignature(exercises){
+ return JSON.stringify((exercises||[]).map(function(ex){return [ex.name,ex.mode,(ex.sets||[]).map(function(set){return [set.weight??null,set.reps??null,set.minutes??null];})];}));
+}
+// Ett efterregistrerat äldre pass får inte skriva över värden från ett nyare.
+function isLatestLog(template,workout){
+ return !state.history.some(function(h){return !h.demo&&!h.timeOnly&&String(h.id)!==String(workout.id)&&h.date>workout.date&&linkedTemplate(h)===template;});
+}
+// fromSession: träningsläget skickar bara genomförda set, så där tas inga set bort ur mallen.
+function rememberTemplateResults(template,workout,fromSession){
+ if(!template||!Array.isArray(template.exercises)||!isLatestLog(template,workout))return false;
+ var before=exerciseSignature(template.exercises),oldType=template.type,used=new Set();
  template.exercises.forEach(function(tex){
-  var key=exerciseNameKey(cleanExerciseName(tex.name));
-  var index=workout.exercises.findIndex(function(ex,i){return !used.has(i)&&exerciseNameKey(cleanExerciseName(ex.name))===key;});
+  var key=exerciseNameKey(tex.name);
+  var index=workout.exercises.findIndex(function(ex,i){return !used.has(i)&&exerciseNameKey(ex.name)===key;});
   if(index<0)return;used.add(index);
-  var logged=workout.exercises[index];
-  if((logged.mode==='min')!==(tex.mode==='min'))return;
+  var logged=workout.exercises[index],timed=logged.mode==='min';
   if(!Array.isArray(tex.sets))tex.sets=[];
+  if(timed!==(tex.mode==='min')){if(fromSession)return;tex.mode=logged.mode;tex.sets=[];}
   logged.sets.forEach(function(set,j){
    var target=tex.sets[j];
    if(!target){
     if(tex.sets.length>=20)return;
-    target=deep(tex.sets[tex.sets.length-1]||{});target.id=uid();tex.sets.push(target);changed=true;
+    target=deep(tex.sets[tex.sets.length-1]||{weight:null,reps:null,minutes:null});target.id=uid();tex.sets.push(target);
    }
-   ['weight','reps','minutes'].forEach(function(field){
+   (timed?fromSession?['minutes']:['minutes','reps']:['weight','reps']).forEach(function(field){
     var value=set[field];
-    if(value!=null&&Number.isFinite(value)&&target[field]!==value){target[field]=value;changed=true;}
+    if(fromSession&&field==='minutes')value=Math.round(value*2)/2||null;
+    if(value!=null&&Number.isFinite(value)&&!(value===0&&target[field]==null))target[field]=value;
    });
   });
+  if(!fromSession&&logged.sets.length&&tex.sets.length>logged.sets.length)tex.sets.length=logged.sets.length;
  });
- // Övningar som lades till under passet följer med till nästa gång.
+ // Övningar som lades till under passet följer med till nästa gång. Övningar som hoppades över ligger kvar.
  workout.exercises.forEach(function(ex,i){
   if(used.has(i)||template.exercises.length>=16||!String(ex.name||'').trim())return;
-  template.exercises.push(templateFromWorkout({exercises:[ex]}).exercises[0]);changed=true;
+  template.exercises.push(templateFromWorkout({exercises:[ex]}).exercises[0]);
  });
- return changed;
+ if(!fromSession&&TYPES.includes(workout.type))template.type=workout.type;
+ if(exerciseSignature(template.exercises)===before&&template.type===oldType)return false;
+ // Kommande planerade dagar och veckomallar som fortfarande är oförändrade kopior av mallen får samma värden.
+ function refresh(copy){
+  if(!copy||linkedTemplate(copy)!==template||copy.type!==oldType||exerciseSignature(copy.exercises)!==before)return;
+  copy.type=template.type;copy.exercises=deep(template.exercises);
+ }
+ [state.plans,state.builderDrafts].forEach(function(days){Object.keys(days||{}).forEach(function(key){if(key.slice(0,10)>workout.date)refresh(days[key]);});});
+ weekTemplates().forEach(function(week){(week.days||[]).forEach(refresh);});
+ return true;
 }
 function saveHistoryEditor(options){
  if(!historyEditDraft)return false;
@@ -2715,16 +2742,18 @@ function saveHistoryEditor(options){
  }
  var index=state.history.findIndex(function(item){return String(item.id)===String(historyEditId);}),isNew=index<0;
  w.name=w.name.trim();
- var previousHistory=state.history.slice(),previousTemplates=deep(builderTemplates()),wasLive=!!liveLog;
+ var previousHistory=state.history.slice(),previous=deep({templates:builderTemplates(),plans:state.plans,builderDrafts:state.builderDrafts,weekTemplates:weekTemplates()}),wasLive=!!liveLog;
  if(index>=0){var merged=window.IngemarMerge({history:[historyEditBase]},{history:[deep(w)]},{history:[state.history[index]]});state.history[index]=merged.history[0];}else state.history.push(deep(w));
- var template=isNew&&historyLogTemplateId?builderTemplates().find(function(t){return String(t.id)===String(historyLogTemplateId);}):null;
- if(isNew&&wasLive&&!template)template=builderTemplates().find(function(t){return templateNameKey(t.name)===templateNameKey(w.name);})||null;
- var templateUpdated=template?rememberTemplateResults(template.id,w):false,templateCreated=null;
+ // Vid redigering av ett loggat pass uppdateras mallen bara om övningarna ändrades.
+ var template=isNew&&historyLogTemplateId&&builderTemplates().find(function(t){return String(t.id)===String(historyLogTemplateId);})||linkedTemplate(w);
+ var follows=!!template&&!!w.exercises.length&&(isNew||exerciseSignature(w.exercises)!==exerciseSignature(historyEditBase&&historyEditBase.exercises));
+ if(isNew&&template){var logged=state.history[state.history.length-1];logged.templateId=w.templateId=template.id;}
+ var templateUpdated=follows?rememberTemplateResults(template,w):false,templateCreated=null;
  // Ett nytt live-pass blir automatiskt ett mallpass med samma namn.
  if(isNew&&wasLive&&!template&&w.exercises.length){templateCreated=templateFromWorkout(w);builderTemplates().push(templateCreated);}
  // Manual edits can lower a record, so rebuild PRs from completed history.
  state.prs=window.IngemarRecords.collect(state.history,state.manualPrs||{});
- if(!persist()){state.history=previousHistory;state.templates=previousTemplates;state.prs=window.IngemarRecords.collect(state.history,state.manualPrs||{});return false;}
+ if(!persist()){state.history=previousHistory;Object.assign(state,previous);state.prs=window.IngemarRecords.collect(state.history,state.manualPrs||{});return false;}
  render();
  closeHistoryEditor(true);
  if(isNew&&wasLive){openPassSummary(deep(w),templateCreated?{kind:'new',name:templateCreated.name}:template?{kind:templateUpdated?'updated':'same',name:template.name}:null);return true;}
@@ -3292,7 +3321,7 @@ document.addEventListener('click',function(event){
  if(b.dataset.kindEditTemplate!=null){var t=builderTemplates().find(function(x){return String(x.id)===String(b.dataset.kindEditTemplate);});if(t)openTrainingKindBuilder(t.type,t.id);else toast('Mallpasset finns inte längre.');return;}
  if(b.dataset.kindLog!=null){openTrainingKindLog(b.dataset.kindLog);return;}
  if(b.dataset.logType!=null&&historyEditDraft&&$('history-editor').open){
-  historyEditDraft.type=b.dataset.logType;
+  historyEditDraft.type=b.dataset.logType;fitEmptyExercises(b.dataset.logType,historyEditDraft.exercises);
   renderHistoryEditor();return;
  }
  if(b.dataset.kindBuild!=null){openTrainingKindBuilder(b.dataset.kindBuild);return;}
@@ -3325,7 +3354,7 @@ document.addEventListener('click',function(event){
  }
  if(b.dataset.builderPreTimer!=null){draft.preTimerEnabled=draft.preTimerEnabled===false;refreshBuilderSessionOptions();keepBuilderDraft();return;}
  if(b.dataset.betweenToggle!=null){updateDraftFromBuilderInputs();toggleBuilderBetween(b.dataset.betweenToggle);return;}
- if(b.dataset.type){var t=b.dataset.type;updateDraftFromBuilderInputs();if(draft.type!==t&&builderMode==='day'){draft.templateId='';builderTemplateId='';}draft.type=t;builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();return;}
+ if(b.dataset.type){var t=b.dataset.type;updateDraftFromBuilderInputs();if(draft.type!==t&&builderMode==='day'){draft.templateId='';builderTemplateId='';}draft.type=t;fitEmptyExercises(t,draft.exercises);builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();return;}
  if(b.dataset.mode){updateDraftFromBuilderInputs();var a=b.dataset.mode.split(':'),e=draft.exercises[Number(a[0])];e.mode=a[1];builderOpenExerciseIndex=-1;builderFreeExerciseIndex=-1;renderBuilder();return;}
  if(b.dataset.addSet!=null){updateDraftFromBuilderInputs();var e=draft.exercises[Number(b.dataset.addSet)];if(e.sets.length>=15){toast('Högst 15 set per övning.');return;}var last=e.sets[e.sets.length-1];e.sets.push(freshSet(last.weight,last.reps,last.minutes));renderBuilder();return;}
  if(b.dataset.removeSet){updateDraftFromBuilderInputs();var a=b.dataset.removeSet.split(':'),e=draft.exercises[Number(a[0])];if(e.sets.length>1)e.sets.splice(Number(a[1]),1);renderBuilder();return;}
