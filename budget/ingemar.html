@@ -1196,12 +1196,14 @@ function strengthWeeks(){
  var monday=weekStart(selected);
  return Array.from({length:8},function(_,i){var start=offset(monday,-(7-i)*7),end=offset(start,7);return {start:start,end:end,label:'v'+isoWeekNumber(start)};});
 }
+// I kilodiagrammet räknas benövningar i Push- och Pull-pass som Ben. Övriga set följer passets träningsform.
+function volumeKind(type,name){return (type==='Push'||type==='Pull')&&muscleGroupFor({name:name})==='Ben'?'Ben':type;}
 function strengthSetsForWeek(week,type){
  var sets=[];
  state.history.forEach(function(workout){
-  if(workout.demo||workout.type!==type||workout.date<week.start||workout.date>=week.end)return;
+  if(workout.demo||workout.date<week.start||workout.date>=week.end)return;
   (workout.exercises||[]).forEach(function(ex){
-   if(ex.mode!=='kg')return;
+   if(ex.mode!=='kg'||volumeKind(workout.type,ex.name)!==type)return;
    (ex.sets||[]).forEach(function(set){if(set.done&&!set.skipped&&Number(set.weight)>=0&&Number(set.reps)>0)sets.push(set);});
   });
  });
@@ -1376,8 +1378,8 @@ function renderPushPullAnalytics(){
  var firstWithData=weeks.findIndex(function(w){return weekVolume(w)>0;});
  if(firstWithData>0)weeks=weeks.slice(Math.min(firstWithData,weeks.length-2));
  var labels=weeks.map(function(w){return w.label;});
- // Push och Pull visas alltid, Ben och Volym när det finns loggade pass i perioden.
- var volumeSeries=strengthTypes.map(function(type){return {label:type,className:kindTone(type),values:weeks.map(function(w){return strengthMetric(w,type,'volume');})};}).filter(function(item,i){return i<2||item.values.some(Boolean);});
+ // Push, Pull och Ben visas alltid, Volym när det finns loggade pass i perioden.
+ var volumeSeries=strengthTypes.map(function(type){return {label:type,className:kindTone(type),values:weeks.map(function(w){return strengthMetric(w,type,'volume');})};}).filter(function(item,i){return item.label!=='Volym'||item.values.some(Boolean);});
  ppCardioMinutes=weeks.map(function(w){return state.history.reduce(function(n,h){return n+(!h.demo&&h.type==='Kondition'&&h.date>=w.start&&h.date<w.end?Number(h.minutes)||0:0);},0);});
  $('pp-legend').innerHTML=volumeSeries.map(function(item){return '<span class="'+item.className+'"><i></i>'+item.label+'</span>';}).join('');
  $('pp-volume-chart').innerHTML=comparisonChartSvg(volumeSeries,labels,'volume','pp-volume-chart');setChartDetails('pp-volume-chart',volumeSeries,labels,'volume');
@@ -1515,13 +1517,13 @@ var MUSCLE_GROUPS=[
  ['Triceps',/triceps|pushdown|french|skull|kickback|nedtryck/],
  ['Rygg',/rodd|row|lats|latsdrag|chins|pull.?up|pull.?down|marklyft|deadlift|rygg|shrug|hyperext|back/],
  ['Biceps',/curl|biceps|hammer/],
- ['Ben',/knäböj|squat|benpress|leg|utfall|lunge|lår|vad|calf|höft|hip|glute|rumpa|step.?up|bulgar/],
+ ['Ben',/knäböj|benböj|squat|benpress|benspark|leg|utfall|lunge|lår|vad|calf|höft|hip|glute|rumpa|step.?up|bulgar/],
  ['Bål',/plank|crunch|mage|bål|core|ab\b|situp|sit.?up|russian|rotation/]
 ];
 function muscleGroupFor(record){
  if(record.minutes!=null)return 'Kondition';
  var name=window.IngemarRecords.key(record.name);
- if(/lårcurl|leg curl|hamstring/.test(name))return 'Ben';
+ if(/lårcurl|bencurl|leg ?curl|hamstring/.test(name))return 'Ben';
  for(var i=0;i<MUSCLE_GROUPS.length;i++)if(MUSCLE_GROUPS[i][1].test(name))return MUSCLE_GROUPS[i][0];
  return 'Övrigt';
 }
