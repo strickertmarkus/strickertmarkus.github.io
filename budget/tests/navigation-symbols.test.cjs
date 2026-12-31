@@ -3,8 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname,'..');
-const pages = ["home.html","budget.html","budget_maja.html","analytics.html","analytics_maja.html","familjebudget.html","data.html","calendar.html","shopping.html","mila.html","melker.html"];
-const symbols = {"home.html":"⌂","budget.html":"¤","analytics.html":"⌁","budget_maja.html":"¤","analytics_maja.html":"⌁","familjebudget.html":"◇","data.html":"⚙","calendar.html":"□","exercise.html":"◆","shopping.html":"＋","mila.html":"○","melker.html":"○"};
+const pages = ["home.html","budget.html","budget_maja.html","analytics.html","analytics_maja.html","familjebudget.html","data.html","calendar.html","shopping.html"];
+const symbols = {"home.html":"⌂","budget.html":"¤","analytics.html":"⌁","budget_maja.html":"¤","analytics_maja.html":"⌁","familjebudget.html":"◇","data.html":"⚙","calendar.html":"□","exercise.html":"◆","shopping.html":"＋"};
 const training = fs.readFileSync(path.join(root,'exercise-motion-v1.js'),'utf8');
 
 test('all family-app nav symbols stay aligned with canonical Training menu', () => {
@@ -15,7 +15,7 @@ test('all family-app nav symbols stay aligned with canonical Training menu', () 
     const html = fs.readFileSync(path.join(root,name),'utf8');
     assert.match(html, /id="nav-menu"/, name);
     const links = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>\s*<span class="nav-icon"([^>]*)>([^<]*)<\/span>/g)];
-    assert.equal(links.length, 12, name + ' link count');
+    assert.equal(links.length, 10, name + ' link count');
     for (const [,href,attrs,icon] of links) {
       assert.equal(icon, symbols[href], name + ': ' + href);
       assert.match(attrs, /aria-hidden="true"/, name + ': ' + href);

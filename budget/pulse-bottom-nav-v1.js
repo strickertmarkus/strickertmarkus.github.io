@@ -73,7 +73,6 @@
     lists: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
     more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
     travel: '<path d="M10 14 3 11l1.5-1.5 7 1 4-4.5a1.8 1.8 0 0 1 2.5 2.5l-4.5 4 1 7L13 21z"/>',
-    kid: '<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>'
   };
   function svg(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>'; }
@@ -158,8 +157,6 @@
     sheet.innerHTML = '<span class="pbn-grab" aria-hidden="true"></span>' +
       '<a href="exercise.html">' + svg('training') + 'Träning</a>' +
       '<a href="travel.html" data-pbn-sheet="travel"' + (file === 'travel.html' ? ' class="on"' : '') + '>' + svg('travel') + 'Resor</a>' +
-      '<a href="mila.html"' + (file === 'mila.html' ? ' class="on"' : '') + '>' + svg('kid') + 'Mila</a>' +
-      '<a href="melker.html"' + (file === 'melker.html' ? ' class="on"' : '') + '>' + svg('kid') + 'Melker</a>' +
       (notif ? '<button type="button" data-pbn-sheet="notif">' + svg('bell') + 'Notiser<em data-pbn-notif></em></button>' : '');
 
     document.body.appendChild(dim);

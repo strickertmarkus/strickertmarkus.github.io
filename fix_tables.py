@@ -81,5 +81,3 @@ def update_file(filepath):
     with open(filepath, 'w', encoding='utf-8') as f:
         f.write(content)
 
-update_file("budget/mila.html")
-update_file("budget/melker.html")
